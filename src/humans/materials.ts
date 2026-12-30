@@ -243,7 +243,9 @@ const FACE_COLOR = /* glsl */`#include <map_fragment>
     vec3 hair = uRoots * mix( 0.75, 1.1, smoothstep( 0.02, 0.12, dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ) );
     diffuseColor.rgb = mix( diffuseColor.rgb, mix( bare, hair, cover ), painted );
   }
-  faceShare = own.a * inside.x * inside.y;
+  // The picture lies on its side: across it runs the way from ear to ear. At the temples it has its sitter's own sideburns, where the shared skin is clean.
+  float temple = ( 1.0 - smoothstep( 0.13, 0.21, min( at.y, 1.0 - at.y ) ) ) * ( 1.0 - smoothstep( 0.34, 0.46, at.x ) );
+  faceShare = own.a * inside.x * inside.y * ( 1.0 - temple );
   faceRelief = texture2D( uFaceDetail, at ).rgb;
   diffuseColor.rgb = mix( diffuseColor.rgb, own.rgb, faceShare );
 }`;
