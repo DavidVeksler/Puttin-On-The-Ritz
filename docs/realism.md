@@ -22,3 +22,25 @@ Blinks fall at fixed moments of each person's clock. Compare at `t` 1.8, where n
 - **Locks** (`src/humans/hair.ts`). A card narrows to a lock toward its end, more on short cuts. The coat under the cards stays whole.
 - **Hair edges.** Coverage goes to the four samples of the lens target (`alphaToCoverage`), so edges are antialiased without sorting or blending.
 - **Loose strands** (`pipeline/tools/loose.mjs`). Single hairs that hang close. `pipeline/tools/hair.py` makes new ponytails by the same rule.
+
+## Evidence, 2026-12-30
+
+Old and new builds were drawn at the same instants, two views of each person at 900 pixels. The 32 pairs were put in random order with random sides. One language model judged them without the key. It is a single judge, and the gaze is visible in most pairs, so its overall vote partly follows the eyes.
+
+| Question | New preferred | Tie | Old preferred |
+| --- | --- | --- | --- |
+| More like a photograph | 31 | 1 | 0 |
+| Hair and hairline | 15 | 17 | 0 |
+| Eyes and gaze | 31 | 1 | 0 |
+
+The judge saw a ridge along two foreheads. It was fixed afterwards, and so was a notched front hairline on Mara. These two fixes were not judged again.
+
+Orbiting on a Radeon AI PRO R9700 at 1920 by 1080, two runs of each build: GPU time per frame 0.79 and 0.76 ms before, 0.78 and 0.78 ms after. Texture, geometry and render buffer memory after three laps are equal. The models grew by 3 KB in all.
+
+## Still weak
+
+- Hair is made of flat cards. Temples and sideburns show blocks, most of all on Jiho and Callum, and there are gaps above Jiho's ear.
+- Marchetti's crop still shows small dark flecks from the side.
+- Facundo and Daichi have a patch of striped skin at the temple. It is in the shared body skin.
+- Skin is even and waxy at the cheeks, with strong shine on the lit side.
+- Xiu and Mei have pale or dark marks on the nape.

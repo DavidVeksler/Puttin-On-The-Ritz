@@ -68,7 +68,7 @@ export function hairCardMaterial(look: HairLook, shared: SharedMaps, finish?: Fi
         // A clump narrows to a lock: its outer strands stop first, and at the scalp they start later. As a whole card it showed as a block, most of all along the hairline.
         // The coat under the cards (no thin outer hair: bake.g is 0) stays whole.
         float edge = 1.0 - abs( 2.0 * fract( vCard.x * 8.0 ) - 1.0 ), ragged = edge + 0.5 * ( strand.b - 0.5 );
-        if ( vBake.g > 0.2 ) soft *= smoothstep( 0.0, 0.10, ragged - mix( 0.40, 0.95, uShort ) * down * sqrt( down ) ) * smoothstep( 0.0, 0.12, ragged - 0.5 * ( 1.0 - smoothstep( 0.0, 0.16, down ) ) );
+        if ( vBake.g > 0.2 ) soft *= smoothstep( 0.0, 0.10, ragged - mix( 0.40, 0.95, uShort ) * down * sqrt( down ) ) * smoothstep( 0.0, 0.12, ragged - 0.5 * ( 1.0 - smoothstep( 0.0, 0.05, down ) ) );
         // Wet, the strands draw together into clumps and show what is between them.
         if ( wetHere > 0.0 ) soft *= mix( 1.0, smoothstep( 0.10, 0.42, strand.g + 0.25 * vBake.b * 0.5 ), 0.55 * wetHere * smoothstep( 0.1, 0.5, down ) );
         soft += ( grain - 0.5 ) * 0.22 * step( 0.02, soft ) * step( soft, 0.98 );
