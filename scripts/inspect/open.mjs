@@ -5,6 +5,8 @@ import { createServer } from "vite";
 export async function openBench({ flat = false, models } = {}) {
   const server = await createServer({
     server: { host: "127.0.0.1", port: 0, hmr: false, watch: null },
+    // The show may be open on another server of this checkout.
+    cacheDir: "node_modules/.vite-inspect",
     logLevel: "error",
   });
   await server.listen();
