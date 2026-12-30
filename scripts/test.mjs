@@ -41,6 +41,19 @@ try {
     await page.screenshot({ path: "work/" + s + ".png" });
   };
   await shot("front");
+  await page.click("#cast");
+  assert.equal(
+    await page.locator("#grid button").count(),
+    Object.keys(wardrobe).length,
+  );
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#grid img")).every(
+      (img) => img.naturalWidth > 0,
+    ),
+  );
+  await shot("grid");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#name").textContent(), "Imogen");
   await page.click("#portrait");
   await shot("portrait");
   await page.click("#next");
@@ -50,6 +63,19 @@ try {
   await page.click("#reset");
   await page.setViewportSize({ width: 390, height: 844 });
   await shot("mobile");
+  await page.click("#cast");
+  await shot("grid-mobile");
+  await page.locator("#grid button").last().click();
+  await page.waitForSelector('#name:text("Freya")');
+  await page.waitForSelector("body[data-loaded=true]");
+  await page.click("#cast");
+  assert.equal(
+    await page.locator("#grid [aria-current=true] span").textContent(),
+    "Freya",
+  );
+  await page.locator("#grid button").first().click();
+  await page.waitForSelector('#name:text("Imogen")');
+  await page.click("#reset");
   const cast = Object.keys(wardrobe).map(
     (id) => spec.characters[id].displayName,
   );

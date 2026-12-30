@@ -113,6 +113,7 @@ button svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+#cast,
 #sound {
   display: flex;
   width: auto;
@@ -123,6 +124,7 @@ button svg {
   text-transform: uppercase;
   border-radius: 30px;
 }
+#cast svg,
 #sound svg {
   width: 18px;
 }
@@ -191,6 +193,7 @@ a {
 }
 @media (max-width: 720px) {
   .brand img,
+  #cast span,
   #sound span,
   #full {
     display: none;
@@ -202,6 +205,7 @@ a {
   small {
     font-size: 9px;
   }
+  #cast,
   #sound {
     width: 40px;
     padding: 0;
@@ -264,5 +268,124 @@ a {
   .views {
     position: static;
     flex-direction: row;
+  }
+}
+#roster {
+  width: min(94vw, max(550px, 86dvh), 880px);
+  max-height: 95dvh;
+  padding: 0 20px 20px;
+  overscroll-behavior: contain;
+}
+.grid-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #080f1e;
+}
+.grid-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+#dismiss {
+  font-size: 26px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+#grid button {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.08;
+  border-radius: 3px;
+  border: 1px solid #f6d49e38;
+  background: #182234;
+  color: ivory;
+}
+#grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 83%;
+  transition: transform 0.22s;
+}
+#grid span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, #020817ec);
+  padding: 18% 2px 5%;
+  font: 400 clamp(14px, 1.2vw, 19px) "Josefin Sans";
+  text-shadow: 0 1px 4px #000;
+}
+#grid b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px;
+  color: var(--gold);
+  background: #020817ad;
+  font: 500 11px "Josefin Sans";
+}
+#grid button:is(:hover, :focus-visible, [aria-current="true"]) {
+  border-color: var(--gold);
+  outline: 1px solid var(--gold);
+}
+#grid button[aria-current="true"] b {
+  background: var(--gold);
+  color: #080f1e;
+}
+#grid button:hover img {
+  transform: scale(1.05);
+}
+@media (max-width: 600px) {
+  #roster {
+    padding: 0 10px 12px;
+  }
+  #grid {
+    gap: 6px;
+  }
+  #grid button {
+    aspect-ratio: 0.68;
+  }
+  #grid img {
+    height: calc(100% - 20px);
+  }
+  #grid span {
+    font-size: clamp(11px, 3.2vw, 15px);
+    padding: 14px 0 5px;
+  }
+  #grid b {
+    font-size: 9px;
+    padding: 3px;
+  }
+  .grid-head h2 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 360px) {
+  h1 {
+    font-size: 15px;
+  }
+  nav {
+    gap: 4px;
+  }
+  #grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 840px) and (min-width: 721px) {
+  .brand img {
+    display: none;
   }
 }

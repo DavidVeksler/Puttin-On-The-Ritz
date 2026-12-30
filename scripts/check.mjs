@@ -35,6 +35,7 @@ assert.equal(
   looks.length,
 );
 for (const id of looks) {
+  assert(statSync("public/cast/" + id + ".webp").size);
   assert(statSync("public/models/humans/" + id + ".glb").size);
   const { actor, finish } = cast[id];
   for (const map of [

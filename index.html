@@ -34,6 +34,18 @@
         </div>
       </div>
       <nav>
+        <button
+          id="cast"
+          title="All characters"
+          aria-label="All characters"
+          aria-haspopup="dialog"
+          aria-controls="roster"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+          </svg>
+          <span>Cast</span>
+        </button>
         <button id="sound" aria-label="Play music" aria-pressed="false">
           <svg viewBox="0 0 24 24">
             <path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6" /></svg
@@ -115,6 +127,16 @@
       <a href="https://github.com/DavidVeksler/Puttin-On-The-Ritz"
         >View MIT source on GitHub ↗</a
       >
+    </dialog>
+    <dialog id="roster" aria-labelledby="roster-title">
+      <div class="grid-head">
+        <div>
+          <small>Concordia Runway</small>
+          <h2 id="roster-title">The Cast</h2>
+        </div>
+        <button id="dismiss" aria-label="Close cast">×</button>
+      </div>
+      <div id="grid"></div>
     </dialog>
     <audio loop preload="none" src="/live-room.mp3"></audio>
     <script type="module" src="/src/main.js"></script>

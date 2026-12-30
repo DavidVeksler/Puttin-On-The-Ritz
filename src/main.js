@@ -6,6 +6,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildEnvironment } from "./environment";
 import { company, cast, beat, wrap, stop } from "./show";
+import { castPicker } from "./cast.js";
 import { lens } from "./portrait";
 import spec from "../assets/human-characters.json";
 const $ = (id) => document.getElementById(id);
@@ -176,7 +177,7 @@ audio.onplay = audio.onpause = () => {
     : "Sound on";
 };
 window.addEventListener("keydown", (e) => {
-  if (dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (roster.open || dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const id = { ArrowRight: "next", ArrowLeft: "prev", " ": "play", r: "reset" }[
     e.key
   ];
@@ -185,10 +186,20 @@ window.addEventListener("keydown", (e) => {
     $(id).click();
   }
 });
+const roster = castPicker(
+  cast,
+  () => selection,
+  (i) => {
+    selection = i;
+    closeup();
+    prepare();
+  },
+);
 let shown = -1;
 function render(now) {
   const delta = Math.min((now - last) / 1000, 0.1);
   last = now;
+  if (roster.open) return;
   if (playing && !dialog.open && ready.has(selection))
     clock = wrap(clock + delta);
   const progress = wrap(clock + beat - stop) / beat;
