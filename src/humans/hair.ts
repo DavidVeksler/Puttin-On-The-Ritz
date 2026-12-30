@@ -1,7 +1,7 @@
 /**
  * Hair of strand cards (docs/specs/human-characters-spec.md section 8). A card carries one of eight clumps of the strand sheet; the shader lights it as fibres, with the two
  * highlights of real hair: one at the surface, tinted like the light and shifted to the root, and one that has passed through the strand, tinted by it and shifted to the tip.
- * The mesh is drawn in one pass with its soft edges dithered, so it needs no sorting and writes depth.
+ * The mesh is drawn in one pass, its soft edges spread over the samples of a pixel, so it needs no sorting and writes depth.
  */
 import * as THREE from 'three';
 import { attachHumanPatch, dry, type Finish, type SharedMaps } from './materials';
@@ -12,7 +12,7 @@ export function hairCardMaterial(look: HairLook, shared: SharedMaps, finish?: Fi
   const uniforms = {
     uWet: dry(), uBakeAmount: { value: 1 }, uSway: { value: new THREE.Vector3() }, uShort: { value: look.short ?? 0 }, uStrands: { value: shared.strands }, uRoot: { value: new THREE.Color(look.root) }, uTip: { value: new THREE.Color(look.tip) }, uGloss: { value: new THREE.Color(look.gloss) }
   };
-  return attachHumanPatch('hair', { roughness: 0.42, side: THREE.DoubleSide, envMapIntensity: 0.45 }, finish, uniforms, {
+  return attachHumanPatch('hair', { roughness: 0.42, side: THREE.DoubleSide, envMapIntensity: 0.45, alphaToCoverage: true }, finish, uniforms, {
     wet: true,
     vertexPars: 'uniform vec3 uSway;\nattribute vec2 uv2;\nvarying vec2 vCard;\nvarying vec3 vStrand;',
     // The ends trail behind what the head does; away from the neck and never into it.
@@ -59,16 +59,22 @@ export function hairCardMaterial(look: HairLook, shared: SharedMaps, finish?: Fi
       vec3 totalDiffuse =`,
       '#include <color_fragment>': /* glsl */`
         strand = texture2D( uStrands, vCard );
-        // alpha is sharpened to about a pixel's width; what is left of the edge is dithered
+        // alpha is sharpened to about a pixel's width; what is left of the edge goes to the samples (alphaToCoverage), a little of it dithered between their steps
         float soft = saturate( ( strand.a - 0.42 ) / max( fwidth( strand.a ), 0.10 ) + 0.5 );
         float grain = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) );
         float down = vBake.b;
         // strands leave the scalp and end one by one, not along the edge of the card
         soft *= smoothstep( 0.0, 0.006 + 0.03 * uShort, down - mix( 0.010, 0.09, uShort ) * strand.b ) * ( 1.0 - smoothstep( 0.0, 0.070 + 0.05 * uShort, down - 1.0 + mix( 0.48 * strand.b * strand.b, 0.62 * strand.b, uShort ) ) );
+        // A clump narrows to a lock: its outer strands stop first, and at the scalp they start later. As a whole card it showed as a block, most of all along the hairline.
+        // The coat under the cards (no thin outer hair: bake.g is 0) stays whole.
+        float edge = 1.0 - abs( 2.0 * fract( vCard.x * 8.0 ) - 1.0 ), ragged = edge + 0.5 * ( strand.b - 0.5 );
+        if ( vBake.g > 0.2 ) soft *= smoothstep( 0.0, 0.10, ragged - mix( 0.40, 0.95, uShort ) * down * sqrt( down ) ) * smoothstep( 0.0, 0.12, ragged - 0.5 * ( 1.0 - smoothstep( 0.0, 0.16, down ) ) );
         // Wet, the strands draw together into clumps and show what is between them.
         if ( wetHere > 0.0 ) soft *= mix( 1.0, smoothstep( 0.10, 0.42, strand.g + 0.25 * vBake.b * 0.5 ), 0.55 * wetHere * smoothstep( 0.1, 0.5, down ) );
-        if ( soft < 0.25 + 0.5 * grain ) discard;
-        diffuseColor.rgb = mix( uRoot, uTip, mix( smoothstep( 0.05, 1.0, down ), 0.5 + 0.3 * ( strand.b - 0.5 ), 0.8 * uShort ) ) * ( 0.55 + 0.75 * strand.r ) * ( 0.82 + 0.36 * strand.b );
+        soft += ( grain - 0.5 ) * 0.22 * step( 0.02, soft ) * step( soft, 0.98 );
+        if ( soft < 0.1 ) discard;
+        diffuseColor.a = saturate( soft );
+        diffuseColor.rgb = mix( uRoot, uTip, mix( smoothstep( 0.05, 1.0, down ), 0.5 + 0.3 * ( strand.b - 0.5 ), 0.8 * uShort ) ) * mix( 0.55 + 0.75 * strand.r, 0.74 + 0.40 * strand.r, 0.8 * uShort ) * ( 0.82 + 0.36 * strand.b );
         // deeper strands of a clump lie in the shade of the others
         diffuseColor.rgb *= mix( 0.6, 1.0, strand.g ) * mix( mix( 0.7, 0.92, uShort ), 1.0, vBake.r );
         diffuseColor.rgb = mix( diffuseColor.rgb, pow( diffuseColor.rgb, vec3( 1.15 ) ) * 0.42, wetHere );

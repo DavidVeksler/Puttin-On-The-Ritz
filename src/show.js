@@ -70,6 +70,7 @@ export function blocking(t) {
 // Clumps of hair are most of a figure's triangles, so they keep their finest level
 // for a figure this many pixels tall. Skin and clothes switch at LEVEL_PIXELS.
 const HAIR_PIXELS = 620;
+const eye = new T.Vector3();
 // Frees the main-memory copy of data once the GPU has it.
 function forget() {
   this.array = null;
@@ -207,10 +208,11 @@ export function company(scene, renderer, { prepare, painted, workers }) {
         once || tall > HAIR_PIXELS * (actor.hair ? 1 : 0.88) ? 0 : 1;
       hero.setPixel(camera.fov, lines);
       const cycle = d / (walk.period * walk.pace) + 0.03;
+      // The viewer, wherever the camera is.
+      hero.group.updateMatrixWorld();
       hero.attend = {
-        yaw: -yaw,
-        up: -0.03,
-        weight: (1 - weight) * (1 - smooth(t, 2.55, 2.95)) * 0.88,
+        at: hero.group.worldToLocal(eye.copy(camera.position)),
+        weight: (1 - weight) * (1 - smooth(t, 2.55, 2.95)) * 0.95,
       };
       hero.update(
         once ? clock + duration : clock,

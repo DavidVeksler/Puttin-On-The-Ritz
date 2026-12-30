@@ -211,6 +211,15 @@ export class HeroHuman {
       this.meshes.push({ part, level, mesh: copy });
       this.group.add(copy);
     }
+    const ball = this.meshes.find(m => m.part === 'eyes' && m.level === 0)?.mesh.geometry;
+    if (ball) {
+      // Half of the uv belongs to each eye.
+      const middles = [new THREE.Vector4(), new THREE.Vector4()], { position, uv } = ball.attributes;
+      for (let i = 0; i < position.count; i++) { const m = middles[uv.getX(i) < 0.5 ? 0 : 1]; m.x += position.getX(i); m.y += position.getY(i); m.z += position.getZ(i); m.w++; }
+      const [left, right] = middles.map(m => new THREE.Vector3(m.x, m.y, m.z).divideScalar(m.w));
+      this.eyes.half = left.distanceTo(right) / 2;
+      this.eyes.at.lerpVectors(left, right, 0.5).sub(V2.setFromMatrixPosition(this.bones.get('Head')!.matrixWorld));
+    }
     assets.scene.traverse(node => {
       if (!(node instanceof THREE.Mesh) || node instanceof THREE.SkinnedMesh || !/^shade/.test(node.name)) return;
       const geometry = options.twin?.shade?.geometry ?? flat(node);
@@ -285,8 +294,10 @@ export class HeroHuman {
     return r && { local: r.local, position: r.position, world: r.toBone };
   }
 
-  /** Somebody to look at: how far round to the figure's left and up from straight ahead (radians), and how much of its attention (0 to 1) that gets. */
-  attend: { yaw: number; up: number; weight: number } | undefined;
+  /** Somebody to look at: where, in the figure's metres, and how much of its attention (0 to 1) that gets. */
+  attend: { at: THREE.Vector3; weight: number } | undefined;
+  /** The middle between the eyes from the head's joint, in the figure's axes at rest, and half the way from one to the other. */
+  private readonly eyes = { at: new THREE.Vector3(0, 0.07, 0.08), half: 0.032 };
 
   /**
    * Pose for the instant `seconds` of the simulation clock: a pure function of time. `idle` false is the authored pose. `drive`, when given, poses the bones itself
@@ -313,24 +324,46 @@ export class HeroHuman {
       const { cycle, share } = this.step, a = 2 * Math.PI * cycle, loose = this.loose, idleAir = 0.0015 * Math.sin(seconds * 1.7) + 0.001 * Math.sin(seconds * 2.9 + 1);
       sway.set(loose * (0.011 * share * Math.sin(a - 1) + idleAir), loose * 0.004 * share * Math.sin(2 * a), loose * share * (0.005 + 0.005 * Math.sin(2 * a - 1.2)));
     }
-    const { yaw, up, weight } = this.attend ?? { yaw: 0, up: 0, weight: 0 };
+    let weight = this.attend?.weight ?? 0, yaw = 0, up = 0;
+    if (weight > 0) {
+      this.root.updateMatrixWorld(true);
+      const to = this.eyesAt(V1).negate().add(this.attend!.at);
+      yaw = Math.atan2(to.x, to.z);
+      up = Math.atan2(to.y, Math.hypot(to.x, to.z));
+      // Nobody turns right round for a glance.
+      weight *= 1 - THREE.MathUtils.smoothstep(Math.abs(yaw), 0.95, 1.45);
+      // From where the face points already: people stand with their heads a little to one side.
+      const facing = V2.set(0, 0, 1).applyQuaternion(this.headRest).applyQuaternion(this.headWay(Q1));
+      yaw -= Math.atan2(facing.x, facing.z);
+      up = THREE.MathUtils.clamp(up - Math.asin(facing.y), -0.5, 0.5);
+    }
     if (about > 0) for (const t of state.turns) { const k = t.bone === 'Neck' || t.bone === 'Head' ? about * (1 - weight) : still; if (k > 0) this.turn(t.bone, t.x * k, t.y * k, t.z * k); }
     if (weight > 0) {
       // The head goes most of the way, the eyes the rest.
-      this.turn('Neck', -up * 0.25 * weight, yaw * 0.3 * weight, 0);
-      this.turn('Head', -up * 0.35 * weight, yaw * 0.38 * weight, 0);
-      state.gaze = [state.gaze[0] + (yaw * 0.32 - state.gaze[0]) * weight, state.gaze[1] + (up * 0.4 - state.gaze[1]) * weight];
+      this.turn('Neck', -up * 0.35 * weight, yaw * 0.38 * weight, 0);
+      this.turn('Head', -up * 0.45 * weight, yaw * 0.46 * weight, 0);
       state.smile = Math.max(state.smile ?? 0, 0.75 * weight);
       state.brow = (state.brow ?? 0) * (1 - weight) + 0.22 * weight;
     }
     // A smile narrows the eyes.
-    state.blink = Math.max(state.blink, 0.14 * (state.smile ?? 0));
+    state.blink = Math.max(state.blink, 0.14 * (state.smile ?? 0) * (1 - 0.6 * weight));
+    // Lids that hang at rest lift a little for somebody.
+    const lids = this.lids * (1 - 0.35 * weight);
     if (state.lift.lengthSq() > 0) { const hips = this.bones.get('Hips'); if (hips) hips.position.add(state.lift); }
     this.root.updateMatrixWorld(true);
     const eyes = this.materials.eyes.userData.uniforms as { uEyeFrame: { value: THREE.Matrix3 }; uGaze: { value: THREE.Vector4 }; uPupil: { value: number } };
     const head = this.bones.get('Head')!;
-    head.getWorldQuaternion(Q1).multiply(Q2.copy(this.rest.get('Head')!.toBone).invert()).multiply(this.headRest);
+    this.headWay(Q1).multiply(this.headRest);
     eyes.uEyeFrame.value.setFromMatrix4(M1.makeRotationFromQuaternion(Q1));
+    // The eyes close what the head leaves of the way, each for itself: on somebody near they converge. Their small jumps stay.
+    let left = state.gaze[0] - 0.012, right = state.gaze[0] + 0.012;
+    if (weight > 0) {
+      const to = this.eyesAt(V1).negate().add(this.attend!.at).applyQuaternion(Q2.copy(Q1).invert());
+      const reach = (x: number): number => THREE.MathUtils.clamp(Math.atan2(x, to.z), -0.5, 0.5), [side, rise] = state.fixation ?? [0, 0];
+      left += (reach(to.x - this.eyes.half) + side - left) * weight;
+      right += (reach(to.x + this.eyes.half) + side - right) * weight;
+      state.gaze[1] += (THREE.MathUtils.clamp(Math.atan2(to.y, Math.hypot(to.x, to.z)), -0.35, 0.35) + rise - state.gaze[1]) * weight;
+    }
     const { face } = this;
     if (face) {
       state.blink += (face.blink - state.blink) * face.own;
@@ -338,18 +371,18 @@ export class HeroHuman {
         V1.copy(face.at).sub(V2.setFromMatrixPosition(head.matrixWorld)).applyQuaternion(Q2.copy(Q1).invert());
         const yaw = THREE.MathUtils.clamp(Math.atan2(V1.x, V1.z), -0.42, 0.42) + face.drift[0], up = THREE.MathUtils.clamp(Math.atan2(V1.y, Math.hypot(V1.x, V1.z)), -0.3, 0.3) + face.drift[1];
         state.gaze = [state.gaze[0] + (yaw - state.gaze[0]) * face.eyes, state.gaze[1] + (up - state.gaze[1]) * face.eyes];
+        left = state.gaze[0] - 0.012; right = state.gaze[0] + 0.012;
       }
     }
-    // The eyes converge a little on what is two metres away.
-    eyes.uGaze.value.set(state.gaze[0] - 0.012, state.gaze[1], state.gaze[0] + 0.012, state.gaze[1]);
+    eyes.uGaze.value.set(left, state.gaze[1], right, state.gaze[1]);
     eyes.uPupil.value = state.pupil;
     // The coarser levels have no blink: their lids stand as at rest.
-    if (this.lidLines) setLids(this.materials.eyes, this.lidLines, this.level === 0 ? this.lids + (SHUT - this.lids) * state.blink : this.lids);
+    if (this.lidLines) setLids(this.materials.eyes, this.lidLines, this.level === 0 ? lids + (SHUT - lids) * state.blink : this.lids);
     const bent = this.flex?.read();
     for (const { mesh } of this.meshes) if (mesh.morphTargetInfluences) {
       if (bent) for (const name in bent) { const i = mesh.morphTargetDictionary![name]; if (i !== undefined) mesh.morphTargetInfluences[i] = bent[name]; }
       const { blink, breath, smile, brow } = mesh.morphTargetDictionary as Record<string, number | undefined>;
-      if (blink !== undefined) mesh.morphTargetInfluences[blink] = this.lids + (SHUT - this.lids) * state.blink;
+      if (blink !== undefined) mesh.morphTargetInfluences[blink] = lids + (SHUT - lids) * state.blink;
       if (breath !== undefined) mesh.morphTargetInfluences[breath] = state.breath;
       if (smile !== undefined) mesh.morphTargetInfluences[smile] = state.smile ?? 0;
       if (brow !== undefined) mesh.morphTargetInfluences[brow] = state.brow ?? 0;
@@ -369,6 +402,15 @@ export class HeroHuman {
     if (share <= 0) return;
     const x = (cycle - Math.floor(cycle)) * n, i = Math.floor(x), t = x - i, t2 = t * t, t3 = t2 * t;
     [(-t3 + 2 * t2 - t) / 2, (3 * t3 - 5 * t2 + 2) / 2, (-3 * t3 + 4 * t2 + t) / 2, (t3 - t2) / 2].forEach((w, k) => { to[at[`walk${(i - 1 + k + n) % n}`]] += w * share; });
+  }
+
+  /** The middle between the eyes, in the figure's metres, as the head stands. */
+  private eyesAt(out: THREE.Vector3): THREE.Vector3 {
+    return out.copy(this.eyes.at).applyQuaternion(this.headWay(Q2)).add(V2.setFromMatrixPosition(this.bones.get('Head')!.matrixWorld));
+  }
+  /** How the head is turned from the shipped pose, in the figure's axes. */
+  private headWay(out: THREE.Quaternion): THREE.Quaternion {
+    return this.bones.get('Head')!.getWorldQuaternion(out).multiply(Q3.copy(this.rest.get('Head')!.toBone).invert());
   }
 
   /** Turns a bone by small angles (radians) about the figure's own axes: x nods, y looks to its left, z tips to its right. */
@@ -392,7 +434,7 @@ export class HeroHuman {
     this.skeleton.dispose();
   }
 }
-const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E1 = new THREE.Euler(), M1 = new THREE.Matrix4();
+const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), Q3 = new THREE.Quaternion(), E1 = new THREE.Euler(), M1 = new THREE.Matrix4();
 const IDLE_GAZE = (id: HumanId): [number, number] => {
   const state: IdleState = { turns: [], lift: new THREE.Vector3(), blink: 0, breath: 0.4, gaze: [0, 0], pupil: 0.34 };
   idleOf(id)(0, state);
