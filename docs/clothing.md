@@ -23,6 +23,10 @@ The detector counts three things in thousandths of the figure's pixels: `skin` e
 - Bake shade on both sides of the cloth with a floor, since a stride opens folds that the bind pose hides.
 - Skirts need the eight `walk` shapes at all four levels of detail, fitted to the gait in `src/humans/walk.ts`. `src/show.js` sets their share from the whole walk in the blend between the two gaits.
 
+## Tops that nip in and flare
+
+`pipeline/tools/hang.mjs` lets a top hang straight from the chest to the hips, clear of the trousers, and lengthens it. Jiho's polo had been fitted to a body narrower than his trousers: it narrowed under the arms, stood 4 cm off at the hem and ended at the waistband. It is now 8 cm longer. The part on the hips takes the weights of the trousers under it.
+
 ## Known remaining defects
 
 - Freya: the hem creases between the thighs at runway phase 0.25, and a little thigh shows at the edge.
