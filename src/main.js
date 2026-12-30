@@ -172,15 +172,31 @@ $("full").onclick = () =>
   document.fullscreenElement
     ? document.exitFullscreen()
     : document.documentElement.requestFullscreen();
-$("sound").onclick = async () => {
-  if (!audio.paused) return audio.pause();
+async function startMusic() {
   try {
     await audio.play();
-  } catch {
+  } catch (e) {
+    // Autoplay was blocked, or the visitor muted while the recording loaded.
+    if (e.name === "NotAllowedError" || e.name === "AbortError") return;
     $("sound").title = "Recording unavailable";
     $("sound").querySelector("span").textContent = "Unavailable";
   }
+}
+$("sound").onclick = () => (audio.paused ? startMusic() : audio.pause());
+// Sound defaults to on. Browsers that block autoplay start it on the first gesture.
+const gestures = ["pointerup", "keydown"];
+const firstGesture = (e) => {
+  if (!e.target.closest?.("#sound")) startMusic();
 };
+for (const type of gestures) window.addEventListener(type, firstGesture, true);
+audio.addEventListener(
+  "play",
+  () => {
+    for (const type of gestures)
+      window.removeEventListener(type, firstGesture, true);
+  },
+  { once: true },
+);
 audio.onplay = audio.onpause = () => {
   $("sound").setAttribute("aria-pressed", String(!audio.paused));
   $("sound").setAttribute(
@@ -191,6 +207,7 @@ audio.onplay = audio.onpause = () => {
     ? "Sound off"
     : "Sound on";
 };
+startMusic();
 window.addEventListener("keydown", (e) => {
   if (roster.open || dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const id = { ArrowRight: "next", ArrowLeft: "prev", " ": "play", r: "reset" }[
