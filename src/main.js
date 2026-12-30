@@ -28,6 +28,12 @@ const context = canvas.getContext("webgl2", {
 });
 if (!context) fail("Enable WebGL 2 to see the runway.");
 const handheld = matchMedia("(pointer: coarse)").matches;
+// Browsers drop the context of a background tab under memory pressure. The data
+// behind it was freed after upload, so start again, before Three.js draws from it.
+canvas.addEventListener("webglcontextrestored", (e) => {
+  e.stopImmediatePropagation();
+  location.reload();
+});
 const renderer = new T.WebGLRenderer({ canvas, context, antialias: false });
 // Reading a link log waits for the compiler. Development keeps the messages.
 renderer.debug.checkShaderErrors = import.meta.env.DEV;
@@ -59,7 +65,8 @@ function resize() {
   renderer.setSize(width, height, false);
 }
 resize();
-window.addEventListener("resize", resize);
+// A window event can come before the canvas has its new size. This comes after layout.
+new ResizeObserver(resize).observe(canvas);
 let automatic = true;
 orbit.addEventListener("start", () => {
   automatic = false;
@@ -94,11 +101,21 @@ key.shadow.normalBias = 0.009;
 key.shadow.bias = -0.00025;
 light(0xb4d5ff, 2.35, -4, 4, -11);
 light(0xfff3df, 0.65, -3, 2, 4);
+// Uploads and compiling hold up everything else on the GPU, so the page is painted first.
+const painted = new Promise((done) => {
+  setTimeout(done, 1200);
+  try {
+    new PerformanceObserver(done).observe({ type: "paint", buffered: true });
+  } catch {
+    done();
+  }
+});
 const view = lens(renderer, scene, camera),
-  prepareObject = warmer(renderer, scene, camera, view.target),
+  prepareObject = warmer(renderer, scene, camera, view.target, painted),
   water = buildEnvironment(scene, { skyWidth: handheld ? 2048 : undefined }),
   actors = company(scene, renderer, {
     prepare: prepareObject,
+    painted,
     // Each decoder keeps its own memory.
     workers: handheld || navigator.hardwareConcurrency < 8 ? 2 : 4,
   }),
@@ -277,23 +294,10 @@ function render(now) {
 }
 
 // The stage opens as soon as it can be drawn, whether or not anybody is ready.
-// The compiler holds up everything else on the GPU, so the page is painted first.
-const painted = new Promise((done) => {
-  setTimeout(done, 1200);
-  try {
-    new PerformanceObserver(done).observe({ type: "paint", buffered: true });
-  } catch {
-    done();
-  }
-});
-Promise.all([water.ready, painted])
+water.ready
   .then(() => prepareObject(scene))
   .catch(console.error)
   .then(() => renderer.setAnimationLoop(render));
-
-// Browsers drop the context of a background tab under memory pressure. The data
-// behind it was freed after upload, so start again.
-canvas.addEventListener("webglcontextrestored", () => location.reload());
 
 // Prioritize the selected look and both visible lanes. A paused show stops prefetching.
 // Others leave once `keep` are loaded and they have walked off.

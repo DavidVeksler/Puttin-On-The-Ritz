@@ -50,7 +50,7 @@ for (const phase of ["loop", "rapid", "orbit", "portrait", "paused"]) {
   row(`${phase}: draw calls, median`, ...at, "drawCalls", "median");
   row(`${phase}: triangles, median`, ...at, "triangles", "median");
 }
-for (const when of ["firstModel", "lap1", "lap2", "lap3"]) {
+for (const when of ["realtimeLoop", "firstModel", "lap1", "lap2", "lap3"]) {
   const at = ["memory", when];
   row(`${when}: people loaded`, ...at, "people");
   row(`${when}: textures / Three.js`, ...at, "textures");

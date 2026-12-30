@@ -5,7 +5,7 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 // Compiles an object's shaders off the main thread before it joins the scene.
 // The program key depends on the render target, the lights and the fog, so each
 // material is compiled against what it will really be drawn into.
-export function warmer(renderer, scene, camera, target) {
+export function warmer(renderer, scene, camera, target, painted) {
   const shadow = new T.WebGLRenderTarget(1, 1),
     kept = new WeakSet();
   function compile(object, into, fog) {
@@ -38,6 +38,7 @@ export function warmer(renderer, scene, camera, target) {
     return group;
   }
   return async (object) => {
+    await painted;
     compile(object, target, scene.fog);
     compile(depths(object), shadow, null);
     const limit = performance.now() + 20000;

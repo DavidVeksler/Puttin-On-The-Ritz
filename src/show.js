@@ -77,7 +77,7 @@ function forget() {
 function dropMips(map) {
   for (const level of map.mipmaps) level.data = null;
 }
-export function company(scene, renderer, { prepare, workers }) {
+export function company(scene, renderer, { prepare, painted, workers }) {
   const basis = new KTX2Loader()
     .setTranscoderPath("/basis/")
     .setWorkerLimit(workers)
@@ -157,6 +157,7 @@ export function company(scene, renderer, { prepare, workers }) {
       for (const part of [...Object.values(attributes), index])
         (part.isInterleavedBufferAttribute ? part.data : part).onUpload(forget);
     }
+    await painted;
     // Uploads go one to a task. Then nothing is left to stall the first frame.
     for (const path of new Set(used)) {
       const map = await maps.get(path).texture;
