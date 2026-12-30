@@ -1,0 +1,174 @@
+{
+ "label": "before",
+ "profile": "phone",
+ "settings": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "cpu": 4,
+  "touch": true
+ },
+ "launches": {},
+ "phases": {
+  "rapid": {
+   "seconds": 40.4,
+   "drawnFps": 7.6,
+   "frameMs": {
+    "median": 66.7,
+    "p95": 400,
+    "p99": 1316.5,
+    "max": 1683.2
+   },
+   "longFrames": {
+    "over33": 277,
+    "over50": 197,
+    "over100": 91
+   },
+   "cpuMs": {
+    "median": 25,
+    "p95": 96.2
+   },
+   "gpuMs": null,
+   "drawCalls": {
+    "median": 114,
+    "max": 126
+   },
+   "triangles": {
+    "median": 1468256,
+    "max": 1975378
+   },
+   "longTasks": {
+    "count": 274,
+    "ms": 33512,
+    "max": 1689
+   },
+   "waitingMs": 0,
+   "blankFrames": 0
+  },
+  "orbit": {
+   "seconds": 33.7,
+   "drawnFps": 21.4,
+   "frameMs": {
+    "median": 33.4,
+    "p95": 66.7,
+    "p99": 166.7,
+    "max": 716.7
+   },
+   "longFrames": {
+    "over33": 357,
+    "over50": 75,
+    "over100": 19
+   },
+   "cpuMs": {
+    "median": 18.6,
+    "p95": 33.9
+   },
+   "gpuMs": null,
+   "drawCalls": {
+    "median": 90,
+    "max": 142
+   },
+   "triangles": {
+    "median": 1060076,
+    "max": 1968283
+   },
+   "longTasks": {
+    "count": 138,
+    "ms": 10292,
+    "max": 706
+   },
+   "waitingMs": 0,
+   "blankFrames": 0
+  },
+  "portrait": {
+   "seconds": 5,
+   "drawnFps": 25.1,
+   "frameMs": {
+    "median": 33.4,
+    "p95": 50.1,
+    "p99": 50.1,
+    "max": 66.6
+   },
+   "longFrames": {
+    "over33": 52,
+    "over50": 1,
+    "over100": 0
+   },
+   "cpuMs": {
+    "median": 22,
+    "p95": 26.4
+   },
+   "gpuMs": null,
+   "drawCalls": {
+    "median": 130,
+    "max": 130
+   },
+   "triangles": {
+    "median": 1501582,
+    "max": 1501582
+   },
+   "longTasks": {
+    "count": 3,
+    "ms": 169,
+    "max": 63
+   },
+   "waitingMs": 0,
+   "blankFrames": 0
+  },
+  "paused": {
+   "seconds": 5,
+   "drawnFps": 20.3,
+   "frameMs": {
+    "median": 50,
+    "p95": 66.7,
+    "p99": 83.4,
+    "max": 316.6
+   },
+   "longFrames": {
+    "over33": 67,
+    "over50": 14,
+    "over100": 1
+   },
+   "cpuMs": {
+    "median": 24.4,
+    "p95": 33.4
+   },
+   "gpuMs": null,
+   "drawCalls": {
+    "median": 137,
+    "max": 137
+   },
+   "triangles": {
+    "median": 1646075,
+    "max": 1646075
+   },
+   "longTasks": {
+    "count": 42,
+    "ms": 2569,
+    "max": 293
+   },
+   "waitingMs": 0,
+   "blankFrames": 0
+  }
+ },
+ "memory": {},
+ "system": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (NVIDIA, NVIDIA RTX 2000 Ada Generation Laptop GPU (0x000028B8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 3,
+  "viewport": [
+   390,
+   844
+  ],
+  "drawingBuffer": [
+   643,
+   1392
+  ],
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+  "memoryGB": 64
+ },
+ "errors": []
+}

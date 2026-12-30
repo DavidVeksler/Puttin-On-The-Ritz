@@ -1,0 +1,177 @@
+{
+ "label": "final",
+ "profile": "desktop",
+ "settings": {
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "cpu": 1
+ },
+ "launches": {
+  "local": {
+   "cold": {
+    "firstPaintMs": 88,
+    "firstFrameMs": 493,
+    "firstModelMs": 1117,
+    "shaderBlockingMs": 21,
+    "programs": 24,
+    "MBToFirstModel": 0
+   },
+   "warm": {
+    "firstPaintMs": 76,
+    "firstFrameMs": 457,
+    "firstModelMs": 1073,
+    "shaderBlockingMs": 18,
+    "programs": 24,
+    "MBToFirstModel": 0
+   },
+   "samples": {
+    "cold": [
+     {
+      "firstPaintMs": 84,
+      "firstFrameMs": 493,
+      "firstModelMs": 1102,
+      "shaderBlockingMs": 20,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 100,
+      "firstFrameMs": 552,
+      "firstModelMs": 1228,
+      "shaderBlockingMs": 21,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 88,
+      "firstFrameMs": 492,
+      "firstModelMs": 1117,
+      "shaderBlockingMs": 21,
+      "programs": 24,
+      "MBToFirstModel": 0
+     }
+    ],
+    "warm": [
+     {
+      "firstPaintMs": 76,
+      "firstFrameMs": 457,
+      "firstModelMs": 1073,
+      "shaderBlockingMs": 19,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 80,
+      "firstFrameMs": 474,
+      "firstModelMs": 1075,
+      "shaderBlockingMs": 18,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 72,
+      "firstFrameMs": 452,
+      "firstModelMs": 1051,
+      "shaderBlockingMs": 18,
+      "programs": 24,
+      "MBToFirstModel": 0
+     }
+    ]
+   }
+  },
+  "4g": {
+   "cold": {
+    "firstPaintMs": 292,
+    "firstFrameMs": 5041,
+    "firstModelMs": 18493,
+    "shaderBlockingMs": 19,
+    "programs": 24,
+    "MBToFirstModel": 18.2
+   },
+   "warm": {
+    "firstPaintMs": 164,
+    "firstFrameMs": 562,
+    "firstModelMs": 1157,
+    "shaderBlockingMs": 19,
+    "programs": 24,
+    "MBToFirstModel": 0
+   },
+   "samples": {
+    "cold": [
+     {
+      "firstPaintMs": 288,
+      "firstFrameMs": 5041,
+      "firstModelMs": 18493,
+      "shaderBlockingMs": 19,
+      "programs": 24,
+      "MBToFirstModel": 18.2
+     },
+     {
+      "firstPaintMs": 292,
+      "firstFrameMs": 5148,
+      "firstModelMs": 19778,
+      "shaderBlockingMs": 19,
+      "programs": 24,
+      "MBToFirstModel": 18.2
+     },
+     {
+      "firstPaintMs": 292,
+      "firstFrameMs": 5040,
+      "firstModelMs": 18371,
+      "shaderBlockingMs": 18,
+      "programs": 24,
+      "MBToFirstModel": 18.2
+     }
+    ],
+    "warm": [
+     {
+      "firstPaintMs": 156,
+      "firstFrameMs": 546,
+      "firstModelMs": 1152,
+      "shaderBlockingMs": 19,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 164,
+      "firstFrameMs": 562,
+      "firstModelMs": 1188,
+      "shaderBlockingMs": 19,
+      "programs": 24,
+      "MBToFirstModel": 0
+     },
+     {
+      "firstPaintMs": 164,
+      "firstFrameMs": 567,
+      "firstModelMs": 1157,
+      "shaderBlockingMs": 17,
+      "programs": 24,
+      "MBToFirstModel": 0
+     }
+    ]
+   }
+  }
+ },
+ "phases": {},
+ "memory": {},
+ "system": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (NVIDIA, NVIDIA RTX 2000 Ada Generation Laptop GPU (0x000028B8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "viewport": [
+   1920,
+   1080
+  ],
+  "drawingBuffer": [
+   1920,
+   1080
+  ],
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+  "memoryGB": 64
+ },
+ "errors": []
+}

@@ -1,0 +1,118 @@
+{
+ "label": "before",
+ "profile": "phone",
+ "settings": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "dpr": 3,
+  "cpu": 4,
+  "touch": true
+ },
+ "launches": {},
+ "phases": {},
+ "memory": {
+  "firstModel": {
+   "textures": 21,
+   "geometries": 36,
+   "programs": 42,
+   "liveGlTextures": 21,
+   "workers": 2,
+   "people": 1,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 131.5,
+   "bufferMB": 11.8,
+   "renderbufferMB": 1.6,
+   "jsHeapMB": 18.9,
+   "arrayBuffersMB": 84.4,
+   "processPrivateMB": {
+    "renderer": 344.3,
+    "GPU": 619.7
+   },
+   "transferredMB": 22.8
+  },
+  "lap1": {
+   "textures": 147,
+   "geometries": 224,
+   "programs": 94,
+   "liveGlTextures": 147,
+   "workers": 2,
+   "people": 16,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 409.8,
+   "bufferMB": 146,
+   "renderbufferMB": 44.5,
+   "jsHeapMB": 20.6,
+   "arrayBuffersMB": 658.4,
+   "processPrivateMB": {
+    "renderer": 1259.2,
+    "GPU": 1418.6
+   },
+   "transferredMB": 134.5
+  },
+  "lap2": {
+   "textures": 147,
+   "geometries": 224,
+   "programs": 94,
+   "liveGlTextures": 147,
+   "workers": 2,
+   "people": 16,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 409.8,
+   "bufferMB": 146,
+   "renderbufferMB": 44.5,
+   "jsHeapMB": 20.8,
+   "arrayBuffersMB": 658.4,
+   "processPrivateMB": {
+    "renderer": 1257.9,
+    "GPU": 1432.6
+   },
+   "transferredMB": 134.5
+  },
+  "lap3": {
+   "textures": 147,
+   "geometries": 224,
+   "programs": 94,
+   "liveGlTextures": 147,
+   "workers": 2,
+   "people": 16,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 409.8,
+   "bufferMB": 146,
+   "renderbufferMB": 44.5,
+   "jsHeapMB": 20.9,
+   "arrayBuffersMB": 658.4,
+   "processPrivateMB": {
+    "renderer": 1235.7,
+    "GPU": 1433.7
+   },
+   "transferredMB": 134.5
+  }
+ },
+ "system": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 3,
+  "viewport": [
+   390,
+   844
+  ],
+  "drawingBuffer": [
+   643,
+   1392
+  ],
+  "os": "win32 10.0.26300",
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "memoryGB": 128
+ },
+ "errors": []
+}

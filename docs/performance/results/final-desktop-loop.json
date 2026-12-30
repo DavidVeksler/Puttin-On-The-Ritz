@@ -1,0 +1,93 @@
+{
+ "label": "final",
+ "profile": "desktop",
+ "settings": {
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "cpu": 1
+ },
+ "launches": {},
+ "phases": {
+  "loop": {
+   "seconds": 123.2,
+   "drawnFps": 59.2,
+   "frameMs": {
+    "median": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 233.3
+   },
+   "longFrames": {
+    "over33": 15,
+    "over50": 7,
+    "over100": 3
+   },
+   "cpuMs": {
+    "median": 1.7,
+    "p95": 3.5
+   },
+   "gpuMs": {
+    "median": 3.99,
+    "p95": 5.83
+   },
+   "drawCalls": {
+    "median": 140,
+    "max": 150
+   },
+   "triangles": {
+    "median": 979025,
+    "max": 1324439
+   },
+   "longTasks": {
+    "count": 8,
+    "ms": 871,
+    "max": 244
+   },
+   "waitingMs": 0,
+   "blankFrames": 0
+  }
+ },
+ "memory": {
+  "realtimeLoop": {
+   "textures": 64,
+   "geometries": 130,
+   "programs": 40,
+   "liveGlTextures": 63,
+   "workers": 4,
+   "people": 8,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 230.1,
+   "bufferMB": 52,
+   "renderbufferMB": 101.1,
+   "jsHeapMB": 15.1,
+   "arrayBuffersMB": 126.6,
+   "processPrivateMB": {
+    "renderer": 797.5,
+    "GPU": 896.5
+   },
+   "transferredMB": 140.5
+  }
+ },
+ "system": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (NVIDIA, NVIDIA RTX 2000 Ada Generation Laptop GPU (0x000028B8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "viewport": [
+   1920,
+   1080
+  ],
+  "drawingBuffer": [
+   1920,
+   1080
+  ],
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i9-13950HX",
+  "memoryGB": 64
+ },
+ "errors": []
+}
