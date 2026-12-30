@@ -3,6 +3,7 @@
 | Run the show, controls, sources | README.md |
 | Finish or export a character | pipeline/README.md |
 | Cast, camera and music | docs/content.md |
+| Clothing gaps, tears and their check | docs/clothing.md |
 | Lake, balcony, wall, stars | docs/environment.md |
 | Startup, frame pacing, memory, benchmark | docs/performance.md |
 | Publish a revision | docs/deploy.md |
