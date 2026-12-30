@@ -41,7 +41,7 @@ node tools/ship.mjs lookout
 node tools/shapes.mjs baseline/public/models/humans out/export/public/models/humans
 ```
 
-[tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs.
+[tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs. `node tools/shoes.mjs <model.glb> <donor.glb>` replaces damaged shoes, and `node tools/creases.mjs <model.glb> <garment>` relaxes folds that read as splits.
 
 ## Bring another character
 

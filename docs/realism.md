@@ -1,6 +1,6 @@
-# Faces and hair
+# Faces, hair, hands and feet
 
-How the people hold up at face distance, how to compare two versions of them and what is still weak.
+How the people hold up at close range, how to compare two versions of them and what is still weak.
 
 ## Compare
 
@@ -22,6 +22,12 @@ Blinks fall at fixed moments of each person's clock. Compare at `t` 1.8, where n
 - **Locks** (`src/humans/hair.ts`). A card narrows to a lock toward its end, more on short cuts. The coat under the cards stays whole.
 - **Hair edges.** Coverage goes to the four samples of the lens target (`alphaToCoverage`), so edges are antialiased without sorting or blending.
 - **Loose strands** (`pipeline/tools/loose.mjs`). Single hairs that hang close. `pipeline/tools/hair.py` makes new ponytails by the same rule.
+- **Standing** (`HeroWalk.stand`). The pose the models ship in was set for bare feet and spread fingers. At the front mark it is lifted by what the shoes reach below the floor, and hands that hold nothing take the walk's fingers. Before, shoes sank 13 to 45 mm into the deck.
+- **Contact shade** (`src/contact.js`). Both floors darken under each sole, wider and fainter as the foot lifts. It replaces the baked patch in the models, which stayed behind when the feet moved. It covers eight feet at a time.
+- **Shoes** (`pipeline/tools/shoes.mjs`). Moves the shoes of another build of the same person into a finished model, with the skin that is cut to them. The clothes stay untouched. Marchetti and Freya have laced shoes from the wardrobe this way.
+- **Folds** (`pipeline/tools/creases.mjs`). Relaxes cloth that folds back over itself, which reads as a split. Used on the trousers of Osei and, with `--reach 0.06`, of Jiho.
+
+To look at hands, feet or cloth, give the bench joints: `bench.shoot({ id, t: 1.8, on: ["LeftFoot", "RightFoot"], away: 1, rise: 0.3 })`.
 
 ## Evidence, 2026-12-30
 
@@ -44,3 +50,5 @@ Orbiting on a Radeon AI PRO R9700 at 1920 by 1080, two runs of each build: GPU t
 - Facundo and Daichi have a patch of striped skin at the temple. It is in the shared body skin.
 - Skin is even and waxy at the cheeks, with strong shine on the lit side.
 - Xiu and Mei have pale or dark marks on the nape.
+- Trouser hems are uneven at the shoe on Marchetti, Callum and Daichi, and Marchetti's laces come through the right hem in places. The rims of the shoes on Imre, Nadia, Jiho and Xiu are ragged.
+- The ribs of Jiho's knit run in waves, because they follow the garment's stretched coordinates. Other weaves are too fine to see beyond half a metre.

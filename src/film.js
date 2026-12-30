@@ -46,10 +46,10 @@ export function shotAt(film, camera, target = new Vector3()) {
     const k = ease(t, 2.6, 17);
     from = WAITS[0].map((v, i) => mix(v, CLOSING[i], k));
   }
-  target.set(0, mix(from[3], height - 0.2, close), mix(-0.57, -0.57, close));
+  target.set(0, mix(from[3], height - 0.18, close), mix(-0.57, -0.57, close));
   camera.position.set(
     mix(from[0], 0, close),
-    mix(from[1], height - 0.12, close),
+    mix(from[1], height - 0.1, close),
     mix(from[2], 0.34, close),
   );
   camera.lookAt(target);

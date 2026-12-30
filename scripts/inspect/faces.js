@@ -15,6 +15,7 @@ const renderer = new T.WebGLRenderer({
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
 const night = new T.Scene(),
   studio = new T.Scene(),
   camera = new T.PerspectiveCamera(33, 1, 0.035, 200);
@@ -41,7 +42,8 @@ const view = lens(renderer, night, camera),
   });
 /**
  * Holds one person at `t` seconds from the front mark. `angle` is degrees round from the show's own close-up, `away` metres from the eyes
- * and `rise` metres above them. Without `away` the shot is the show's close-up.
+ * and `rise` metres above them. Without `away` the shot is the show's close-up. `on` names joints to look at instead of the eyes, for example
+ * ["RightHand", "RightHandMiddle1"] or ["LeftFoot", "RightFoot"].
  */
 async function shoot({
   id,
@@ -55,6 +57,7 @@ async function shoot({
   fov = 33,
   level,
   only = true,
+  on,
 }) {
   const i = cast.findIndex((c) => c[0] === id),
     { height } = spec.characters[spec.characters[id].actor || id];
@@ -65,8 +68,8 @@ async function shoot({
   camera.fov = fov;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  camera.position.set(0, height - 0.12, 0.34);
-  camera.lookAt(0, height - 0.2, -0.57);
+  camera.position.set(0, height - 0.1, 0.34);
+  camera.lookAt(0, height - 0.18, -0.57);
   camera.updateMatrixWorld();
   const others = actors.slice();
   if (only) others.forEach((_, k) => k !== i && delete actors[k]);
@@ -75,13 +78,19 @@ async function shoot({
   const { hero } = actors[i],
     scene = light === "night" ? night : studio;
   let focus = 0.91;
-  if (away || angle) {
+  if (away || angle || on) {
     hero.group.updateMatrixWorld(true);
-    const eyes = hero.bones
-      .get("Head")
-      .getWorldPosition(new T.Vector3())
-      .applyMatrix4(hero.group.matrixWorld);
-    eyes.y += 0.093;
+    const eyes = new T.Vector3(),
+      joints = on ?? ["Head"];
+    for (const joint of joints)
+      eyes.addScaledVector(
+        hero.bones
+          .get(joint)
+          .getWorldPosition(new T.Vector3())
+          .applyMatrix4(hero.group.matrixWorld),
+        1 / joints.length,
+      );
+    if (!on) eyes.y += 0.093;
     const a = T.MathUtils.degToRad(angle),
       d = away ?? 0.8;
     camera.position
@@ -96,8 +105,10 @@ async function shoot({
   scene.add(hero.group);
   others.forEach((a, k) => a && k !== i && (a.hero.group.visible = false));
   water.tick(clock);
+  // As the show does it: the shadows are drawn with the reflection, from the coarser figures.
   coarse(true);
   scene.updateMatrixWorld();
+  renderer.shadowMap.needsUpdate = true;
   if (scene === night) water.reflect(renderer, camera);
   coarse(false);
   (scene === night ? view : room).draw(focus, 1, 1);
@@ -117,4 +128,4 @@ async function time(shot, frames = 24) {
   }
   return took.sort((a, b) => a - b)[took.length >> 1];
 }
-window.bench = { shoot, time, actors, cast, renderer };
+window.bench = { T, shoot, time, actors, cast, renderer };

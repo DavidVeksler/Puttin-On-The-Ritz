@@ -5,6 +5,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { HeroHuman, loadHuman } from "./humans/hero";
 import { HeroWalk, skirted } from "./humans/walk";
 import { nextTask } from "./kit-geometry";
+import { clearSoles, nextSole } from "./contact";
 import versions from "../assets/human-model-versions.json";
 import spec from "../assets/human-characters.json";
 import wardrobe from "../assets/runway.json";
@@ -145,6 +146,12 @@ export function company(scene, renderer, { prepare, painted, workers }) {
     const runway = new HeroWalk(hero, { dress, parade: true });
     await nextTask();
     hero.setShadows(true);
+    // Baked for somebody who never moves. The floor shades itself under the soles (contact.js).
+    if (hero.shade) {
+      hero.group.remove(hero.shade);
+      hero.shade.geometry.dispose();
+      hero.shade = undefined;
+    }
     hero.group.visible = false;
     // Models fitted in an open bind pose need planted feet and relaxed arms at rest.
     const stance =
@@ -168,7 +175,8 @@ export function company(scene, renderer, { prepare, painted, workers }) {
     }
     await prepare(hero.group);
     scene.add(hero.group);
-    return { hero, walk, runway, stance, used, hair: 0 };
+    const relaxed = spec.characters[id].pose === "relaxed";
+    return { hero, walk, runway, stance, relaxed, used, hair: 0 };
   }
   // The reflection and the shadows are drawn first, from figures one level coarser.
   function coarse(on) {
@@ -181,8 +189,9 @@ export function company(scene, renderer, { prepare, painted, workers }) {
   // `level` pins the detail for inspection. Playback leaves it to the distance.
   // `once` plays the show a single time from an empty stage, for a film.
   function update(clock, camera, lines, level, once) {
+    clearSoles();
     actors.forEach((actor, i) => {
-      const { hero, walk, runway, stance } = actor;
+      const { hero, walk, runway, stance, relaxed } = actor;
       const t = once
         ? clock - i * beat
         : wrap(clock - i * beat + duration / 2) - duration / 2;
@@ -204,8 +213,7 @@ export function company(scene, renderer, { prepare, painted, workers }) {
       const tall =
         (1.7 * renderer.domElement.height * 0.65) /
         (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * distance);
-      actor.hair =
-        once || tall > HAIR_PIXELS * (actor.hair ? 1 : 0.88) ? 0 : 1;
+      actor.hair = once || tall > HAIR_PIXELS * (actor.hair ? 1 : 0.88) ? 0 : 1;
       hero.setPixel(camera.fov, lines);
       const cycle = d / (walk.period * walk.pace) + 0.03;
       // The viewer, wherever the camera is.
@@ -221,7 +229,7 @@ export function company(scene, renderer, { prepare, painted, workers }) {
           if (stance && weight < 1) {
             stance.at(0)(bones);
             hero.step.share = 0;
-          }
+          } else if (weight < 1) walk.stand(relaxed);
           if (parade < 1) walk.at(cycle)(bones);
           if (parade > 0) runway.at(cycle, weight * parade)(bones);
           // The cloth follows the whole walk. Each gait sets its own share, so the blend from one to the other left a skirt half still over moving legs.
@@ -229,6 +237,10 @@ export function company(scene, renderer, { prepare, painted, workers }) {
         },
         1 - weight,
       );
+      for (const side of ["Left", "Right"]) {
+        const [heel, tip] = nextSole() ?? [];
+        if (heel) walk.sole(side, heel, tip);
+      }
     });
   }
   const onStage = (i) => actors[i].hero.group.visible;

@@ -117,10 +117,10 @@ function follow(t) {
   const id = cast[selection][0];
   const height = spec.characters[spec.characters[id].actor || id].height;
   const mix = (a, b) => T.MathUtils.lerp(a, b, blend);
-  orbit.target.set(0, mix(0.91, height - 0.2), -0.57);
+  orbit.target.set(0, mix(0.91, height - 0.18), -0.57);
   camera.position.set(
     mix(0.025, 0),
-    mix(1.24, height - 0.12),
+    mix(1.24, height - 0.1),
     mix(3.6, camera.aspect < 0.8 ? 0.57 : 0.34),
   );
   return blend;
@@ -237,7 +237,8 @@ if (import.meta.env.DEV)
     setPlaying(false);
     portrait = automatic = false;
     selection = i;
-    clock = i * beat + 0.8;
+    // Nobody has their eyes shut at this moment.
+    clock = i * beat + 1.8;
     camera.fov = 20;
     camera.updateProjectionMatrix();
     orbit.target.set(0, 0.85, -0.57);

@@ -1,3 +1,4 @@
+import { contactShader, soles } from "./contact";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -227,6 +228,25 @@ function architecture(scene) {
     metalness: 0.34,
     roughness: 0.56,
   });
+  stage.onBeforeCompile = (p) => {
+    p.uniforms.uSoles = { value: soles };
+    p.vertexShader =
+      "varying vec3 vFloor;\n" +
+      p.vertexShader.replace(
+        "#include <begin_vertex>",
+        `
+      #include <begin_vertex>
+      vFloor=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+    `,
+      );
+    p.fragmentShader =
+      "varying vec3 vFloor;\n" +
+      contactShader +
+      p.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        "outgoingLight*=underSoles(vFloor.xz);\n#include <opaque_fragment>",
+      );
+  };
   box(stage, 0, -0.078, -18.08, 20, 0.156, 12.16);
   // The high back of the shell screens the busy rooms behind the faces.
   const shell = new THREE.Mesh(
@@ -462,6 +482,7 @@ function lake(
     roughness: 0.41,
   });
   runway.onBeforeCompile = (p) => {
+    p.uniforms.uSoles = { value: soles };
     p.uniforms.reflected = water.material.uniforms.tDiffuse;
     p.uniforms.deckMatrix = water.material.uniforms.textureMatrix;
     p.vertexShader =
@@ -476,9 +497,11 @@ function lake(
       );
     p.fragmentShader =
       "uniform sampler2D reflected; varying vec4 reflectedUV; varying vec3 wp;\n" +
+      contactShader +
       p.fragmentShader.replace(
         "#include <opaque_fragment>",
         `
+      outgoingLight*=underSoles(wp.xz);
       vec2 uv=reflectedUV.xy/reflectedUV.w;
       vec3 ray=normalize(cameraPosition-wp);
       float grazing=pow(1.-max(ray.y,0.),4.);

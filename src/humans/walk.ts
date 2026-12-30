@@ -50,6 +50,10 @@ export class HeroWalk implements Walk {
   private readonly fingers: [THREE.Bone, THREE.Quaternion][] = [];
   private readonly stood: THREE.Quaternion[] = [];
   private readonly stoodAt = new THREE.Vector3();
+  /** Metres the shoes reach below the floor in the pose the model ships in, which was set for bare feet. */
+  private readonly sunk: number;
+  /** Heel and tip of each sole, as points of the foot and of the toes. */
+  private readonly ends = {} as Record<'Left' | 'Right', [THREE.Vector3, THREE.Vector3]>;
 
   constructor(private readonly hero: HeroHuman, options: { dress: boolean; parade?: boolean; standing?: boolean }) {
     const shipped = (RESTS as unknown as Record<string, { bones: Record<string, number[]> } | undefined>)[hero.id]?.bones, named = [...hero.bones.keys()];
@@ -73,6 +77,19 @@ export class HeroWalk implements Walk {
     const key = [hero.id, options.dress, !!options.parade, !!options.standing].join();
     this.table = TABLES.get(key) ?? bakeGait(skeleton, this.soles(skeleton), style);
     TABLES.set(key, this.table);
+    const shod = this.soles(skeleton.map(b => ({ ...b, rest: hero.bind(b.name)!.world })));
+    const place = new Map<string, THREE.Vector3>();
+    for (const b of skeleton) { const up = place.get(named[b.parent]); place.set(b.name, up ? b.at.clone().applyQuaternion(hero.bind(named[b.parent])!.world).add(up) : b.at.clone()); }
+    for (const side of ['Left', 'Right'] as const) {
+      const foot = place.get(`${side}Foot`)!, way = place.get(`${side}ToeBase`)!.clone().sub(foot).setY(0).normalize(), low = Math.min(...shod[side].map(p => p.y));
+      const along = shod[side].filter(p => p.y < low + 0.03).sort((a, b) => a.dot(way) - b.dot(way)), few = Math.max(1, along.length >> 3);
+      const end = (points: THREE.Vector3[], inwards: number, bone: string): THREE.Vector3 => {
+        const p = points.reduce((s, q) => s.add(q), new THREE.Vector3()).divideScalar(points.length).addScaledVector(way, inwards).setY(low);
+        return p.sub(place.get(bone)!).applyQuaternion(hero.bind(bone)!.world.clone().invert());
+      };
+      this.ends[side] = [end(along.slice(0, few), 0.015, `${side}Foot`), end(along.slice(-few), -0.02, `${side}ToeBase`)];
+    }
+    this.sunk = hero.floor - Math.min(...[...shod.Left, ...shod.Right].map(p => p.y));
     this.period = this.table.period;
     this.pace = this.table.pace;
     this.fingers.push(...easedFingers(hero, 'Left'), ...easedFingers(hero, 'Right'));
@@ -96,6 +113,17 @@ export class HeroWalk implements Walk {
       this.fingers.forEach(([bone], i) => bone.quaternion.slerp(stand[i], 1 - share));
       hips.position.lerp(this.stoodAt, 1 - share);
     };
+  }
+
+  /** Where the sole is now, in the world. The bones' own matrices end at the figure. Call it once the figure is posed. */
+  sole(side: 'Left' | 'Right', heel: THREE.Vector3, tip: THREE.Vector3): void {
+    [heel, tip].forEach((out, i) => out.copy(this.ends[side][i]).applyMatrix4(this.hero.bones.get(side + (i ? 'ToeBase' : 'Foot'))!.matrixWorld).applyMatrix4(this.hero.group.matrixWorld));
+  }
+
+  /** For somebody who stands in the shipped pose: the shoes on the floor, and hands at ease unless they hold something. The models are fitted with spread fingers. */
+  stand(ease: boolean): void {
+    this.hero.bones.get('Hips')!.position.y += this.sunk;
+    if (ease) for (const [bone, turn] of this.fingers) bone.quaternion.copy(turn);
   }
 
   /** Points of the shoes or bare feet as they stand in the upright pose. */
