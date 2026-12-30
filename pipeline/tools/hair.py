@@ -171,7 +171,8 @@ def ponytail(who):
             reach = 1-.30*rng.random()**2.2; x = f*reach*(n-1); i = np.minimum(x.astype(int), n-2); q = p[i]*(1-(x-i))[:, None]+p[i+1]*(x-i)[:, None]; m = line[i]*(1-(x-i))[:, None]+line[i+1]*(x-i)[:, None]
             cards.append((q, unit(q-m+unit(q-head)*.004), half*rng.uniform(.8, 1.2), 1, reach, rng.normal(0, .5)))
     for p in loose:
-        for _ in range(3): cards.append((p+rng.normal(0, .0009, 3), unit(p-head), .0013, 2, rng.uniform(.8, 1), rng.normal(0, .4)))
+        # Two hairs to a guide, each on its own way, with half of the guide's bow: three broad ones on one line looked like wire.
+        for _ in range(2): q = p[0]+(p[-1]-p[0])*f[:, None]; q = (p+q)/2+rng.uniform(-.006, .006, 3)*f[:, None]; cards.append((q, unit(q-head), .0013*rng.uniform(.22, .38), 2, rng.uniform(.8, 1), rng.normal(0, .4)))
     whole = lambda x: (np.array(x)*1e5).round().astype(int).reshape(-1).tolist(); text = json.dumps({**{k: base[k] for k in ('middle', 'side', 'sheet', 'mean')}, 'coat': {**base['coat'], 'fade': [0 if i < 7*base['coat']['around'] else v for i, v in enumerate(base['coat']['fade'])]}, 'ends': .6, 'rows': n, 'points': whole([c[0] for c in cards]), 'faces': (np.array([c[1] for c in cards])*1e3).round().astype(int).reshape(-1).tolist(), 'half': [round(c[2]*1e5) for c in cards],
         'kind': [c[3] for c in cards], 'reach': [round(float(c[4]), 3) for c in cards], 'column': rng.integers(0, 8, len(cards)).tolist(), 'twist': [round(c[5], 2) for c in cards], 'rooted': 1}, separators=(',', ':'))
     (ROOT/'out/shared/ponytail.json').write_text(text); print('ponytail cards', len(cards), f'{len(text)/1e6:.2f} MB')
