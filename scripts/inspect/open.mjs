@@ -2,7 +2,10 @@
 import { chromium } from "playwright";
 import { basename, join } from "node:path";
 import { createServer } from "vite";
-export async function openBench({ flat = false, models } = {}) {
+// Benches of one process share a server: two would fight over the cache of prepared modules.
+let serving,
+  open = 0;
+async function serve() {
   const server = await createServer({
     server: { host: "127.0.0.1", port: 0, hmr: false, watch: null },
     // The show may be open on another server of this checkout.
@@ -10,6 +13,11 @@ export async function openBench({ flat = false, models } = {}) {
     logLevel: "error",
   });
   await server.listen();
+  return server;
+}
+export async function openBench({ flat = false, models } = {}) {
+  const server = await (serving ??= serve());
+  open++;
   const { port } = server.httpServer.address();
   const browser = await chromium.launch({
     channel: "chrome",
@@ -49,7 +57,10 @@ export async function openBench({ flat = false, models } = {}) {
     },
     close: async () => {
       await browser.close();
-      await server.close();
+      if (!--open) {
+        serving = undefined;
+        await server.close();
+      }
       // A comparison that quietly drew the show's own models would prove nothing.
       if (models && !served) throw Error("No model came from " + models);
     },
