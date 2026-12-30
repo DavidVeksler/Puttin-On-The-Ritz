@@ -176,7 +176,8 @@ export function company(scene, renderer, { prepare, workers }) {
       else hero.show(hero.level, Math.max(hair, hero.level));
     });
   }
-  function update(clock, camera, lines) {
+  // `level` pins the detail for inspection. Playback leaves it to the distance.
+  function update(clock, camera, lines, level) {
     actors.forEach((actor, i) => {
       const { hero, walk, runway, stance } = actor;
       const t = wrap(clock - i * beat + duration / 2) - duration / 2;
@@ -188,7 +189,12 @@ export function company(scene, renderer, { prepare, workers }) {
       hero.group.rotation.y = yaw;
       const distance = at.distanceTo(camera.position);
       hero.setLevel(
-        hero.levelFor(distance, camera.fov, renderer.domElement.height * 0.65),
+        level ??
+          hero.levelFor(
+            distance,
+            camera.fov,
+            renderer.domElement.height * 0.65,
+          ),
       );
       const tall =
         (1.7 * renderer.domElement.height * 0.65) /
@@ -211,11 +217,13 @@ export function company(scene, renderer, { prepare, workers }) {
           }
           if (parade < 1) walk.at(cycle)(bones);
           if (parade > 0) runway.at(cycle, weight * parade)(bones);
+          // The cloth follows the whole walk. Each gait sets its own share, so the blend from one to the other left a skirt half still over moving legs.
+          hero.step.share = weight;
         },
         1 - weight,
       );
     });
   }
   const onStage = (i) => actors[i].hero.group.visible;
-  return { add, remove, onStage, coarse, update };
+  return { add, remove, onStage, coarse, update, actors };
 }

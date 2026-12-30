@@ -29,7 +29,7 @@ Open [localhost port 5392](http://127.0.0.1:5392/). Supply your own soundtrack a
 
 Open **Cast** to see all 16 portraits. Select a face to pause on that look, then press Play to resume the runway. Drag to orbit, scroll to zoom and right-drag to pan. On touch screens use one finger to orbit and two to pinch or pan. Space pauses the show. The arrow keys select looks. The portrait button holds a face for inspection. R restores automatic framing.
 
-Run `npm run check` for TypeScript, metadata, file size and production build checks. With the dev server open and Chrome installed, run `npm test` for desktop and phone viewport tests. Screenshots go to `work/`.
+Run `npm run check` for TypeScript, metadata, file size and production build checks. With the dev server open and Chrome installed, run `npm test` for desktop and phone viewport tests and the [clothing check](docs/clothing.md). Screenshots go to `work/`.
 
 ## Sources and terms
 
