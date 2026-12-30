@@ -21,6 +21,7 @@ Blinks fall at fixed moments of each person's clock. Compare at `t` 1.8, where n
 - **Hairline** (`skinMaterial`, `FACE_COLOR`). The painted scalp fades toward its edge as short strokes on skin. The skin between them is read from a centimetre outside the hair.
 - **Temples** (`FACE_COLOR`). A face picture holds its sitter's own sideburns, cut off at the picture's edge. Beyond the brows the shared skin shows in their place, on every face.
 - **Napes** (`pipeline/tools/nape.mjs`). The bake took hair and collars for solid bodies, so necks had black shade with hard edges. The tool lifts that shade, spreads it over 22 mm and evens the direction light comes from. All 16 models have been through it. Run it on a new model before it ships.
+- **Sideburns** (`pipeline/tools/temples.mjs`). The short cuts laid cards as wide as they are long straight back over the temple. The tool takes those out and grows fine strands down in front of and over the ear, along the edge of each person's own ear, at all four levels of detail. Used on Jiho and Callum.
 - **Locks** (`src/humans/hair.ts`). A card narrows to a lock toward its end, more on short cuts. The coat under the cards stays whole.
 - **Hair edges.** Coverage goes to the four samples of the lens target (`alphaToCoverage`), so edges are antialiased without sorting or blending.
 - **Loose strands** (`pipeline/tools/loose.mjs`). Single hairs that hang close. `pipeline/tools/hair.py` makes new ponytails by the same rule.
@@ -47,7 +48,7 @@ Orbiting on a Radeon AI PRO R9700 at 1920 by 1080, two runs of each build: GPU t
 
 ## Still weak
 
-- Hair is made of flat cards. Temples and sideburns show blocks, most of all on Jiho and Callum, and there are gaps above Jiho's ear.
+- Hair is made of flat cards. Broad cards still show at the front of Jiho's and Callum's fringe, and the cards at the temples of the long cuts look like blocks up close.
 - Marchetti's crop still shows small dark flecks from the side.
 - The shade baked on clothes has the same hard edges that the necks had: dark blotches on the back of Nadia's blouse, for example.
 - Skin is even and waxy at the cheeks, with strong shine on the lit side.
