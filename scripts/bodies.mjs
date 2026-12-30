@@ -9,7 +9,10 @@ const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader"],
 });
-try {
+// Four pages share the work. Each keeps its own look on stage.
+const looks = [...Object.keys(wardrobe).entries()],
+  PAGES = 4;
+async function photograph(some) {
   const page = await browser.newPage({
     viewport: { width: 368, height: 800 },
     deviceScaleFactor: 1.65,
@@ -19,7 +22,7 @@ try {
   await page.addStyleTag({
     content: "header, footer, #line, #status { display: none !important }",
   });
-  for (const [i, id] of Object.keys(wardrobe).entries()) {
+  for (const [i, id] of some) {
     await page.evaluate((i) => window.fullLength(i), i);
     await page.waitForFunction(
       (n) => document.getElementById("look").textContent.startsWith(n),
@@ -45,6 +48,13 @@ try {
       "public/cast/full/" + id + ".avif",
     ]);
   }
+}
+try {
+  await Promise.all(
+    Array.from({ length: PAGES }, (_, k) =>
+      photograph(looks.filter(([i]) => i % PAGES === k)),
+    ),
+  );
 } finally {
   await browser.close();
 }
