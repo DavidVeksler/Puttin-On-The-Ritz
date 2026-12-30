@@ -181,7 +181,15 @@ const cases = {
       [390, 844],
     ]) {
       await page.setViewportSize({ width, height });
-      await page.waitForTimeout(700);
+      // A busy machine may need a moment for the next frame, but it has to come.
+      await page.waitForFunction(
+        (turned) => {
+          const c = document.querySelector("canvas");
+          return Math.abs(c.width / c.height / turned - 1) < 0.01;
+        },
+        width / height,
+        { timeout: 8000 },
+      );
       const [page_, canvas, ratio] = await page.evaluate(() => {
         const c = document.querySelector("canvas");
         return [
@@ -201,7 +209,9 @@ const cases = {
   },
   // A phone may drop the graphics context of a background tab. The show starts over.
   async context() {
-    const { page } = await show({ viewport: { width: 640, height: 400 } });
+    const { page, errors } = await show({
+      viewport: { width: 640, height: 400 },
+    });
     const again = page.waitForEvent("load", { timeout: 30000 });
     await page.evaluate(() => {
       const gl = document.querySelector("canvas").getContext("webgl2");
@@ -212,6 +222,8 @@ const cases = {
     await again;
     await page.waitForSelector("body[data-ready]", { timeout: 30000 });
     await page.waitForFunction(() => __probe.firstModel > 0);
+    // Nothing may be drawn from data that is gone.
+    assert.deepEqual(errors, []);
   },
   // The stage opens before the first person, one failed file is asked for again.
   async slow() {

@@ -14,12 +14,20 @@ cp "$audio" public/live-room.mp3
 npm run check
 npx --no-install wrangler deploy
 js="$(grep -oE 'assets/index-[^"]+\.js' dist/index.html | head -1)"
+# New files can reach the edge later than the page that names them.
+built_assets_live() {
+  local file
+  for file in $(cd dist && ls assets/*.js assets/*.css); do
+    curl -fsS "${resolve[@]}" -m 25 "$URL/$file" -o "$tmp" && cmp -s "$tmp" "dist/$file" || return 1
+  done
+}
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 host="${URL#https://}"
 resolve=()
 for _ in {1..16}; do
   if curl -fsS "${resolve[@]}" -m 12 "$URL/" -o "$tmp" && grep -qF "$js" "$tmp" &&
+    built_assets_live &&
     curl -fsS "${resolve[@]}" -m 25 "$URL/models/humans/imogen.glb" -o "$tmp" && cmp -s "$tmp" dist/models/humans/imogen.glb &&
     curl -fsS "${resolve[@]}" -m 25 "$URL/live-room.mp3" -o "$tmp" && cmp -s "$tmp" dist/live-room.mp3; then
     echo "Live $URL $js"; exit 0

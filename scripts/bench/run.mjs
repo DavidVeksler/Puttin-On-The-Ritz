@@ -69,6 +69,8 @@ async function open(directory, network) {
       ...(profile.swiftshader
         ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
         : ["--ignore-gpu-blocklist"]),
+      // Looking for a proxy can delay the first request by seconds.
+      "--no-proxy-server",
       ...o.chrome.split(" ").filter(Boolean),
     ],
   });
