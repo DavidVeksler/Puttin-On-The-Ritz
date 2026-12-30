@@ -1,0 +1,90 @@
+{
+ "id": "daichi",
+ "imported": "2026-12-22",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 1.0,
+  "age": 0.823,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.05,
+   "caucasian": 0.05,
+   "asian": 0.9
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "36cc314752a0105fd4fc4f03d20ecf2b8a3ee404e7aaf41330f104e19df737e5",
+  "front.png": "7fa08c482b923ee21e9cddd9559270a337042338dc3a2e11aa58bfb4f72b6613",
+  "three_quarter_left.png": "c918c2babb844bf19d061d2d43f9765c1432de3739d62c39011ded8957b5ccab",
+  "three_quarter_right.png": "ad7570c75eb8d02172d605a73751918f5aae86492ef2a0c2098dc58beb42e248"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: a Japanese man, 67 years old, grey hair, dark brown eyes, a broad nose, narrow eyes, thin brows. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: a Japanese man, 67 years old, grey hair, dark brown eyes, a broad nose, narrow eyes, thin brows, natural brows, clean-shaven. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Short neat straight hair brushed up off the forehead, short at the sides, forehead, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 6103,
+ "sheet": {
+  "score": 0.0367,
+  "apart": [
+   0.0305,
+   0.0367
+  ],
+  "open": 0.025,
+  "turns": {
+   "front": 0,
+   "three_quarter_left": -19,
+   "three_quarter_right": 22,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 0,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -17,
+   "apart": 0.0291,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 16,
+   "apart": 0.0269,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}

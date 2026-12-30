@@ -1,0 +1,394 @@
+{
+ "note": "Outfits drawn by a picture model on a mannequin, made solid by an image-to-3D model and cut into garments. The wearer's palette colours them. `for` other than male, female or both: not drawn for new people.",
+ "outfits": {
+  "shirt-chinos": {
+   "for": "both",
+   "body": "jiho",
+   "says": "a loose untucked white linen button-up shirt with a soft collar and rolled sleeves to the elbow, relaxed straight blue chinos, and red low sneakers"
+  },
+  "wrap-dress": {
+   "for": "female",
+   "body": "companion",
+   "says": "a white knee-length wrap dress with short flutter sleeves and a flared skirt that is closed all the way round, and red low sneakers with flat soles",
+   "seed": 7
+  },
+  "blouse-wide": {
+   "for": "nobody yet",
+   "picture": 23,
+   "seed": 5,
+   "body": "companion",
+   "says": "a loose white blouse with a round neckline and long full sleeves gathered at the wrists, wide flowing blue trousers down to the ankle, and red low sneakers with flat soles"
+  },
+  "jacket-trousers": {
+   "for": "both",
+   "body": "jiho",
+   "says": "a white unstructured buttoned work jacket with a stand collar and two chest pockets, long sleeves, relaxed blue pleated trousers, and red leather shoes with flat soles"
+  },
+  "soft-jacket": {
+   "body": "jiho",
+   "follows": "jacket-trousers",
+   "cut": "a short jacket over a straight trouser",
+   "line": "short jacket, long straight leg; volume ends at the upper hip",
+   "shoe": "loafer",
+   "closure": "one button",
+   "activity": [
+    "everyday",
+    "office"
+   ],
+   "taste": [
+    "soft tailoring",
+    "useful pockets"
+   ],
+   "carries": [
+    "top"
+   ],
+   "colors": [
+    "home",
+    "#493d39",
+    "#70493b",
+    "#c3c2ba"
+   ],
+   "fabrics": [
+    "twill",
+    "worsted",
+    "leather",
+    "jersey"
+   ],
+   "says": "a short white unstructured jacket ending at the upper hip with an open rolled collar, two slim flat welt pockets and one button, open at the chest to show a fine yellow knit with a crew neck underneath, pressed straight blue trousers with a sharp front crease, and red leather loafers with flat soles",
+   "inner": true,
+   "for": "both",
+   "fits": [
+    "male",
+    "female"
+   ]
+  },
+  "jacket-knit-laced": {
+   "for": "nobody yet",
+   "body": "jiho",
+   "says": "a short unstructured jacket over a fine knit, pressed straight trousers and laced shoes",
+   "inner": true
+  },
+  "boat-knit-wide": {
+   "for": "nobody yet",
+   "body": "companion",
+   "says": "a fine boat-neck knit with a wide uninterrupted trouser and soft shoes"
+  },
+  "wrap-dress-soft": {
+   "for": "nobody yet",
+   "body": "companion",
+   "says": "the short-sleeved wrap dress with soft closed shoes"
+  },
+  "jacket-work": {
+   "for": "nobody yet",
+   "body": "jiho",
+   "says": "a buttoned work jacket with chest pockets, its own straight trousers and plain shoes"
+  },
+  "boat-knit-trouser": {
+   "for": "female",
+   "body": "companion",
+   "says": "a fine thin boat-neck knit with long sleeves over a straight trouser and loafers"
+  },
+  "soft-jacket-derby": {
+   "for": "male",
+   "body": "jiho",
+   "says": "a short soft jacket over a fine crew-neck knit, straight pressed trousers and laced leather shoes",
+   "inner": true,
+   "activity": [
+    "office"
+   ],
+   "carries": [
+    "top"
+   ],
+   "fabrics": [
+    "twill",
+    "worsted",
+    "leather",
+    "jersey"
+   ]
+  },
+  "shirt-laced": {
+   "for": "both",
+   "body": "jiho",
+   "says": "a loose untucked button-up shirt with rolled sleeves, relaxed straight chinos and laced leather shoes"
+  },
+  "blouse-long": {
+   "for": "female",
+   "body": "companion",
+   "says": "a loose blouse with a round neckline and full sleeves gathered at the wrists over a wide uninterrupted trouser, and loafers"
+  },
+  "cover-up": {
+   "for": "nobody yet",
+   "body": "companion",
+   "says": "an open beach cover-up with a deep V neckline, three-quarter sleeves and fronts that meet at the waist, cut from the wrap dress (scripts/assets/blender/human_coverup.py); the bikini, the knot and the bag that go with it are made on the person"
+  },
+  "wrap-dress-teal": {
+   "for": "female",
+   "body": "companion",
+   "says": "a belted wrap dress with a V neckline, three-quarter sleeves and a flared mid-calf skirt, with pointed flat shoes",
+   "activity": [
+    "office"
+   ],
+   "carries": [],
+   "colors": [
+    "#1b7684",
+    "#1b7684",
+    "#3a231c",
+    "#c3c2ba"
+   ],
+   "fabrics": [
+    "crepe",
+    "crepe",
+    "leather",
+    "jersey"
+   ]
+  },
+  "long-collar": {
+   "body": "companion",
+   "follows": "sweater-skirt",
+   "cut": "a knit with a long collar over a full pleated trouser",
+   "line": "long open collar down to a soft V; full thigh from one deep forward pleat",
+   "shoe": "loafer",
+   "closure": "none",
+   "activity": [
+    "everyday",
+    "teaching"
+   ],
+   "taste": [
+    "knitwear",
+    "long lines"
+   ],
+   "carries": [
+    "top"
+   ],
+   "colors": [
+    "home",
+    "#ddd5c4",
+    "#70493b",
+    "#c3c2ba"
+   ],
+   "fabrics": [
+    "jersey",
+    "worsted",
+    "leather",
+    "jersey"
+   ],
+   "says": "a thin close-fitting fine-gauge white knit top with a small flat folded pointed shirt collar whose two points lie on the chest, and a plain open V neckline with no placket, no buttons and no seam below the point of the V, slim fitted long sleeves on both arms, each ending flat and plain at the wrist bone; the top tucked neatly into high-waisted blue trousers with a flat smooth waistband without belt loops, one deep forward pleat on each leg and a straight full-length leg whose hem touches the shoe, and red-leather penny loafers with flat soles",
+   "for": "female",
+   "fits": [
+    "female"
+   ]
+  },
+  "open-polo": {
+   "cropped": true,
+   "body": "jiho",
+   "follows": null,
+   "cut": "a close short-sleeved polo over a cropped trouser",
+   "line": "close polo to a narrow band at the waist; flat-front straight trouser ending above the ankle bone",
+   "shoe": "secure shoe",
+   "closure": "open collar",
+   "activity": [
+    "everyday",
+    "leisure"
+   ],
+   "taste": [
+    "easy",
+    "sport"
+   ],
+   "carries": [
+    "top"
+   ],
+   "colors": [
+    "#b98a2e",
+    "#493d39",
+    "#70493b",
+    "#c3c2ba"
+   ],
+   "fabrics": [
+    "rib",
+    "worsted",
+    "leather",
+    "jersey"
+   ],
+   "says": "a thin very fine-ribbed white knitted short-sleeved polo shirt with two identical short sleeves, the left one and the right one each ending halfway down the upper arm, both forearms completely bare green, a small open polo collar with a short open placket, the polo worn loose and untucked like a short straight jacket, falling outside the trousers to a narrow ribbed hem band that rests on the hips and covers the top of the trousers, below it blue trousers without pleats, curved front pockets and straight slim legs cropped short so the hems end clearly above the ankle and the bare green ankle bones show, and slim red lace-up leather shoes with flat soles",
+   "for": "male",
+   "fits": [
+    "male"
+   ]
+  },
+  "column-dress": {
+   "body": "companion",
+   "follows": null,
+   "cut": "one long straight column from shoulder to mid-calf",
+   "line": "unbroken front from shoulder to mid-calf; a low pleat at one side",
+   "shoe": "soft flat shoe",
+   "closure": "none",
+   "activity": [
+    "dinner"
+   ],
+   "taste": [
+    "long lines",
+    "restraint"
+   ],
+   "carries": [
+    "top",
+    "bottom"
+   ],
+   "colors": [
+    "home",
+    "home",
+    "#2e3338",
+    "#c3c2ba"
+   ],
+   "fabrics": [
+    "crepe",
+    "crepe",
+    "leather",
+    "jersey"
+   ],
+   "says": "a slim straight white column dress of light drapey fabric, a narrow tube silhouette no wider at the hem than at the hips, falling in one unbroken line from shoulder to mid-calf, a shallow boat neckline, two identical slim long sleeves ending just above the wrists, soft long vertical drape folds, and one clearly visible open inverted pleat in the lower skirt on the left side of the picture only, a darker shadowed fold from knee height down to the hem, no belt, the bare green lower legs clearly showing between the hem and the shoes, and red soft closed slip-on shoes with flat soles",
+   "for": "female",
+   "fits": [
+    "female"
+   ]
+  },
+  "vented-tunic": {
+   "body": "jiho",
+   "follows": null,
+   "cut": "a long tunic over narrow legs",
+   "line": "tunic to the knee, side vents; narrow leg",
+   "shoe": "ankle boot",
+   "closure": "one closure",
+   "activity": [
+    "everyday"
+   ],
+   "taste": [
+    "layers",
+    "craft"
+   ],
+   "carries": [
+    "top"
+   ],
+   "colors": [
+    "home",
+    "#c7b79e",
+    "#66564a",
+    "#c9b590"
+   ],
+   "fabrics": [
+    "crepe",
+    "worsted",
+    "leather",
+    "leather"
+   ],
+   "says": "a light long white tunic whose hem ends just below the knees with no collar and a short open V-shaped notch a hand long cut down from the neckline that clearly shows the green chest through it, no button and no fastening anywhere, one continuous straight vertical front opening with a raised placket edge running from the notch down the middle to the hem, its two front edges slightly parted, long sleeves ending exactly at the wrists, a deep wide open slit vent at each side from the hip to the hem, the front and back panels standing clearly apart so the trousers show through each gap, narrow straight blue trousers, and red slim close-fitting ankle boots with flat soles",
+   "for": "male",
+   "fits": [
+    "male"
+   ]
+  },
+  "club-blouson": {
+   "body": "companion",
+   "follows": "hoodie-jeans",
+   "cut": "a short blouson over a full trouser",
+   "line": "short jacket ending at a high rib hem; full leg from the pleat",
+   "shoe": "canvas court shoe",
+   "closure": "half zip",
+   "activity": [
+    "everyday",
+    "leisure"
+   ],
+   "taste": [
+    "sport",
+    "two zip pulls"
+   ],
+   "carries": [
+    "top"
+   ],
+   "colors": [
+    "home",
+    "#54565b",
+    "#d8c49c",
+    "#f1ebdc"
+   ],
+   "fabrics": [
+    "twill",
+    "worsted",
+    "twill",
+    "leather"
+   ],
+   "trim": "sole",
+   "says": "a short light unlined white zip-up blouson jacket, fully zipped shut from the hem band up to the upper chest so that the jacket is completely closed over the stomach and chest with one straight metal zipper line down the middle, a soft fold-down shirt collar spread open at the throat, set-in shoulder seams that sit on the shoulders, slim straight sleeves with narrow ribbed cuffs, two slim vertical zip pockets, a gathered ribbed hem band snug around the high hip, high-waisted full blue trousers with deep pleats, long enough that the hems rest on the shoes with no bare ankle, and low red canvas court shoes with laces and flat soles",
+   "inner": true,
+   "for": "female",
+   "fits": [
+    "female"
+   ]
+  },
+  "staff-master": {
+   "body": "jiho",
+   "follows": null,
+   "cut": "a short jacket over a straight trouser",
+   "line": "short jacket with a rounded front edge; straight leg",
+   "shoe": "plain dark shoe",
+   "closure": "flush",
+   "activity": [
+    "duty"
+   ],
+   "taste": [],
+   "carries": [],
+   "colors": [
+    "#2e3338",
+    "#2e3338",
+    "#24282c",
+    "#b08a4f"
+   ],
+   "fabrics": [
+    "twill",
+    "twill",
+    "leather",
+    "satin"
+   ],
+   "says": "a short light white uniform jacket with a completely flat collarless round neckline like a crew neck, no collar of any kind, a flush hidden front closure shown only as one thin straight seam, no buttons, no zip, no pockets, no badge, a cutaway front: below the closure the two front edges sweep apart in wide rounded curves, slim set-in shoulders, long straight sleeves with plain cuffs, matching straight full-length blue trousers whose hems rest on the shoes, no bare ankle, and plain red lace-up shoes with round toes and slim smooth flat soles",
+   "trim": "staff",
+   "for": "male",
+   "fits": [
+    "male"
+   ]
+  },
+  "soft-blazer": {
+   "body": "companion",
+   "follows": null,
+   "cut": "a short one-button soft blazer over straight trousers",
+   "line": "narrow notched collar, shaped waist, rounded front; long straight leg",
+   "shoe": "loafer",
+   "closure": "one button",
+   "activity": [
+    "office",
+    "everyday"
+   ],
+   "taste": [
+    "soft tailoring",
+    "long lines"
+   ],
+   "carries": [],
+   "colors": [
+    "#2f5a45",
+    "#ddd5c4",
+    "#70493b",
+    "#ddd5c4"
+   ],
+   "fabrics": [
+    "worsted",
+    "worsted",
+    "leather",
+    "crepe"
+   ],
+   "inner": true,
+   "says": "a light soft unstructured unlined white blazer cut close to the body like a tailored hourglass, soft round natural shoulders with no padding at all, a small narrow notched lapel collar, sides that curve sharply in at the waist and out again over the hip so that clear gaps show between the arms and the narrow waist, the two front panels overlapping and fastened shut with exactly one button at the natural waist, a deep V above the button showing a plain yellow V-neck shell top, below the button the two fronts curving smoothly away in large round corners, ending at the hip, slim sleeves with clean narrow cuffs ending at the wrist bone, high-waisted straight blue trousers with one forward pleat on each leg, and red closed leather penny loafers with flat soles",
+   "for": "woman",
+   "fits": [
+    "woman"
+   ]
+  }
+ }
+}

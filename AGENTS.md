@@ -1,6 +1,7 @@
 | Task | Read this |
 | --- | --- |
 | Run the show, controls, sources | README.md |
+| Generate a new character, rebuild a bundled one | generator/README.md |
 | Finish or export a character | pipeline/README.md |
 | Cast, camera and music | docs/content.md |
 | Clothing gaps, tears and their check | docs/clothing.md |

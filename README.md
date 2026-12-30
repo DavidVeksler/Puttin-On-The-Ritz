@@ -1,6 +1,6 @@
 # Puttin’ On the Ritz
 
-[Watch the runway](https://theritz.davidveksler.com/) · [Watch the film on YouTube](https://youtu.be/GkESZVqAOnE) · [Build a character](pipeline/README.md) · [Explore the setting](docs/environment.md)
+[Watch the runway](https://theritz.davidveksler.com/) · [Watch the film on YouTube](https://youtu.be/GkESZVqAOnE) · [Generate a character](generator/README.md) · [Explore the setting](docs/environment.md)
 
 Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arrives in a normal walk, narrows their stride on the runway, pauses for a close-up and turns back. The browser renders the show in real time.
 
@@ -22,7 +22,10 @@ Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arriv
 
 ## Build a character
 
-The [pipeline](pipeline/) measures a rigged head, builds skin and hair maps, fits eye details and exports four levels of detail. The included lookout example works offline after dependency installation. The optional portrait path starts from fitted head data. See the [input requirements and commands](pipeline/README.md).
+Two stages, both in this repository:
+
+1. The [generator](generator/README.md) turns one line of description into a rigged, dressed character. It draws reference pictures of an invented person, fits a head to them and builds the body, pose, clothes, hair and skin in Blender. Rebuilding a bundled person needs only a CPU. Generating a new one needs a large GPU, Krea 2 and [charbaby](https://github.com/directed-games/charbaby), a separate MIT project that fits the head.
+2. The [finishing pipeline](pipeline/README.md) measures the head, builds face and hair maps, fits eye details and exports four levels of detail. Its lookout example works offline after dependency installation.
 
 ## Study the results
 
@@ -47,4 +50,4 @@ Run `npm run check` for TypeScript, metadata, file size and production build che
 
 ## Sources and terms
 
-The code and the sixteen characters, with their models and textures, are [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).
+The code and the sixteen characters, with their models and textures, are [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [generator sources](generator/README.md#sources-and-licenses), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).

@@ -1,3 +1,5 @@
+// npm run example [-- <id>]: finishes the bundled lookout, or a person that ../generator/tools/to_pipeline.mjs handed over.
+import { readFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -9,11 +11,13 @@ const run = async (command, ...args) => {
   if (stderr) console.warn(stderr.trim());
 };
 const python = process.env.PYTHON || 'python';
-const id = 'lookout';
+const id = process.argv[2] ?? 'lookout';
+const { cut } = JSON.parse(readFileSync('people/people.json', 'utf8'))[id] ?? {};
+if (!cut) throw new Error(`${id} is not in people/people.json`);
 const server = await createServer({ server: { host: '127.0.0.1', port: 5389, strictPort: true } });
 try {
   await server.listen();
-  await run(python, 'tools/hair.py', 'cut', 'tight');
+  await run(python, 'tools/hair.py', 'cut', cut);
   await run(python, 'tools/hair.py', 'sheets');
   await run(python, 'tools/pack.py', 'shared');
   await run(python, 'tools/from_model.py', id);

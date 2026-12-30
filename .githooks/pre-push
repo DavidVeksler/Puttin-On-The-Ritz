@@ -1,4 +1,5 @@
 #!/bin/sh
 set -eu
 npm run check
+if python -c 'import numpy' 2>/dev/null; then python generator/tools/check.py; fi
 if [ -d pipeline/node_modules ]; then (cd pipeline && npm run check); fi

@@ -1,6 +1,6 @@
 # Character finishing pipeline
 
-Start with a rigged Concordia character. The tools measure the eye sockets and skull, build face textures and hair, replace the eyelashes, and bake ambient shading. Export writes a new meshopt-compressed GLB with four levels of detail, KTX2 textures and a character entry. The source rig and its facial expressions stay intact.
+Start with a rigged character from the [generator](../generator/README.md). The tools measure the eye sockets and skull, build face textures and hair, replace the eyelashes, and bake ambient shading. Export writes a new meshopt-compressed GLB with four levels of detail, KTX2 textures and a character entry. The source rig and its facial expressions stay intact.
 
 ![The lookout before and after the model-based pass in the same studio lighting](comparison.webp)
 
@@ -44,6 +44,8 @@ node tools/shapes.mjs baseline/public/models/humans out/export/public/models/hum
 [tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs. `node tools/shoes.mjs <model.glb> <donor.glb>` replaces damaged shoes, and `node tools/creases.mjs <model.glb> <garment>` relaxes folds that read as splits. `node tools/nape.mjs <model.glb>` softens the shade that hair and collars leave on the neck and upper back.
 
 ## Bring another character
+
+For a person built by the generator, `node ../generator/tools/to_pipeline.mjs <id> --cut bob` puts every input below in place. Then run `npm run example -- <id>`. To add one by hand:
 
 The baseline must match Concordia's human mesh names, skin atlas, bind poses, eye geometry, morphs and head metadata. An arbitrary GLB or a portrait alone does not contain these inputs. The roster records the original cast, but only the lookout's pre-finish model and maps are bundled. Add the corresponding entry to `baseline/assets/human-characters.json`, the GLB in `baseline/public/models/humans/`, and the character's color, normal and mask KTX2 files in `baseline/public/textures/humans/`. Set `body` to `own` in the wardrobe table to keep the character's skin. A shared body requires the donor's extracted `out/<donor>/body.png` and KTX2 maps.
 
