@@ -17,6 +17,7 @@ Blinks fall at fixed moments of each person's clock. Compare at `t` 1.8, where n
 ## Rules
 
 - **Eye contact** (`src/humans/hero.ts`, `attend`). At the front mark a person looks at the camera wherever it is. The head turns from where the face already points, because people stand with their heads a little to one side. The eyes close the rest of the way, each for itself, so they converge on a near viewer. Lids that hang at rest lift by a third. The interest fades beyond about 55 degrees to the side.
+- **Smile** (`greets` in `assets/human-characters.json`). Who looks at the camera smiles by this much, 0.75 if it is not given. Imogen has 1.2, a small closed smile. Above 1.5 the mouth stretches.
 - **Lids and eyeballs** (`eyeMaterial`). Light baked into the eye counts for a third. The bake is black wherever the lids covered the eye at that time, and it showed as a line under the eye when they moved. `lidShade` darkens the eye along the lids where they are now.
 - **Hairline** (`skinMaterial`, `FACE_COLOR`). The painted scalp fades toward its edge as short strokes on skin. The skin between them is read from a centimetre outside the hair.
 - **Temples** (`FACE_COLOR`). A face picture holds its sitter's own sideburns, cut off at the picture's edge. Beyond the brows the shared skin shows in their place, on every face.
