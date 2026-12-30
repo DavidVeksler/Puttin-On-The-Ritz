@@ -6,6 +6,7 @@
 | Clothing gaps, tears and their check | docs/clothing.md |
 | Lake, balcony, wall, stars | docs/environment.md |
 | Startup, frame pacing, memory, benchmark | docs/performance.md |
+| Render the demo film | docs/film.md |
 | Publish a revision | docs/deploy.md |
 | Site copy, screenshots and metrics | docs/marketing.md, docs/seo-progress.md |
 
