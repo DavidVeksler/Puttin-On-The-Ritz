@@ -1,6 +1,6 @@
 # Puttin’ On the Ritz
 
-[Watch the runway](https://theritz.davidveksler.com/) · [Build a character](pipeline/README.md) · [Explore the setting](docs/environment.md)
+[Watch the runway](https://theritz.davidveksler.com/) · [Watch the film on YouTube](https://youtu.be/GkESZVqAOnE) · [Build a character](pipeline/README.md) · [Explore the setting](docs/environment.md)
 
 Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arrives in a normal walk, narrows their stride on the runway, pauses for a close-up and turns back. The browser renders the show in real time.
 

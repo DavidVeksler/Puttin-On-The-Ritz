@@ -6,4 +6,5 @@ The entire character set, all sixteen rigged GLB models with their KTX2 textures
 
 - [Download the characters](https://github.com/DavidVeksler/Puttin-On-The-Ritz#download-the-characters)
 - [Runway](https://theritz.davidveksler.com/)
+- [Film of all sixteen looks on YouTube](https://youtu.be/GkESZVqAOnE)
 - [Character tools and example](https://github.com/DavidVeksler/Puttin-On-The-Ritz/tree/main/pipeline)
