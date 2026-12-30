@@ -227,8 +227,21 @@ const FACE_COLOR = /* glsl */`#include <map_fragment>
   vec2 at = faceUv( vMapUv ), inside = step( abs( at - 0.5 ), vec2( 0.499 ) );
   vec4 own = texture2D( uFace, at );
   // The shared scalp has short hair painted on it, told by its roughness (skin.py: scalp from 0.80, a rough beard up to 0.75): it takes this person's colour.
-  float painted = step( 0.6667, vMapUv.x ) * smoothstep( 0.74, 0.80, texture2D( uMask, vMapUv ).r );
-  diffuseColor.rgb = mix( diffuseColor.rgb, uRoots * mix( 0.75, 1.1, smoothstep( 0.02, 0.12, dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ) ), painted );
+  float painted = step( 0.6667, vMapUv.x ) * smoothstep( 0.55, 0.64, texture2D( uMask, vMapUv, 2.0 ).r );
+  if ( painted > 0.0 ) {
+    // Hair does not begin at a line. Read from a coarser level the painted patch fades towards its edge, and there single strokes stand on skin.
+    vec2 texel = vec2( 1.0 / 3072.0, 1.0 / 2048.0 );
+    float here = textureLod( uMask, vMapUv, 4.0 ).r, deep = smoothstep( 0.62, 0.79, here );
+    // The skin between them is that of a centimetre further out, away from the hair.
+    vec2 rise = vec2( textureLod( uMask, vMapUv + vec2( 20.0, 0.0 ) * texel, 5.0 ).r, textureLod( uMask, vMapUv + vec2( 0.0, 20.0 ) * texel, 5.0 ).r ) - textureLod( uMask, vMapUv, 5.0 ).r;
+    vec3 bare = textureLod( map, vMapUv - rise / max( length( rise ), 1e-4 ) * 34.0 * texel, 3.0 ).rgb * diffuse;
+    // Strokes 0.3 mm wide and 3 mm long, combed back and down.
+    vec2 mm = vMapUv * vec2( 960.0, 640.0 ), comb = vec2( mm.x * 0.94 - mm.y * 0.34, mm.x * 0.34 + mm.y * 0.94 );
+    float stroke = 0.65 * wetNoise( comb * vec2( 0.55, 3.4 ) ) + 0.35 * wetNoise( comb * vec2( 1.1, 7.3 ) + 17.0 ), fine = 1.0 - smoothstep( 0.35, 1.1, length( fwidth( comb ) ) * 3.4 );
+    float cover = mix( deep, smoothstep( -0.12, 0.18, deep * 1.2 - stroke ), fine );
+    vec3 hair = uRoots * mix( 0.75, 1.1, smoothstep( 0.02, 0.12, dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ) );
+    diffuseColor.rgb = mix( diffuseColor.rgb, mix( bare, hair, cover ), painted );
+  }
   faceShare = own.a * inside.x * inside.y;
   faceRelief = texture2D( uFaceDetail, at ).rgb;
   diffuseColor.rgb = mix( diffuseColor.rgb, own.rgb, faceShare );
@@ -312,7 +325,7 @@ const LID_PARS = 'uniform vec3 uLidUp[ 2 ], uLidLow[ 2 ];\nfloat lidShade = 1.0,
 const LID_SHADE = /* glsl */`{
     vec3 u = vBall.x < 0.5 ? uLidUp[ 0 ] : uLidUp[ 1 ], d = vBall.x < 0.5 ? uLidLow[ 0 ] : uLidLow[ 1 ];
     float over = u.x + u.y * ball.x + u.z * ball.x * ball.x - ball.y, under = ball.y - d.x - d.y * ball.x - d.z * ball.x * ball.x;
-    lidShade = mix( 0.42, 1.0, smoothstep( -0.02, 0.30, over ) ) * mix( 0.72, 1.0, smoothstep( 0.0, 0.12, under ) );
+    lidShade = mix( 0.42, 1.0, smoothstep( -0.02, 0.30, over ) ) * mix( 0.62, 1.0, smoothstep( 0.0, 0.16, under ) );
   }
   ball = transpose(`;
 /** The bright sky about a light, or its shade, mirrored in the cornea: some degrees wide, so it is there from any distance a face is seen from. */
@@ -386,7 +399,9 @@ const EYE_DIRECT = /* glsl */`
 export function eyeMaterial(look: EyeLook, shared: SharedMaps, finish?: Finish, lids?: LidLines): THREE.MeshStandardMaterial {
   const three = (): THREE.Vector3[] => [new THREE.Vector3(), new THREE.Vector3()];
   const uniforms = {
-    uEyeMap: { value: shared.eye }, uEyeFrame: { value: new THREE.Matrix3() }, uGaze: { value: new THREE.Vector4() }, uPupil: { value: 0.34 }, uBakeAmount: { value: 1 },
+    uEyeMap: { value: shared.eye }, uEyeFrame: { value: new THREE.Matrix3() }, uGaze: { value: new THREE.Vector4() }, uPupil: { value: 0.34 },
+    // What the lids covered while the light was baked is black there, and shows as a line under the eye when they move. Lids that are known shade the eye where they are.
+    uBakeAmount: { value: lids ? 0.35 : 1 },
     uIris: { value: new THREE.Color(look.iris) }, uIrisRim: { value: new THREE.Color(look.rim) }, uWhite: { value: new THREE.Color(look.white) }, uCorner: { value: look.corner ?? 0 },
     ...(lids ? { uLidUp: { value: three() }, uLidLow: { value: three() } } : {})
   };

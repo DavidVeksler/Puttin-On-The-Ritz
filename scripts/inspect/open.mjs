@@ -15,7 +15,11 @@ async function serve() {
   await server.listen();
   return server;
 }
-export async function openBench({ flat = false, models } = {}) {
+export async function openBench({
+  page: name = "index",
+  flat = false,
+  models,
+} = {}) {
   const server = await (serving ??= serve());
   open++;
   const { port } = server.httpServer.address();
@@ -42,7 +46,7 @@ export async function openBench({ flat = false, models } = {}) {
       });
     });
   await page.goto(
-    `http://127.0.0.1:${port}/scripts/inspect/index.html${flat ? "?flat" : ""}`,
+    `http://127.0.0.1:${port}/scripts/inspect/${name}.html${flat ? "?flat" : ""}`,
   );
   await page.waitForFunction(() => window.bench, undefined, {
     timeout: 60000,

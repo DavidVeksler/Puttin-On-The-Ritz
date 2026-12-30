@@ -10,6 +10,7 @@ export interface IdleState {
   turns: { bone: string; x: number; y: number; z: number }[];
   lift: Vector3; blink: number;
   /** 0 empty, 1 full: the shape of the ribs (the `breath` shape of skin and clothes). */ breath: number; gaze: [number, number]; pupil: number;
+  /** The small jumps the gaze makes about what it rests on. */ fixation?: [number, number];
   /** Expressions, 0 to 1; a brow below 0 is drawn down. Only faces with the shapes show them (scripts/assets/humans/face-looks.py). */ smile?: number; brow?: number;
 }
 const DEG = Math.PI / 180;
@@ -82,6 +83,7 @@ function look(state: IdleState, t: number, seed: number, interval: number, targe
   state.turns.push({ bone: 'Neck', x: -headPitch * 0.4, y: headYaw * 0.4, z: 0 }, { bone: 'Head', x: -headPitch * 0.6 + drift, y: headYaw * 0.6, z: drift * 0.6 });
   // Small jumps of fixation a few times a second keep the eyes alive.
   const jitter = (n: number): number => (hash(Math.floor(t * 1.9 + hash(n)) + seed + n) - 0.5) * 1.1 * DEG;
+  state.fixation = [jitter(3) * 0.6, jitter(8) * 0.6];
   state.gaze = [eyeYaw - headYaw + jitter(3), eyePitch - headPitch + jitter(8)];
   feel(state, t, seed);
 }
