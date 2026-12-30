@@ -1,6 +1,6 @@
 # Puttin’ On the Ritz
 
-[Watch the runway](https://theritz.davidveksler.com/) · [Watch the film on YouTube](https://youtu.be/GkESZVqAOnE) · [Build a character](pipeline/README.md) · [Explore the setting](docs/environment.md)
+[Watch the runway](https://theritz.davidveksler.com/) · [Watch the film on YouTube](https://youtu.be/GkESZVqAOnE) · [Generate a character](generator/README.md) · [Explore the setting](docs/environment.md)
 
 Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arrives in a normal walk, narrows their stride on the runway, pauses for a close-up and turns back. The browser renders the show in real time.
 
@@ -20,9 +20,32 @@ Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arriv
 - [Textures](public/textures/humans/): KTX2 skin, face, hair and cloth maps. They are separate from the GLBs.
 - [Materials](src/humans/): the Three.js code that joins the two. [Character data](assets/human-characters.json) names the maps each model uses. The walk is code as well, so the GLBs hold no animation clips. Other engines need their own materials.
 
-## Build a character
+## Generate a character
 
-The [pipeline](pipeline/) measures a rigged head, builds skin and hair maps, fits eye details and exports four levels of detail. The included lookout example works offline after dependency installation. The optional portrait path starts from fitted head data. See the [input requirements and commands](pipeline/README.md).
+The code that made the cast is here too. One line of description becomes a rigged, dressed character:
+
+```sh
+cd generator
+python tools/new_person.py marta --who "a Portuguese woman, 41 years old, dark brown hair, green-brown eyes, olive skin" --sex female --age 41 --ancestry caucasian
+```
+
+1. **Pictures.** Krea 2 Turbo draws an invented person from four sides. Face landmarks check that every view shows the same person.
+2. **Head.** [charbaby](https://github.com/directed-games/charbaby), a separate MIT project, fits a 3D head to the pictures and recovers the skin color without the studio light.
+3. **Colors and choices.** Eyes, brows, hair and skin tone are read from the pictures. Haircut, outfit, height and build are chosen unless you set them.
+4. **Body.** Blender combines sculpted anatomy with the MakeHuman rig, poses the figure, fits the clothes, grows hair and lashes, bakes shade and writes four levels of detail.
+5. **Finish.** The [finishing pipeline](pipeline/README.md) refines the face maps and eyes and grows the final hair.
+
+![Top: the generated pictures of an invented person. Bottom: her 3D model after finishing.](generator/example.webp)
+
+Top: the generated pictures of an invented person. Bottom: her 3D model after finishing. The command above took 16.7 minutes on 2026-12-30 on a Ryzen 9 5950X with a Radeon AI PRO R9700: 5.0 for the pictures, 8.3 for the head and 3.3 for the body. Finishing took 1.2 more.
+
+| To do this | You need |
+| --- | --- |
+| Rebuild one of the bundled people | Blender 4.5, Node, Python, PowerShell 7 and KTX-Software. No GPU for the build |
+| Generate a new person | Also a large GPU (developed on 32 GB), Forge with Krea 2 Turbo, charbaby and about 48 GB of models |
+| Finish a character | Node, Python, KTX-Software and a WebGL 2 browser |
+
+New people wear one of 22 bundled outfits. The generator makes invented adults only. See the [setup guide](generator/README.md) for installation, settings and limits, and the [pipeline guide](pipeline/README.md) for haircuts and export.
 
 ## Study the results
 
@@ -47,4 +70,4 @@ Run `npm run check` for TypeScript, metadata, file size and production build che
 
 ## Sources and terms
 
-The code and the sixteen characters, with their models and textures, are [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).
+The code and the sixteen characters, with their models and textures, are [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [generator sources](generator/README.md#sources-and-licenses), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).

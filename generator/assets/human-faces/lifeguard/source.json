@@ -1,0 +1,90 @@
+{
+ "id": "lifeguard",
+ "imported": "2026-12-26",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 0.0,
+  "age": 0.546,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.05,
+   "caucasian": 0.9,
+   "asian": 0.05
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "5cb5a4dacb4ae2c9651476dca04de3fbe145cbed54d56ea92349208822f4d6a6",
+  "front.png": "6e954a37ffb11e9a600775cc6609255daf446393898c3f196e05c9c669098fc6",
+  "three_quarter_left.png": "cf878bc421089dfdb94636fe3f9b0e5f51e603eac6db3fe52f308a5011b42120",
+  "three_quarter_right.png": "62165651ff533cf22d53de43c4720df5e93cdd62f4e0c96f0b0da2c03cad586c"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: an ordinary woman, 31 years old, white, sun-tanned skin with many freckles over nose and cheeks, grey-green eyes, sun-bleached dark blond hair, long oval face, strong straight nose with a slight bump on the bridge, rather thin lips, broad jaw, slightly uneven brows, faint lines beside the eyes, plain weathered open-air look, not a model. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: an ordinary woman, 31 years old, white, sun-tanned skin with many freckles over nose and cheeks, grey-green eyes, sun-bleached dark blond hair, long oval face, strong straight nose with a slight bump on the bridge, rather thin lips, broad jaw, slightly uneven brows, faint lines beside the eyes, plain weathered open-air look, not a model, natural brows, no make-up. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Hair tied back tightly in a low bun, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 7303,
+ "sheet": {
+  "score": 0.0372,
+  "apart": [
+   0.0372,
+   0.0357
+  ],
+  "open": 0.002,
+  "turns": {
+   "front": 0,
+   "three_quarter_left": -23,
+   "three_quarter_right": 24,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 0,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -22,
+   "apart": 0.036,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 23,
+   "apart": 0.0411,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}

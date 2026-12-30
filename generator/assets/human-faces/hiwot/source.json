@@ -1,0 +1,90 @@
+{
+ "id": "hiwot",
+ "imported": "2026-12-22",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 0.0,
+  "age": 0.546,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.9,
+   "caucasian": 0.05,
+   "asian": 0.05
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "dd8bc004276d4c7cc462c1d4ba80e6a64f700dd8b5d64974bf85d1d860aa8d07",
+  "front.png": "44123c7e10f090bc594efa22cb3928158ce8813cab1e7859efab76d755f03197",
+  "three_quarter_left.png": "4ef31059ac37f62001cbd73dda5a56c42b7582f0bf9c1221718af1d357c90676",
+  "three_quarter_right.png": "11c68e21c6d9b4112d578b26278af9c2aa51f4b33d309390b6ab2544a1ba9b53"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: an Ethiopian woman, 31 years old, black hair, brown eyes, thin brows, full lips, large eyes. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: an Ethiopian woman, 31 years old, black hair, brown eyes, thin brows, full lips, large eyes, natural brows, no make-up. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Tightly curled hair drawn back in a low bun, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 6139,
+ "sheet": {
+  "score": 0.0388,
+  "apart": [
+   0.0388,
+   0.0376
+  ],
+  "open": 0.001,
+  "turns": {
+   "front": -1,
+   "three_quarter_left": -22,
+   "three_quarter_right": 24,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -1,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -17,
+   "apart": 0.0375,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 19,
+   "apart": 0.0405,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}

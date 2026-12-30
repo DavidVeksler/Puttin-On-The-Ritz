@@ -1,0 +1,90 @@
+{
+ "id": "jiho",
+ "imported": "2026-12-22",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 1.0,
+  "age": 0.577,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.05,
+   "caucasian": 0.05,
+   "asian": 0.9
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "94ef189f985c127d50b7db6a31aed615fa7459453c9a5d1791074deb841c75d2",
+  "front.png": "19964c120b3ab54f68287a0d49e0add88eba6c8651415287a01899a5a513f59e",
+  "three_quarter_left.png": "ba54ff8c33a7718af3589baf1007c795fd963d8dc3c4503fa71fc807bf968a3a",
+  "three_quarter_right.png": "52c2c5d47a42c9540b086d4fe27a45c2d9493c8e68baa83c0270df7e683282f6"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: a Korean man, 35 years old, dark brown eyes. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: a Korean man, 35 years old, dark brown eyes, natural brows, clean-shaven. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Short neat straight hair brushed up off the forehead, short at the sides, forehead, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 6103,
+ "sheet": {
+  "score": 0.0457,
+  "apart": [
+   0.033,
+   0.0457
+  ],
+  "open": 0.005,
+  "turns": {
+   "front": 0,
+   "three_quarter_left": -24,
+   "three_quarter_right": 25,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 0,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -23,
+   "apart": 0.0312,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 23,
+   "apart": 0.0393,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "rowan",
+ "imported": "2026-12-22",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 0.0,
+  "age": 0.52,
+  "muscle": 0.46,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "caucasian": 0.85,
+   "asian": 0.1,
+   "african": 0.05
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "d06eb2d71f03c359dbad653ebf8eba22b6942eb96a2e4832ba7dd2f2a55850d6",
+  "front.png": "534eff6635621a7226f66d2d1911df40561560f5725196dd8e086fed873886f0",
+  "profile_left.png": "c1f77e17500d57a9d88508f9765abffa3f5819c9548c7329e46ffe229b835916",
+  "three_quarter_left.png": "7009d2bda594047aabc4a1e6d7ee12ed71e34da915750d1eb8ded26872484ac5",
+  "three_quarter_right.png": "9a4f66bea7ed6ae35e4be639b6ae21b915ccbb6455e5d36ec2d6bbf9d236cb0a"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented woman, the trial's person A (docs/specs/charbaby-trial.md). No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: a woman in her late twenties, fair lightly tanned skin, light freckles, brown eyes, natural brows, no make-up. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Hair tied back tightly in a low bun, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 5303,
+ "redraw": "each panel again at 1536 px, seed 7, 24 steps, denoise 0.30 for the face views and 0.16 for the back",
+ "models": {
+  "krea/Krea-2-Turbo": "the pictures, through Forge",
+  "Qwen/Qwen-Image-Edit-2509": "d3968ef930e841f4c73640fb8afa3b306a78167e",
+  "huawei-bayerlab/marigold-v2-0": "cdf9810fb690886391a63aec012b5f501064fb0d",
+  "prs-eth/marigold-normals-v1-1": "09cfdd258cb281fa006cf1afcd2284376d16687d",
+  "prs-eth/marigold-iid-appearance-v1-1": "e7280a0a0fc5a0df0b36050882b3d8b77da22fd9"
+ }
+}

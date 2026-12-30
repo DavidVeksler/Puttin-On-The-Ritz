@@ -1,0 +1,90 @@
+{
+ "id": "vasilisa",
+ "imported": "2026-12-22",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 0.0,
+  "age": 0.485,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.05,
+   "caucasian": 0.9,
+   "asian": 0.05
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "079fcec366825acd92fde2a2ceb9ccd33eb861f867981d8a08c472be97ac1b00",
+  "front.png": "754ee155a7608e17787dc3e0913f32d9d7e02687dddcbf51ccd4bbb4a9eed84b",
+  "three_quarter_left.png": "17034ad6c6d53e2fc4fcb2dba0bbfd2a96c7d4001f82bfffb31a06471039f4b0",
+  "three_quarter_right.png": "6009915cedd3449d098c9cd557709f9b980b664c36d4e98690f3e768996782d4"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: a Russian woman, 23 years old, long red hair, green eyes, fair skin, light freckles. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: a Russian woman, 23 years old, long red hair, green eyes, fair skin, light freckles, natural brows, no make-up. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Hair tied back tightly in a low bun, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 6102,
+ "sheet": {
+  "score": 0.0362,
+  "apart": [
+   0.0323,
+   0.0362
+  ],
+  "open": 0.002,
+  "turns": {
+   "front": 0,
+   "three_quarter_left": -21,
+   "three_quarter_right": 23,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 0,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -23,
+   "apart": 0.0371,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 23,
+   "apart": 0.0381,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "id": "imogen",
+ "imported": "2026-12-23",
+ "charbaby": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+ "check_run": "ok: every head view used the GPU models",
+ "phenotype": {
+  "gender": 0.0,
+  "age": 0.662,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "proportions": 0.9,
+  "height": 0.55,
+  "cupsize": 0.6,
+  "firmness": 0.6,
+  "race": {
+   "african": 0.05,
+   "caucasian": 0.9,
+   "asian": 0.05
+  }
+ },
+ "pictures_sha256": {
+  "back.png": "b968e7cc4fa19a96496a4bb7a19a38ce7c7f1ef93028e7c0b1d4d7f1f2d171b3",
+  "front.png": "4a14e634de610ab70f939f5b95476308bd6251e2e39733109193f0b5d5493355",
+  "three_quarter_left.png": "6cc3639afefd6a6edfed5a2bd972e7bb45faca3617ce638ff9ea247c7a72aa4a",
+  "three_quarter_right.png": "c819d9d2d046831fe8cc96344367a052b6132399a28bc9fbfb0869d32bbbb065"
+ },
+ "color_box": [
+  717,
+  3502,
+  2605,
+  4096
+ ],
+ "color_map": [
+  4096,
+  4096
+ ],
+ "about": "An invented person: a British woman, 46 years old, white, fair lightly freckled skin, grey-blue eyes, ash-blonde hair, long face, straight nose, wide mouth. No real person's likeness.",
+ "prompt": "Character turnaround reference sheet of one person, the same person in every panel: a British woman, 46 years old, white, fair lightly freckled skin, grey-blue eyes, ash-blonde hair, long face, straight nose, wide mouth, natural brows, no make-up. Exactly five head-and-shoulders photographs side by side in one row at the same scale, all different: 1. front view, facing the camera. 2. three-quarter view, the head turned 45 degrees with the nose pointing towards the left edge of the picture, both eyes visible. 3. three-quarter view, the head turned 45 degrees with the nose pointing towards the right edge of the picture, both eyes visible. 4. full side profile with the nose pointing towards the left edge of the picture, one eye visible. 5. back of the head. Neutral relaxed expression, mouth closed, eyes open looking straight ahead relative to the head. Hair tied back tightly in a low bun, hairline, ears and jaw fully visible. Plain charcoal crew-neck T-shirt. Plain flat light grey background. Soft even light from all sides, no cast shadows, no shine on the skin. Real photograph, natural skin with visible pores, sharp focus, no text, no labels, no retouching.",
+ "seed": 6101,
+ "sheet": {
+  "score": 0.0421,
+  "apart": [
+   0.0421,
+   0.0305
+  ],
+  "open": 0.006,
+  "turns": {
+   "front": 0,
+   "three_quarter_left": -25,
+   "three_quarter_right": 21,
+   "back": null
+  }
+ },
+ "redraw": {
+  "front": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 0,
+   "apart": 0,
+   "ok": true
+  },
+  "three_quarter_left": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": -24,
+   "apart": 0.0394,
+   "ok": true
+  },
+  "three_quarter_right": {
+   "seed": 7,
+   "denoise": 0.3,
+   "turn": 22,
+   "apart": 0.0351,
+   "ok": true
+  },
+  "back": {
+   "seed": 7,
+   "denoise": 0.16,
+   "turn": null,
+   "apart": 0,
+   "ok": true
+  }
+ },
+ "models": {
+  "pictures": "krea/Krea-2-Turbo",
+  "normals": "prs-eth/marigold-normals-v1-1@09cfdd25",
+  "light removal": "huawei-bayerlab/marigold-v2-0@cdf9810f on Qwen/Qwen-Image-Edit-2509@d3968ef9",
+  "appearance": "prs-eth/marigold-iid-appearance-v1-1@e7280a0a"
+ }
+}
