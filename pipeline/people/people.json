@@ -1,88 +1,108 @@
 {
   "companion": {
+    "displayName": "Imre",
     "cut": "bob",
     "body": "own"
   },
   "hiwot": {
+    "displayName": "Hiwot",
     "cut": "coils",
     "body": "companion"
   },
   "daichi": {
+    "displayName": "Daichi",
     "cut": "parted",
     "body": "companion"
   },
   "facundo": {
+    "displayName": "Facundo",
     "cut": "parted",
     "body": "companion"
   },
   "jiho": {
+    "displayName": "Jiho",
     "cut": "short",
     "body": "companion"
   },
   "callum": {
+    "displayName": "Callum",
     "cut": "short",
     "body": "own"
   },
   "xiu": {
+    "displayName": "Xiu",
     "cut": "lob",
     "body": "companion"
   },
   "xiu-column": {
+    "displayName": "Xiu",
     "cut": "bob",
     "body": "companion"
   },
   "vasilisa": {
+    "displayName": "Vasilisa",
     "cut": "long",
     "body": "companion"
   },
   "imogen": {
+    "displayName": "Imogen",
     "cut": "curls",
     "body": "companion"
   },
   "lifeguard": {
+    "displayName": "Mara",
     "cut": "ponytail",
     "body": "own"
   },
   "beach-guest": {
+    "displayName": "Elise",
     "cut": "waves",
     "body": "own"
   },
   "petros": {
+    "displayName": "Petros",
     "cut": "short",
     "body": "own",
     "from": "model"
   },
   "lookout": {
+    "displayName": "Osei",
     "cut": "tight",
     "body": "own",
     "from": "model"
   },
   "marchetti": {
+    "displayName": "Marchetti",
     "cut": "crop",
     "from": "model",
     "body": "companion"
   },
   "sunbather-knee": {
+    "displayName": "Nadia",
     "cut": "bob",
     "body": "own",
     "from": "model"
   },
   "shuttle-observer": {
+    "displayName": "Yuna",
     "cut": "bob",
     "from": "model",
     "body": "companion"
   },
   "shuttle-observer-2": {
+    "displayName": "Freya",
     "cut": "lob",
     "from": "model",
     "body": "companion"
   },
   "shuttle-reader": {
+    "displayName": "Idris",
     "cut": "tight",
     "from": "model",
     "body": "companion"
   },
   "shuttle-glider": {
+    "displayName": "Tomas",
     "cut": "short",
     "from": "model",
     "body": "companion"

@@ -196,12 +196,15 @@ function render(now) {
   $("line").style.transform = "scaleX(" + (progress % 1) + ")";
   if (shown !== selection) {
     shown = selection;
+    prepare();
     const [, name, outfit] = cast[selection];
     $("name").textContent = name;
     $("outfit").textContent = outfit;
-    $("look").textContent = "Look 0" + (selection + 1) + " / 0" + cast.length;
+    $("look").textContent =
+      "Look " + String(selection + 1).padStart(2, "0") + " / " + cast.length;
   }
   $("status").hidden = ready.has(selection);
+  document.body.dataset.loaded = String(ready.has(selection));
   const blend = automatic ? follow(((progress % 1) - 1) * beat + stop) : 0;
   orbit.update();
   actors.update(clock, camera);
@@ -214,16 +217,30 @@ function render(now) {
   else renderer.render(scene, camera);
 }
 
-async function start() {
-  for (const i of [0, 1, 6, 2, 5, 3, 4]) {
-    await actors.add(i);
-    ready.add(i);
-    if (!i) renderer.setAnimationLoop(render);
+// Prioritize the selected look and both visible lanes. A paused show stops prefetching.
+let loading = false;
+async function prepare() {
+  if (loading) return;
+  loading = true;
+  try {
+    for (;;) {
+      const i = [0, 1, -1, 2, -2, 3]
+        .map((offset) => (selection + offset + cast.length) % cast.length)
+        .find((n) => !ready.has(n));
+      if (i === undefined) break;
+      await actors.add(i);
+      ready.add(i);
+      if (ready.size === 1) {
+        document.body.dataset.ready = "true";
+        renderer.setAnimationLoop(render);
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    renderer.setAnimationLoop(null);
+    fail("The cast could not load. Reload to try again.");
+  } finally {
+    loading = false;
   }
-  document.body.dataset.ready = "true";
 }
-start().catch((e) => {
-  console.error(e);
-  renderer.setAnimationLoop(null);
-  fail("The cast could not load. Reload to try again.");
-});
+prepare();

@@ -16,3 +16,32 @@ for (const path of readdirSync("public", { recursive: true })) {
 }
 for (const file of ["sitemap.xml", "llms.txt", "robots.txt"])
   assert(statSync("public/" + file).size);
+const json = (file) => JSON.parse(readFileSync(file, "utf8"));
+const cast = json("assets/human-characters.json").characters;
+const people = json("pipeline/people/people.json");
+const baseline = json(
+  "pipeline/baseline/assets/human-characters.json",
+).characters;
+for (const [id, entry] of Object.entries(cast)) {
+  const actor = entry.actor || id;
+  assert(entry.displayName?.trim(), id);
+  assert.equal(entry.displayName, people[actor].displayName, id);
+  if (baseline[id])
+    assert.equal(entry.displayName, baseline[id].displayName, id);
+}
+const looks = Object.keys(json("assets/runway.json"));
+assert.equal(
+  new Set(looks.map((id) => cast[id].displayName)).size,
+  looks.length,
+);
+for (const id of looks) {
+  assert(statSync("public/models/humans/" + id + ".glb").size);
+  const { actor, finish } = cast[id];
+  for (const map of [
+    finish.sheet,
+    ...["color", "normal", "mask"].map((k) => finish.body + "-" + k),
+    (actor || id) + "-face",
+    (actor || id) + "-face-detail",
+  ])
+    assert(statSync("public/textures/humans/" + map + ".ktx2").size);
+}

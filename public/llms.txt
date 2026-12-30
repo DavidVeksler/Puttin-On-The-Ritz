@@ -1,6 +1,6 @@
 # Puttin’ On the Ritz
 
-An interactive Three.js runway for seven characters from Concordia. The MIT pipeline fits eyes and hair, prepares skin textures and exports a rigged model at four levels of detail.
+An interactive Three.js runway for sixteen characters from Concordia. The MIT pipeline fits eyes and hair, prepares skin textures and exports a rigged model at four levels of detail.
 
 - [Runway](https://theritz.davidveksler.com/)
 - [Character tools and example](https://github.com/DavidVeksler/Puttin-On-The-Ritz/tree/main/pipeline)

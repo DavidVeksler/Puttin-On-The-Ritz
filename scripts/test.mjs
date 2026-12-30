@@ -1,3 +1,5 @@
+import wardrobe from "../assets/runway.json" with { type: "json" };
+import spec from "../assets/human-characters.json" with { type: "json" };
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -7,7 +9,9 @@ const browser = await chromium.launch({
   args: [
     "--enable-unsafe-swiftshader",
     ...(process.env.RITZ_EDGE_IP
-      ? [`--host-resolver-rules=MAP theritz.davidveksler.com ${process.env.RITZ_EDGE_IP}`]
+      ? [
+          `--host-resolver-rules=MAP theritz.davidveksler.com ${process.env.RITZ_EDGE_IP}`,
+        ]
       : []),
   ],
 });
@@ -31,7 +35,7 @@ try {
   });
   await page.goto(process.argv[2] || "http://127.0.0.1:5392/");
   await page.locator("#play[aria-label=Pause]").click();
-  await page.waitForSelector("body[data-ready]", { timeout: 90000 });
+  await page.waitForSelector("body[data-ready]", { timeout: 180000 });
   const shot = async (s) => {
     await page.waitForTimeout(550);
     await page.screenshot({ path: "work/" + s + ".png" });
@@ -46,17 +50,20 @@ try {
   await page.click("#reset");
   await page.setViewportSize({ width: 390, height: 844 });
   await shot("mobile");
-  for (const name of [
-    "Facundo",
-    "Xiu",
-    "Daichi",
-    "Hiwot",
-    "Jiho",
-    "Vasilisa",
-    "Imogen",
-  ]) {
+  const cast = Object.keys(wardrobe).map(
+    (id) => spec.characters[id].displayName,
+  );
+  for (const name of [...cast.slice(1), cast[0]]) {
     await page.click("#next");
     await page.waitForSelector('#name:text("' + name + '")');
+    await page.waitForSelector("body[data-loaded=true]");
+    assert.equal(
+      await page.locator("#look").textContent(),
+      "Look " +
+        String(cast.indexOf(name) + 1).padStart(2, "0") +
+        " / " +
+        cast.length,
+    );
     await shot(name);
   }
   await page.mouse.move(155, 350);

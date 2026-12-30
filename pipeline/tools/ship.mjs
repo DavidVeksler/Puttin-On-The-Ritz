@@ -71,6 +71,7 @@ for (const id of people) {
   console.log(id, (statSync(out).size / 1e6).toFixed(2), 'MB, was', (statSync(`baseline/public/models/humans/${id}.glb`).size / 1e6).toFixed(2));
   exported.characters[id] = {
     ...entries[id],
+    displayName: wears[who]?.displayName ?? entries[who].displayName,
     finish: { body: tint.body, tint: tint.tint.map(x => +x.toFixed(4)), sheet: 'cut-' + cut.sheet, ends: cut.ends },
     look: { ...entries[id].look, brow: made.brow, lash: made.lash, hair: made.hair }
   };

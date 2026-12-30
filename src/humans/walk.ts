@@ -48,7 +48,7 @@ export class HeroWalk implements Walk {
   private readonly stood: THREE.Quaternion[] = [];
   private readonly stoodAt = new THREE.Vector3();
 
-  constructor(private readonly hero: HeroHuman, options: { dress: boolean; parade?: boolean }) {
+  constructor(private readonly hero: HeroHuman, options: { dress: boolean; parade?: boolean; standing?: boolean }) {
     const shipped = (RESTS as unknown as Record<string, { bones: Record<string, number[]> } | undefined>)[hero.id]?.bones, named = [...hero.bones.keys()];
     const moved = /^(Hips|Spine\d?|Neck|Head|(Left|Right)(Shoulder|Arm|ForeArm|Hand|UpLeg|Leg|Foot|ToeBase))$/;
     const skeleton: GaitBone[] = named.map(name => {
@@ -59,6 +59,7 @@ export class HeroWalk implements Walk {
     });
     const own = SPEC.characters[hero.id] as Entry, body = SPEC.characters[bodyOf(hero.id)] as Entry, macro = body.macro?.age ?? 0.5;
     const style = styleOf(hero.id, { height: body.height ?? 1.72, age: macro <= 0.5 ? 1 + macro * 48 : 25 + (macro - 0.5) * 130, dress: options.dress, female: body.base === 'female' }, { ...body.gait, ...own.gait });
+    if (options.standing) Object.assign(style, { stride: 0, arms: 0, hips: 0, width: 0.18, lean: 0 });
     if (options.parade) {
       style.width *= 0.55;
       style.hips *= 1.45;

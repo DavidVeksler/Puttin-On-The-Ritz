@@ -2,7 +2,7 @@
 
 [Watch the runway](https://theritz.davidveksler.com/) · [Build a character](pipeline/README.md) · [Explore the setting](docs/environment.md)
 
-Seven people from Concordia walk the Sky Balcony over a night lake. Each arrives in a normal walk, narrows their stride on the runway, pauses for a close-up and turns back. The browser renders the show in real time.
+Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arrives in a normal walk, narrows their stride on the runway, pauses for a close-up and turns back. The browser renders the show in real time.
 
 ![The runway](docs/marketing-assets/runway.webp)
 
@@ -12,7 +12,7 @@ The [pipeline](pipeline/) measures a rigged head, builds skin and hair maps, fit
 
 ## Study the results
 
-The demo uses seven finished Concordia models. [The renderer](src/humans/) applies their skin, eyes, clothing and hair materials. [The choreography](src/show.js) blends two variations of Concordia's gait at the balcony threshold. [Camera control](src/main.js) frames each face by height.
+The demo uses sixteen finished Concordia models. [The renderer](src/humans/) applies their skin, eyes, clothing and hair materials. [The choreography](src/show.js) blends two variations of Concordia's gait at the balcony threshold. [Camera control](src/main.js) frames each face by height.
 
 ![Imogen in portrait mode](docs/marketing-assets/portrait.webp)
 

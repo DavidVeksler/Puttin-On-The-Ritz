@@ -5,15 +5,13 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { HeroHuman, loadHuman } from "./humans/hero";
 import { HeroWalk, skirted } from "./humans/walk";
 
-export const cast = [
-  ["imogen", "Imogen", "Teal wrap dress"],
-  ["facundo", "Facundo", "Vented tunic"],
-  ["xiu-column", "Xiu", "Column dress"],
-  ["daichi", "Daichi", "Knit jacket"],
-  ["hiwot", "Hiwot", "Club blouson"],
-  ["jiho", "Jiho", "Open polo"],
-  ["vasilisa-blazer", "Vasilisa", "Soft blazer"],
-];
+import spec from "../assets/human-characters.json";
+import wardrobe from "../assets/runway.json";
+export const cast = Object.entries(wardrobe).map(([id, outfit]) => [
+  id,
+  spec.characters[id].displayName,
+  outfit,
+]);
 export const beat = 7.7,
   duration = beat * cast.length;
 export const wrap = (t) => ((t % duration) + duration) % duration;
@@ -97,10 +95,15 @@ export function company(scene, renderer) {
     hero.setShadows(true);
     hero.group.visible = false;
     scene.add(hero.group);
-    actors[i] = { hero, walk, runway };
+    // Models fitted in an open bind pose need planted feet and relaxed arms at rest.
+    const stance =
+      spec.characters[id].pose === "open"
+        ? new HeroWalk(hero, { dress, standing: true })
+        : null;
+    actors[i] = { hero, walk, runway, stance };
   }
   function update(clock, camera) {
-    actors.forEach(({ hero, walk, runway }, i) => {
+    actors.forEach(({ hero, walk, runway, stance }, i) => {
       const t = wrap(clock - i * beat + duration / 2) - duration / 2;
       const p = blocking(t);
       hero.group.visible = !!p;
@@ -123,6 +126,10 @@ export function company(scene, renderer) {
         clock,
         true,
         (bones) => {
+          if (stance && weight < 1) {
+            stance.at(0)(bones);
+            hero.step.share = 0;
+          }
           if (parade < 1) walk.at(cycle)(bones);
           if (parade > 0) runway.at(cycle, weight * parade)(bones);
         },

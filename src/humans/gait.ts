@@ -58,6 +58,7 @@ export function bakeGait(bones: GaitBone[], soles: Record<'Left' | 'Right', THRE
   /** Ankle, tip of the sole (degrees) and bend of the toes for a foot at its own point of the cycle. The floor is y 0. `more` lifts the heel further over the ball. */
   const footAt = (f: Foot, c: number, more = 0): { ankle: THREE.Vector3; tip: number; toes: number } => {
     c = mod(c);
+    if (L === 0) return { ankle: V(f.sign * style.width / 2, -f.heel.y, 0), tip: 0, toes: 0 };
     const tip = closed(FOOT, c) + more, pivot = tip > 0 ? f.tip : f.heel, turned = pivot.clone().negate().applyAxisAngle(V(1), tip * DEG);
     // Where the flat sole's ankle would be: carried back with the floor while the foot stands, then brought forward with the same pace at both ends.
     const flat = (u: number): number => L * (AHEAD - u);
