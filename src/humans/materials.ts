@@ -227,7 +227,8 @@ const FACE_COLOR = /* glsl */`#include <map_fragment>
   vec2 at = faceUv( vMapUv ), inside = step( abs( at - 0.5 ), vec2( 0.499 ) );
   vec4 own = texture2D( uFace, at );
   // The shared scalp has short hair painted on it, told by its roughness (skin.py: scalp from 0.80, a rough beard up to 0.75): it takes this person's colour.
-  float painted = step( 0.6667, vMapUv.x ) * smoothstep( 0.55, 0.64, texture2D( uMask, vMapUv, 2.0 ).r );
+  // The dark fringe of the painting reaches a little further than its roughness: a coarser level takes that in.
+  float painted = step( 0.6667, vMapUv.x ) * smoothstep( 0.52, 0.60, textureLod( uMask, vMapUv, 3.6 ).r );
   if ( painted > 0.0 ) {
     // Hair does not begin at a line. Read from a coarser level the painted patch fades towards its edge, and there single strokes stand on skin.
     vec2 texel = vec2( 1.0 / 3072.0, 1.0 / 2048.0 );
