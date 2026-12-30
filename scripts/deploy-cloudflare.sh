@@ -16,12 +16,18 @@ npx --no-install wrangler deploy
 js="$(grep -oE 'assets/index-[^"]+\.js' dist/index.html | head -1)"
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
+host="${URL#https://}"
+resolve=()
 for _ in {1..16}; do
-  if curl -fsS -m 12 "$URL/" -o "$tmp" && grep -qF "$js" "$tmp" &&
-    curl -fsS -m 25 "$URL/models/humans/imogen.glb" -o "$tmp" && cmp -s "$tmp" dist/models/humans/imogen.glb &&
-    curl -fsS -m 25 "$URL/live-room.mp3" -o "$tmp" && cmp -s "$tmp" dist/live-room.mp3; then
+  if curl -fsS "${resolve[@]}" -m 12 "$URL/" -o "$tmp" && grep -qF "$js" "$tmp" &&
+    curl -fsS "${resolve[@]}" -m 25 "$URL/models/humans/imogen.glb" -o "$tmp" && cmp -s "$tmp" dist/models/humans/imogen.glb &&
+    curl -fsS "${resolve[@]}" -m 25 "$URL/live-room.mp3" -o "$tmp" && cmp -s "$tmp" dist/live-room.mp3; then
     echo "Live $URL $js"; exit 0
   fi
+  # A local resolver can cache the wildcard origin after first publication.
+  ip="$(curl -fsS -m 5 "https://dns.google/resolve?name=$host&type=A" |
+    node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).Answer?.find(r=>r.type===1)?.data || ''" || true)"
+  if [[ "$ip" =~ ^[0-9.]+$ ]]; then resolve=(--resolve "$host:443:$ip"); fi
   sleep 4
 done
 echo "Could not verify deployed assets" >&2

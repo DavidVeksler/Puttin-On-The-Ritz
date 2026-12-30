@@ -4,7 +4,12 @@ import { mkdir } from "node:fs/promises";
 await mkdir("work", { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
-  args: ["--enable-unsafe-swiftshader"],
+  args: [
+    "--enable-unsafe-swiftshader",
+    ...(process.env.RITZ_EDGE_IP
+      ? [`--host-resolver-rules=MAP theritz.davidveksler.com ${process.env.RITZ_EDGE_IP}`]
+      : []),
+  ],
 });
 try {
   const page = await browser.newPage({
