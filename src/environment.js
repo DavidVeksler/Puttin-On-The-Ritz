@@ -404,14 +404,14 @@ vec3 lakeWaves(vec2 uv, float t, float shore, float px, vec2 bend) {
 
 // The lake and the polished deck share one reflection pass. The lake surface
 // sits below the optical plane and its waves break up the reflected image.
-function lake(scene) {
+function lake(scene, [textureWidth, textureHeight] = [768, 512]) {
   const uniforms = {
     ...Reflector.ReflectorShader.uniforms,
     clock: { value: 0 },
   };
   const water = new Reflector(new THREE.CircleGeometry(R + 1, 96), {
-    textureWidth: 768,
-    textureHeight: 512,
+    textureWidth,
+    textureHeight,
     multisample: 0,
     shader: {
       uniforms,
@@ -511,6 +511,9 @@ function lake(scene) {
   let last;
   return {
     reflect,
+    at(time) {
+      water.material.uniforms.clock.value = time;
+    },
     tick(time) {
       const dt = time - last;
       last = time;
@@ -523,9 +526,9 @@ function lake(scene) {
 }
 
 // `ready` settles once the balcony and both pictures are in place.
-export function buildEnvironment(scene, { skyWidth } = {}) {
+export function buildEnvironment(scene, { skyWidth, mirror } = {}) {
   night(scene, skyWidth);
   architecture(scene);
   const kit = balcony(scene);
-  return { ...lake(scene), ready: Promise.all([kit, ...pictures]) };
+  return { ...lake(scene, mirror), ready: Promise.all([kit, ...pictures]) };
 }

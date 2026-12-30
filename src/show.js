@@ -179,10 +179,13 @@ export function company(scene, renderer, { prepare, painted, workers }) {
     });
   }
   // `level` pins the detail for inspection. Playback leaves it to the distance.
-  function update(clock, camera, lines, level) {
+  // `once` plays the show a single time from an empty stage, for a film.
+  function update(clock, camera, lines, level, once) {
     actors.forEach((actor, i) => {
       const { hero, walk, runway, stance } = actor;
-      const t = wrap(clock - i * beat + duration / 2) - duration / 2;
+      const t = once
+        ? clock - i * beat
+        : wrap(clock - i * beat + duration / 2) - duration / 2;
       const p = blocking(t);
       hero.group.visible = !!p;
       if (!p) return;
@@ -201,7 +204,8 @@ export function company(scene, renderer, { prepare, painted, workers }) {
       const tall =
         (1.7 * renderer.domElement.height * 0.65) /
         (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * distance);
-      actor.hair = tall > HAIR_PIXELS * (actor.hair ? 1 : 0.88) ? 0 : 1;
+      actor.hair =
+        once || tall > HAIR_PIXELS * (actor.hair ? 1 : 0.88) ? 0 : 1;
       hero.setPixel(camera.fov, lines);
       const cycle = d / (walk.period * walk.pace) + 0.03;
       // The viewer, wherever the camera is.
@@ -211,7 +215,7 @@ export function company(scene, renderer, { prepare, painted, workers }) {
         weight: (1 - weight) * (1 - smooth(t, 2.55, 2.95)) * 0.95,
       };
       hero.update(
-        clock,
+        once ? clock + duration : clock,
         true,
         (bones) => {
           if (stance && weight < 1) {

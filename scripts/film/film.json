@@ -1,0 +1,45 @@
+{
+  "name": "runway",
+  "out": "F:/FilmWork/puttin-on-the-ritz/demo",
+  "serve": { "dir": "F:/FilmWork/puttin-on-the-ritz/demo/site" },
+  "width": 2560,
+  "height": 1440,
+  "fps": 60,
+  "supersample": 2,
+  "quality": 12,
+  "requireHooks": true,
+  "reusePage": true,
+  "seekable": true,
+  "shots": [
+    {
+      "id": "S1",
+      "title": "Looks 1 to 3",
+      "seconds": 33,
+      "data": { "start": 0 }
+    },
+    {
+      "id": "S2",
+      "title": "Looks 4 to 7",
+      "seconds": 31,
+      "data": { "start": 33 }
+    },
+    {
+      "id": "S3",
+      "title": "Looks 8 to 11",
+      "seconds": 31,
+      "data": { "start": 64 }
+    },
+    {
+      "id": "S4",
+      "title": "Looks 12 to 15",
+      "seconds": 30,
+      "data": { "start": 95 }
+    },
+    {
+      "id": "S5",
+      "title": "Look 16 and close",
+      "seconds": 23,
+      "data": { "start": 125 }
+    }
+  ]
+}

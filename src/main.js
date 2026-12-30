@@ -28,6 +28,8 @@ const context = canvas.getContext("webgl2", {
   powerPreference: "high-performance",
 });
 if (!context) fail("Enable WebGL 2 to see the runway.");
+// A film render (docs/film.md) draws every frame on demand at the size it asks for.
+const filming = import.meta.env.MODE === "film" && !!window.gpuVideo;
 const handheld = matchMedia("(pointer: coarse)").matches;
 // Browsers drop the context of a background tab under memory pressure. The data
 // behind it was freed after upload, so start again, before Three.js draws from it.
@@ -61,7 +63,9 @@ function resize() {
   camera.fov = camera.aspect < 0.9 ? 40 : 33;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(
-    Math.min(devicePixelRatio, 1.65, Math.sqrt(2600000 / (width * height))),
+    filming
+      ? devicePixelRatio
+      : Math.min(devicePixelRatio, 1.65, Math.sqrt(2600000 / (width * height))),
   );
   renderer.setSize(width, height, false);
 }
@@ -91,7 +95,10 @@ const painted = new Promise((done) => {
 });
 const view = lens(renderer, scene, camera),
   prepareObject = warmer(renderer, scene, camera, view.target, painted),
-  water = buildEnvironment(scene, { skyWidth: handheld ? 2048 : undefined }),
+  water = buildEnvironment(scene, {
+    skyWidth: handheld ? 2048 : undefined,
+    mirror: filming ? [2304, 1536] : undefined,
+  }),
   actors = company(scene, renderer, {
     prepare: prepareObject,
     painted,
@@ -290,7 +297,7 @@ function render(now) {
 water.ready
   .then(() => prepareObject(scene))
   .catch(console.error)
-  .then(() => renderer.setAnimationLoop(render));
+  .then(() => filming || renderer.setAnimationLoop(render));
 
 // Prioritize the selected look and both visible lanes. A paused show stops prefetching.
 // Others leave once `keep` are loaded and they have walked off.
@@ -342,4 +349,30 @@ async function prepare() {
     loading = false;
   }
 }
-prepare();
+if (filming) {
+  const { shotAt } = await import("./film.js");
+  let start = 0;
+  window.gpuVideoHooks = {
+    canvas,
+    ready: water.ready
+      .then(() => prepareObject(scene))
+      .then(async () => {
+        for (let i = 0; i < cast.length; i++) await add(i);
+      }),
+    load(shot) {
+      start = shot.data.start;
+    },
+    frame(t) {
+      const { clock, close, focus } = shotAt(start + t, camera);
+      camera.updateMatrixWorld();
+      actors.update(clock, camera, renderer.domElement.height, undefined, true);
+      water.at(start + t);
+      renderer.shadowMap.needsUpdate = true;
+      actors.coarse(true);
+      scene.updateMatrixWorld();
+      water.reflect(renderer, camera);
+      actors.coarse(false);
+      view.draw(focus, T.MathUtils.smoothstep(close, 0.15, 0.93), 1);
+    },
+  };
+} else prepare();
