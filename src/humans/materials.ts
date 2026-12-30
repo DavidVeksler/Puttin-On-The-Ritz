@@ -557,6 +557,9 @@ export const FABRICS: Record<string, Pick<ClothLook, 'threads' | 'relief' | 'rou
   voile: { threads: 4600, relief: 0.10, roughness: 0.62, fuzz: 0.05, sheer: 0.42, rib: 0, diagonal: 0, folds: [0.42, 1.0] },
   // Light cotton of a beach wrap: opaque, a quiet weave, folds that stay.
   cotton: { threads: 2800, relief: 0.13, roughness: 0.78, fuzz: 0.12, sheer: 0.04, rib: 0, diagonal: 0, folds: [0.34, 1.05] },
+  // A pressed shirt: a close smooth weave that keeps no folds. A silk tie: a fine diagonal and a soft shine.
+  poplin: { threads: 6400, relief: 0.05, roughness: 0.72, fuzz: 0.04, sheer: 0, rib: 0, diagonal: 0, folds: [0.05, 0.6] },
+  silk: { threads: 5200, relief: 0.10, roughness: 0.50, fuzz: 0.03, sheer: 0, rib: 0, diagonal: 1, folds: [0.03, 0.4] },
   // Rings and studs, too small to need a material of their own.
   metal: { threads: 900, relief: 0, roughness: 0.24, fuzz: 0, sheer: 0, rib: 0, diagonal: 0, folds: [0, 0] },
   rubber: { threads: 900, relief: 0, roughness: 0.48, fuzz: 0, sheer: 0, rib: 0, diagonal: 0, folds: [0, 0] }

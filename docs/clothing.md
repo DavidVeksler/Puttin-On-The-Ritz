@@ -27,6 +27,15 @@ The detector counts three things in thousandths of the figure's pixels: `skin` e
 
 `pipeline/tools/hang.mjs` lets a top hang straight from the chest to the hips, clear of the trousers, and lengthens it. Jiho's polo had been fitted to a body narrower than his trousers: it narrowed under the arms, stood 4 cm off at the hem and ended at the waistband. It is now 8 cm longer. The part on the hips takes the weights of the trousers under it.
 
+## The tailored suit
+
+Callum's navy jacket, shirt, tie, trousers and shoes are modelled on his own body by `pipeline/tailor/`, with no outside asset. Commands are in [pipeline/README.md](../pipeline/README.md).
+
+- Every piece is a sheet of its own: lapels, collar, flaps, tie and buttons lie on the jacket. Their open edges count as tears in `mesh.mjs`, so his limits there are 9 to 13 m. Judge a change against his own numbers and by eye.
+- Jacket and trousers share the same rounded weights at the hips (`round_hips`), so the front hem stays level and no thigh comes through in a stride.
+- What lies on top lays its shade on the jacket by distance from its edge (`beside`). Without it the lapels vanish at the size of a cast picture.
+- The farthest level goes without that shade, which its triangles would smear. At the two far levels the linings and small trim are left out and the layers stand off further. Otherwise they show through as specks.
+
 ## Known remaining defects
 
 - Freya: the hem creases between the thighs at runway phase 0.25, and a little thigh shows at the edge.
@@ -36,4 +45,4 @@ The detector counts three things in thousandths of the figure's pixels: `skin` e
 - Marchetti: a dark strip under the arm on the street stride.
 - Facundo: a small dark spot on the trouser leg.
 - Mei: a dark mark on the nape.
-- Callum: a small opening at the right trouser hem.
+- Callum: a thin dark line between lapel and collar stand beside the neck, seen only from close by.

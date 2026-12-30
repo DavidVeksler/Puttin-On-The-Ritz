@@ -54,5 +54,5 @@ Orbiting on a Radeon AI PRO R9700 at 1920 by 1080, two runs of each build: GPU t
 - Marchetti's crop still shows small dark flecks from the side.
 - The shade baked on clothes has the same hard edges that the necks had: dark blotches on the back of Nadia's blouse, for example.
 - Skin is even and waxy at the cheeks, with strong shine on the lit side.
-- Trouser hems are uneven at the shoe on Marchetti, Callum and Daichi, and Marchetti's laces come through the right hem in places. The rims of the shoes on Imre, Nadia, Jiho and Xiu are ragged.
+- Trouser hems are uneven at the shoe on Marchetti and Daichi, and Marchetti's laces come through the right hem in places. The rims of the shoes on Imre, Nadia, Jiho and Xiu are ragged.
 - The ribs of Jiho's knit run in waves, because they follow the garment's stretched coordinates. Other weaves are too fine to see beyond half a metre.

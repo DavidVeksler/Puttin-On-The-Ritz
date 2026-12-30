@@ -43,6 +43,18 @@ node tools/shapes.mjs baseline/public/models/humans out/export/public/models/hum
 
 [tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs. `node tools/shoes.mjs <model.glb> <donor.glb>` replaces damaged shoes, `python tools/flats.py <outfit.npz> <body.npz> <out.npz>` models pointed flats on the mannequin of a wardrobe outfit (Python with SciPy, OpenCV and scikit-image; `BLENDER` names the Blender program), and `node tools/creases.mjs <model.glb> <garment>` relaxes folds that read as splits. `node tools/nape.mjs <model.glb>` softens the shade that hair and collars leave on the neck and upper back. `node tools/temples.mjs <model.glb>` regrows the sideburns of the `short` and `parted` cuts in fine strands. `node tools/hang.mjs <model.glb> --longer 0.08` lets a top that nips in at the waist and flares at the hem hang straight from chest to hips.
 
+## Tailor a suit
+
+`tailor/suit.py` models a jacket, shirt, tie, trousers and shoes on a person's own body, and `tailor/dress.mjs` puts them into the finished model in place of the old clothes. Face, hair, eyes and hands stay. The first command runs in `generator/` after `build.ps1 -Only callum -SkipSkin`, with `BLENDER_USER_RESOURCES` set to its `cache/blender-user`. The others run here and take about 40 seconds.
+
+```sh
+blender -b --python-exit-code 1 --python blender/tailor_body.py -- callum cache/humans/callum-tailor.npz
+python tailor/suit.py ../generator/cache/humans/callum-tailor.npz out/tailor/callum
+node tailor/dress.mjs <finished.glb> out/tailor/callum <out.glb>
+```
+
+Start from a finished model that still has the skin its new clothes leave bare. For Callum that is his model at commit `0a07c8b`. The measurements at the top of `suit.py` (hem, break, buttons, gorge) are his; set them again for another body. The dyes and fabrics are five entries under `look.cloth` in `assets/human-characters.json`: jacket, trousers, shoes, shirt, tie. Then follow [docs/clothing.md](../docs/clothing.md) to check it.
+
 ## Bring another character
 
 For a person built by the generator, `node ../generator/tools/to_pipeline.mjs <id> --cut bob` puts every input below in place. Then run `npm run example -- <id>`. To add one by hand:
