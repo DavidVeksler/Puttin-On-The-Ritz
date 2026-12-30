@@ -1,11 +1,13 @@
 // Camera and timeline of the demo film. Only `vite build --mode film` includes this file.
 // See docs/film.md. Everything is a function of the film's own time in seconds.
-import { MathUtils, Vector3 } from "three";
+import * as T from "three";
+import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { beat, cast, stop } from "./show";
 import spec from "../assets/human-characters.json";
 
 // The first look reaches the front mark this long after the film starts.
 export const LEAD = 13;
+const { MathUtils, Vector3 } = T;
 const ease = MathUtils.smootherstep,
   mix = MathUtils.lerp;
 // Where the camera waits before each look: x, y, z and the height it looks at.
@@ -52,4 +54,54 @@ export function shotAt(film, camera, target = new Vector3()) {
   );
   camera.lookAt(target);
   return { clock, look, close, focus: camera.position.distanceTo(target) };
+}
+
+// Four pictures a frame, each moved by part of a pixel. The samples inside one picture are
+// averaged before tone mapping, where a lamp strip outweighs its dark neighbours and its
+// edge stays stepped. These are averaged after it, as the eye sees them.
+const SHIFTS = [
+  [0.125, 0.375],
+  [-0.375, 0.125],
+  [0.375, -0.125],
+  [-0.125, -0.375],
+];
+export function smoother(renderer, camera) {
+  const size = renderer.getDrawingBufferSize(new T.Vector2());
+  const options = { type: T.HalfFloatType, depthBuffer: false };
+  const one = new T.WebGLRenderTarget(size.x, size.y, options),
+    sum = new T.WebGLRenderTarget(size.x, size.y, options);
+  // Three.js tone maps and encodes only for the canvas and for targets marked this way.
+  one.isXRRenderTarget = true;
+  one.texture.colorSpace = T.SRGBColorSpace;
+  const copy = (map, share, blending) =>
+    new FullScreenQuad(
+      new T.ShaderMaterial({
+        uniforms: { map: { value: map }, share: { value: share } },
+        vertexShader:
+          "varying vec2 at; void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}",
+        fragmentShader:
+          "varying vec2 at; uniform sampler2D map; uniform float share; void main(){gl_FragColor=vec4(texture2D(map,at).rgb*share,1.);}",
+        blending,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    );
+  const add = copy(one.texture, 1 / SHIFTS.length, T.CustomBlending),
+    show = copy(sum.texture, 1, T.NoBlending);
+  add.material.blendSrc = add.material.blendDst = T.OneFactor;
+  return (draw) => {
+    SHIFTS.forEach(([x, y], i) => {
+      camera.setViewOffset(size.x, size.y, x, y, size.x, size.y);
+      // A turned disc in each picture reads four times as many points of the blur.
+      draw(one, (i * Math.PI) / 7);
+      renderer.setRenderTarget(sum);
+      if (!i) renderer.clear();
+      renderer.autoClear = false;
+      add.render(renderer);
+      renderer.autoClear = true;
+    });
+    camera.clearViewOffset();
+    renderer.setRenderTarget(null);
+    show.render(renderer);
+  };
 }

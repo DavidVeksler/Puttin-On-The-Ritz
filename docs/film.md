@@ -24,4 +24,6 @@ node scripts/film/titles.mjs $W/site $W/titles
 node scripts/film/assemble.mjs $W "../music-local/outputs/ritz-1929/Ritz - Live Room.wav" $W/film.mp4
 ```
 
+Each frame is 16 pictures averaged: twice the size each way, and four of those moved by part of a pixel (`smoother` in `src/film.js`). They are averaged after tone mapping, since the lamp strips are several times brighter than white and stay stepped when averaged before it. The blur behind a close-up reads 96 points a picture, not 28.
+
 The first look reaches the front mark after 13 seconds (`LEAD`), so the last one walks off as the song ends. A change of cast size or of `beat` needs new scene lengths in `film.json` and new times in `assemble.mjs`. The film plays the show once from an empty stage. The site loops.

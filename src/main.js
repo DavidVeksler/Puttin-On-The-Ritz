@@ -93,11 +93,11 @@ const painted = new Promise((done) => {
     done();
   }
 });
-const view = lens(renderer, scene, camera),
+const view = lens(renderer, scene, camera, filming ? 96 : undefined),
   prepareObject = warmer(renderer, scene, camera, view.target, painted),
   water = buildEnvironment(scene, {
     skyWidth: handheld ? 2048 : undefined,
-    mirror: filming ? [2304, 1536] : undefined,
+    mirror: filming ? [2304, 1536, 4] : undefined,
   }),
   actors = company(scene, renderer, {
     prepare: prepareObject,
@@ -350,7 +350,8 @@ async function prepare() {
   }
 }
 if (filming) {
-  const { shotAt } = await import("./film.js");
+  const { shotAt, smoother } = await import("./film.js");
+  const smooth = smoother(renderer, camera);
   let start = 0;
   window.gpuVideoHooks = {
     canvas,
@@ -372,7 +373,8 @@ if (filming) {
       scene.updateMatrixWorld();
       water.reflect(renderer, camera);
       actors.coarse(false);
-      view.draw(focus, T.MathUtils.smoothstep(close, 0.15, 0.93), 1);
+      const blur = T.MathUtils.smoothstep(close, 0.15, 0.93);
+      smooth((into, turn) => view.draw(focus, blur, 1, into, turn));
     },
   };
 } else prepare();

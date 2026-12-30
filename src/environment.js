@@ -404,7 +404,10 @@ vec3 lakeWaves(vec2 uv, float t, float shore, float px, vec2 bend) {
 
 // The lake and the polished deck share one reflection pass. The lake surface
 // sits below the optical plane and its waves break up the reflected image.
-function lake(scene, [textureWidth, textureHeight] = [768, 512]) {
+function lake(
+  scene,
+  [textureWidth, textureHeight, multisample] = [768, 512, 0],
+) {
   const uniforms = {
     ...Reflector.ReflectorShader.uniforms,
     clock: { value: 0 },
@@ -412,7 +415,7 @@ function lake(scene, [textureWidth, textureHeight] = [768, 512]) {
   const water = new Reflector(new THREE.CircleGeometry(R + 1, 96), {
     textureWidth,
     textureHeight,
-    multisample: 0,
+    multisample,
     shader: {
       uniforms,
       vertexShader: `
