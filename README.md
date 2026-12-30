@@ -6,6 +6,20 @@ Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arriv
 
 ![The runway](docs/marketing-assets/runway.webp)
 
+## Download the characters
+
+**The entire character set is free to download and reuse**, commercial work included, under the [MIT license](LICENSE). Keep the copyright and license notice with copies.
+
+![The cast: sixteen faces](docs/marketing-assets/cast.webp)
+
+![The cast at full length](docs/marketing-assets/cast-full.webp)
+
+[Download everything as a ZIP](https://github.com/DavidVeksler/Puttin-On-The-Ritz/archive/refs/heads/main.zip) or clone the repository. All sixteen are in it:
+
+- [Models](public/models/humans/): one rigged GLB per character with four levels of detail, compressed with meshopt.
+- [Textures](public/textures/humans/): KTX2 skin, face, hair and cloth maps. They are separate from the GLBs.
+- [Materials](src/humans/): the Three.js code that joins the two. [Character data](assets/human-characters.json) names the maps each model uses. The walk is code as well, so the GLBs hold no animation clips. Other engines need their own materials.
+
 ## Build a character
 
 The [pipeline](pipeline/) measures a rigged head, builds skin and hair maps, fits eye details and exports four levels of detail. The included lookout example works offline after dependency installation. The optional portrait path starts from fitted head data. See the [input requirements and commands](pipeline/README.md).
@@ -27,10 +41,10 @@ npm run dev
 
 Open [localhost port 5392](http://127.0.0.1:5392/). Supply your own soundtrack at `public/live-room.mp3` for local playback.
 
-Open **Cast** to see all 16 portraits. Select a face to pause on that look, then press Play to resume the runway. Drag to orbit, scroll to zoom and right-drag to pan. On touch screens use one finger to orbit and two to pinch or pan. Space pauses the show. The arrow keys select looks. The portrait button holds a face for inspection. R restores automatic framing.
+Open **Cast** to see all 16 portraits, and press **Full body** there to see the outfits head to toe. Select a face to pause on that look, then press Play to resume the runway. Drag to orbit, scroll to zoom and right-drag to pan. On touch screens use one finger to orbit and two to pinch or pan. Space pauses the show. The arrow keys select looks. The portrait button holds a face for inspection. R restores automatic framing.
 
 Run `npm run check` for TypeScript, metadata, file size and production build checks. With the dev server open and Chrome installed, run `npm test` for desktop and phone viewport tests and the [clothing check](docs/clothing.md). Screenshots go to `work/`.
 
 ## Sources and terms
 
-The code is [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).
+The code and the sixteen characters, with their models and textures, are [MIT licensed](LICENSE). The runtime and models derive from Concordia Space Habitat revision `81482aa5d0dcdcdeec94143f2dc4d9ab4df81a44`. See the [character sources](assets/human-sources.json), [pipeline notices](pipeline/README.md#source-and-licensing) and [environment credits](docs/environment.md). The Orion Nebula projection is credited to NASA, STScI and Caltech/IPAC. The hosted recording and sky image are outside the MIT grant. Three.js, Basis Universal and the typefaces retain their respective licenses in [public](public/).

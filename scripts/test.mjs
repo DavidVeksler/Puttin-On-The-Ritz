@@ -61,11 +61,21 @@ try {
     Object.keys(wardrobe).length,
   );
   await page.waitForFunction(() =>
-    Array.from(document.querySelectorAll("#grid img")).every(
+    Array.from(document.querySelectorAll("#grid .face")).every(
       (img) => img.naturalWidth > 0,
     ),
   );
   await shot("grid");
+  await page.click("#full-body");
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll("#grid .body")).every(
+      (img) => img.complete && img.naturalWidth > 0,
+    ),
+  );
+  assert.equal(await page.locator("#grid .face:visible").count(), 0);
+  await shot("grid-full");
+  await page.click("#full-body");
+  assert.equal(await page.locator("#grid .body:visible").count(), 0);
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#name").textContent(), "Imogen");
   await page.click("#portrait");
@@ -79,6 +89,9 @@ try {
   await shot("mobile");
   await page.click("#cast");
   await shot("grid-mobile");
+  await page.click("#full-body");
+  await shot("grid-full-mobile");
+  await page.click("#full-body");
   await page.locator("#grid button").last().click();
   await page.waitForSelector('#name:text("Freya")');
   await page.waitForSelector("body[data-loaded=true]");

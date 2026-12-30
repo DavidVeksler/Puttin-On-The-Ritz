@@ -245,6 +245,20 @@ const roster = castPicker(
     prepare();
   },
 );
+// scripts/bodies.mjs photographs each look standing at the front mark.
+if (import.meta.env.DEV)
+  window.fullLength = (i) => {
+    setPlaying(false);
+    portrait = automatic = false;
+    selection = i;
+    clock = i * beat + 0.8;
+    camera.fov = 20;
+    camera.updateProjectionMatrix();
+    orbit.target.set(0, 0.85, -0.57);
+    camera.position.set(0, 1.1, 5.95);
+    orbit.update();
+    prepare();
+  };
 let shown = -1,
   drawnClock,
   rested = true;

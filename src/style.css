@@ -301,6 +301,23 @@ a {
 #dismiss {
   font-size: 26px;
 }
+.grid-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#full-body {
+  width: auto;
+  padding: 0 18px;
+  font: 500 11px "Josefin Sans";
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-radius: 30px;
+}
+.reuse {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
 #grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -355,6 +372,34 @@ a {
 }
 #grid button:hover img {
   transform: scale(1.05);
+}
+#roster:not(.bodies) #grid .body,
+#roster.bodies #grid .face {
+  display: none;
+}
+#roster.bodies {
+  width: min(96vw, max(620px, 148dvh), 1440px);
+}
+.bodies #grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+#roster.bodies #grid button {
+  aspect-ratio: auto;
+  background: #080f1e;
+}
+#roster.bodies #grid img {
+  height: auto;
+}
+#roster.bodies #grid span {
+  position: relative;
+  display: block;
+  padding: 8px 0 7px;
+  background: #080f1e;
+}
+@media (max-width: 900px) {
+  .bodies #grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 @media (max-width: 600px) {
   #roster {

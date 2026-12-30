@@ -2,5 +2,8 @@
 
 An interactive Three.js runway for sixteen characters from Concordia. The MIT pipeline fits eyes and hair, prepares skin textures and exports a rigged model at four levels of detail.
 
+The entire character set, all sixteen rigged GLB models with their KTX2 textures, is free to download and reuse under the MIT license, commercial work included.
+
+- [Download the characters](https://github.com/DavidVeksler/Puttin-On-The-Ritz#download-the-characters)
 - [Runway](https://theritz.davidveksler.com/)
 - [Character tools and example](https://github.com/DavidVeksler/Puttin-On-The-Ritz/tree/main/pipeline)
