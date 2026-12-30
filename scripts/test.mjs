@@ -2,12 +2,14 @@ import wardrobe from "../assets/runway.json" with { type: "json" };
 import spec from "../assets/human-characters.json" with { type: "json" };
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 await mkdir("work", { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
   args: [
     "--enable-unsafe-swiftshader",
+    "--autoplay-policy=document-user-activation-required",
     ...(process.env.RITZ_EDGE_IP
       ? [
           `--host-resolver-rules=MAP theritz.davidveksler.com ${process.env.RITZ_EDGE_IP}`,
@@ -34,7 +36,19 @@ try {
     if (r.status() >= 400) console.error(r.status(), r.url());
   });
   await page.goto(process.argv[2] || "http://127.0.0.1:5392/");
+  const hasAudio = process.argv[2] || existsSync("public/live-room.mp3");
+  const paused = () => page.$eval("audio", (a) => a.paused);
+  assert.equal(await paused(), true);
   await page.locator("#play[aria-label=Pause]").click();
+  if (hasAudio) {
+    // The first gesture anywhere starts the music.
+    await page.waitForFunction(
+      () => document.querySelector("audio").currentTime > 0,
+    );
+    assert.equal(await page.locator("#sound span").textContent(), "Sound on");
+    await page.click("#sound");
+    assert.equal(await paused(), true);
+  }
   await page.waitForSelector("body[data-ready]", { timeout: 180000 });
   const shot = async (s) => {
     await page.waitForTimeout(550);
@@ -98,11 +112,11 @@ try {
   await page.mouse.up();
   await shot("orbit");
   await page.click("#reset");
-  if (
-    process.argv[2] ||
-    (await import("node:fs")).existsSync("public/live-room.mp3")
-  ) {
+  if (hasAudio) {
+    // A visitor's mute survives later gestures.
+    assert.equal(await paused(), true);
     await page.click("#sound");
+    assert.equal(await paused(), false);
     await page.waitForFunction(
       () => document.querySelector("audio").currentTime > 0,
     );
