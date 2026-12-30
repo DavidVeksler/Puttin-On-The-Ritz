@@ -38,6 +38,9 @@ export function easedFingers(hero: HeroHuman, side: 'Left' | 'Right', grip = 0):
   return [...easeHand(side, bone => place.get(bone), bone => hero.bind(bone)!.world, bone => hero.bones.get(bone)!.parent!.name, grip)].map(([name, turn]) => [hero.bones.get(name)!, turn]);
 }
 
+/** Cycles already worked out, by person and manner: somebody who comes back walks as before. */
+const TABLES = new Map<string, GaitTable>();
+
 /** A hero human's walk: worked out once for the skeleton, then read from a table. */
 export class HeroWalk implements Walk {
   readonly period: number;
@@ -67,7 +70,9 @@ export class HeroWalk implements Walk {
       style.lean *= 0.4;
       style.toeOut *= 0.6;
     }
-    this.table = bakeGait(skeleton, this.soles(skeleton), style);
+    const key = [hero.id, options.dress, !!options.parade, !!options.standing].join();
+    this.table = TABLES.get(key) ?? bakeGait(skeleton, this.soles(skeleton), style);
+    TABLES.set(key, this.table);
     this.period = this.table.period;
     this.pace = this.table.pace;
     this.fingers.push(...easedFingers(hero, 'Left'), ...easedFingers(hero, 'Right'));

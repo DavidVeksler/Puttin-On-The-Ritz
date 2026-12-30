@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5392 --strictPort",
     "build": "vite build",
-    "check": "tsc --noEmit && node scripts/check.mjs && npm run build",
-    "test": "node scripts/test.mjs"
+    "check": "tsc --noEmit && node scripts/check.mjs && node scripts/quality.test.mjs && npm run build",
+    "test": "node scripts/test.mjs",
+    "stress": "node scripts/stress.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "^6.0.1",

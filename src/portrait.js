@@ -1,7 +1,9 @@
 import * as T from "three";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
-// Only portrait framing uses a depth buffer and a lens pass.
+// Every frame is drawn into this linear HDR target and tone mapped in one last pass, so
+// the stage, its reflection and the close-ups share one set of shader programs. Only
+// close-ups use the depth buffer to blur what lies behind the face.
 export function lens(renderer, scene, camera) {
   const size = new T.Vector2();
   const target = new T.WebGLRenderTarget(1, 1, {
@@ -32,7 +34,7 @@ export function lens(renderer, scene, camera) {
  }
  void main(){
    vec3 color=texture2D(frame,coord).rgb;
-   float radius=strength*smoothstep(focus+.15,focus+3.,distanceAt(coord));
+   float radius=strength>0.?strength*smoothstep(focus+.15,focus+3.,distanceAt(coord)):0.;
    if(radius>.01){
      float samples=1.;
      vec2 dir=vec2(1.,0.);
@@ -51,14 +53,15 @@ export function lens(renderer, scene, camera) {
  }`,
   });
   const quad = new FullScreenQuad(material);
-  return (focus, strength) => {
+  function draw(focus, strength, scale) {
     material.uniforms.strength.value = strength;
-    renderer.getDrawingBufferSize(size);
+    renderer.getDrawingBufferSize(size).multiplyScalar(scale).floor();
     target.setSize(size.x, size.y);
     material.uniforms.focus.value = focus;
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
     quad.render(renderer);
-  };
+  }
+  return { target, draw };
 }

@@ -5,21 +5,35 @@ import { Reflector } from "three/addons/objects/Reflector.js";
 
 const R = 42;
 const TAU = Math.PI * 2;
-const images = new THREE.TextureLoader().setPath("/environment/");
-function picture(file) {
-  const tex = images.load(file);
+// ImageBitmap decodes off the main thread. An <img> would decode during the upload.
+const pictures = [];
+function picture(file, width) {
+  const tex = new THREE.Texture();
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.flipY = false;
+  const load = async () => {
+    const response = await fetch("/environment/" + file);
+    if (!response.ok) throw new Error(file + " " + response.status);
+    tex.image = await createImageBitmap(await response.blob(), {
+      imageOrientation: "flipY",
+      premultiplyAlpha: "none",
+      ...(width && { resizeWidth: width, resizeQuality: "high" }),
+    });
+    tex.needsUpdate = true;
+    tex.onUpdate = () => tex.image.close();
+  };
+  pictures.push(load());
   return tex;
 }
 
 // Concordia rotor one's azimuthal projection, tilted down to the lake.
-function night(scene) {
+function night(scene, width) {
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(82, 48, 24),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
-      uniforms: { uDeep: { value: picture("night-1.avif") } },
+      uniforms: { uDeep: { value: picture("night-1.avif", width) } },
       vertexShader: `
       varying vec3 face;
       void main(){
@@ -217,11 +231,13 @@ function architecture(scene) {
   shell.position.set(0, 1.33, -15.8);
   scene.add(shell);
   box(recess, 0, 0.665, -15.88, 6.1, 1.33, 0.16);
+  // Instanced and single meshes need different programs, so they do not share a material.
+  const rings = [bronze.clone(), brass.clone()];
   for (let j = 0; j < 4; j++) {
     const radius = 3.05 - j * 0.087;
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(radius, j < 2 ? 0.018 : 0.034, 6, 96, Math.PI),
-      j < 2 ? bronze : brass,
+      rings[j < 2 ? 0 : 1],
     );
     ring.position.set(0, 1.33, -15.76);
     scene.add(ring);
@@ -318,6 +334,8 @@ function lanterns(scene) {
   map.colorSpace = THREE.SRGBColorSpace;
   const light = new THREE.SpriteMaterial({
     map,
+    // Blended in linear light, so less of it gives the same glow.
+    color: new THREE.Color().setScalar(0.6),
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -332,9 +350,10 @@ function lanterns(scene) {
 
 function balcony(scene) {
   lanterns(scene);
-  new GLTFLoader()
+  return new GLTFLoader()
     .setMeshoptDecoder(MeshoptDecoder)
-    .load("/environment/balcony.glb", ({ scene: kit }) => {
+    .loadAsync("/environment/balcony.glb")
+    .then(({ scene: kit }) => {
       // Widen only the platform and preserve the neck of the cantilever.
       kit.traverse((o) => {
         if (!o.isMesh) return;
@@ -345,8 +364,9 @@ function balcony(scene) {
           });
         else if (m.name === "glass") {
           m.transparent = true;
-          m.opacity = 0.055;
+          m.opacity = 0.035;
           m.depthWrite = false;
+          m.forceSinglePass = true;
         } else m.color.multiplyScalar(0.23);
       });
       kit.rotation.y = -Math.PI / 2;
@@ -470,30 +490,36 @@ function lake(scene) {
   deck.position.z = -6;
   deck.receiveShadow = true;
   scene.add(deck);
-  const reflect = water.onBeforeRender;
-  water.onBeforeRender = function (...args) {
+  // The caller draws the reflection before the frame, not inside it.
+  const mirror = water.onBeforeRender;
+  water.onBeforeRender = () => {};
+  function reflect(renderer, camera) {
     deck.visible = false;
     try {
-      reflect.apply(this, args);
+      mirror.call(water, renderer, scene, camera);
     } finally {
       deck.visible = true;
     }
-  };
+  }
   // Ignore timeline seeks and loop resets so the lake never jumps.
   let last;
-  return (time) => {
-    const dt = time - last;
-    last = time;
-    if (dt > 0 && dt < 0.5) {
-      const clock = water.material.uniforms.clock;
-      clock.value = (clock.value + dt) % 1024;
-    }
+  return {
+    reflect,
+    tick(time) {
+      const dt = time - last;
+      last = time;
+      if (dt > 0 && dt < 0.5) {
+        const clock = water.material.uniforms.clock;
+        clock.value = (clock.value + dt) % 1024;
+      }
+    },
   };
 }
 
-export function buildEnvironment(scene) {
-  night(scene);
+// `ready` settles once the balcony and both pictures are in place.
+export function buildEnvironment(scene, { skyWidth } = {}) {
+  night(scene, skyWidth);
   architecture(scene);
-  balcony(scene);
-  return lake(scene);
+  const kit = balcony(scene);
+  return { ...lake(scene), ready: Promise.all([kit, ...pictures]) };
 }

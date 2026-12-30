@@ -428,7 +428,7 @@ export function tearMaterial(finish?: Finish): THREE.MeshStandardMaterial {
 
 export function fibreMaterial(color: THREE.ColorRepresentation, finish?: Finish, /** Less than half the brows' light without it. */ lash: THREE.Color = new THREE.Color(color).multiplyScalar(0.45)): THREE.MeshStandardMaterial {
   const uniforms = { uWet: dry(), uBakeAmount: { value: 0 }, uPixel: { value: 0.001 }, uLash: { value: lash } };
-  const material = standard('fibres', { color, roughness: 0.55, transparent: true, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.35 }, finish, shader => {
+  const material = standard('fibres', { color, roughness: 0.55, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, envMapIntensity: 0.35 }, finish, shader => {
     Object.assign(shader.uniforms, uniforms);
     patch(shader, {
       wet: true,

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import assert from "node:assert/strict";
+import { versionOf } from "./versions.mjs";
 const html = readFileSync("index.html", "utf8");
 const title = html.match(/<title>(.+?)<\/title>/s)[1].trim();
 const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
@@ -45,4 +46,17 @@ for (const id of looks) {
     (actor || id) + "-face-detail",
   ])
     assert(statSync("public/textures/humans/" + map + ".ktx2").size);
+}
+// These files are cached for a year under their versions, so the versions must match.
+for (const [versions, folder, ending] of [
+  ["human-model-versions", "models/humans/", ".glb"],
+  ["human-texture-versions", "textures/humans/", ".ktx2"],
+]) {
+  const known = json("assets/" + versions + ".json");
+  for (const file of readdirSync("public/" + folder))
+    assert.equal(
+      known[file.replace(ending, "")],
+      versionOf("public/" + folder + file),
+      file + " differs from assets/" + versions + ".json",
+    );
 }

@@ -4,3 +4,11 @@
   X-Frame-Options: SAMEORIGIN
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+/textures/*
+  Cache-Control: public, max-age=31536000, immutable
+/basis/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/environment/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

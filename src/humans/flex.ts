@@ -54,4 +54,4 @@ export class Flex {
   }
 }
 /** Whether a model ships the shapes. */
-export const flexes = (names: Record<string, number> | undefined): boolean => names?.armUpL !== undefined;
+export const flexes = (names: Record<string, number> | undefined): boolean => names?.armHangL !== undefined;

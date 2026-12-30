@@ -8,6 +8,8 @@ import { buildEnvironment } from "./environment";
 import { company, cast, beat, wrap, stop } from "./show";
 import { castPicker } from "./cast.js";
 import { lens } from "./portrait";
+import { quality } from "./quality";
+import { warmer } from "./warm";
 import spec from "../assets/human-characters.json";
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector("canvas"),
@@ -17,18 +19,22 @@ const fail = (message) => {
   $("status").hidden = false;
   $("status").textContent = message;
 };
-if (
-  !canvas.getContext("webgl2", {
-    antialias: true,
-    alpha: false,
-    powerPreference: "high-performance",
-  })
-)
-  fail("Enable WebGL 2 to see the runway.");
-const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+// The frame is drawn and antialiased in the lens target. The canvas only receives it.
+const context = canvas.getContext("webgl2", {
+  antialias: false,
+  alpha: false,
+  depth: false,
+  powerPreference: "high-performance",
+});
+if (!context) fail("Enable WebGL 2 to see the runway.");
+const handheld = matchMedia("(pointer: coarse)").matches;
+const renderer = new T.WebGLRenderer({ canvas, context, antialias: false });
+// Reading a link log waits for the compiler. Development keeps the messages.
+renderer.debug.checkShaderErrors = import.meta.env.DEV;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(33, 1, 0.035, 200);
 scene.background = new T.Color(0x071328);
@@ -38,18 +44,19 @@ orbit.enableDamping = true;
 orbit.maxPolarAngle = Math.PI * 0.499;
 orbit.minDistance = 0.24;
 orbit.maxDistance = 29;
+// Frames are drawn while something moves, and once after `dirty` is set.
+let dirty = true;
 function resize() {
-  camera.aspect = innerWidth / innerHeight;
+  dirty = true;
+  // CSS sizes the canvas. A width set here would widen a phone's page after it turns.
+  const { clientWidth: width, clientHeight: height } = canvas;
+  camera.aspect = width / height;
   camera.fov = camera.aspect < 0.9 ? 40 : 33;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(
-    Math.min(
-      devicePixelRatio,
-      1.65,
-      Math.sqrt(2600000 / (innerWidth * innerHeight)),
-    ),
+    Math.min(devicePixelRatio, 1.65, Math.sqrt(2600000 / (width * height))),
   );
-  renderer.setSize(innerWidth, innerHeight);
+  renderer.setSize(width, height, false);
 }
 resize();
 window.addEventListener("resize", resize);
@@ -87,8 +94,17 @@ key.shadow.normalBias = 0.009;
 key.shadow.bias = -0.00025;
 light(0xb4d5ff, 2.35, -4, 4, -11);
 light(0xfff3df, 0.65, -3, 2, 4);
-const water = buildEnvironment(scene),
-  actors = company(scene, renderer);
+const view = lens(renderer, scene, camera),
+  prepareObject = warmer(renderer, scene, camera, view.target),
+  water = buildEnvironment(scene, { skyWidth: handheld ? 2048 : undefined }),
+  actors = company(scene, renderer, {
+    prepare: prepareObject,
+    workers: Math.min(
+      4,
+      Math.max(2, (navigator.hardwareConcurrency || 4) >> 1),
+    ),
+  }),
+  detail = quality({ limit: handheld ? 36 : 22 });
 let clock = -1.15,
   playing = true,
   last = 0,
@@ -108,8 +124,7 @@ function follow(t) {
   );
   return blend;
 }
-const ready = new Set(),
-  drawPortrait = lens(renderer, scene, camera);
+const ready = new Set();
 function setPlaying(value) {
   playing = value;
   $("play").title = value ? "Pause (Space)" : "Play (Space)";
@@ -195,9 +210,12 @@ const roster = castPicker(
     prepare();
   },
 );
-let shown = -1;
+let shown = -1,
+  drawnClock,
+  rested = true;
 function render(now) {
-  const delta = Math.min((now - last) / 1000, 0.1);
+  const elapsed = now - last,
+    delta = Math.min(elapsed / 1000, 0.1);
   last = now;
   if (roster.open) return;
   if (playing && !dialog.open && ready.has(selection))
@@ -217,34 +235,79 @@ function render(now) {
   $("status").hidden = ready.has(selection);
   document.body.dataset.loaded = String(ready.has(selection));
   const blend = automatic ? follow(((progress % 1) - 1) * beat + stop) : 0;
-  orbit.update();
-  actors.update(clock, camera);
-  water(clock, camera, renderer);
-  if (portrait || blend > 0.15)
-    drawPortrait(
-      orbit.getDistance(),
-      portrait ? 1 : T.MathUtils.smoothstep(blend, 0.15, 0.93),
-    );
-  else renderer.render(scene, camera);
+  const moved = orbit.update() || clock !== drawnClock;
+  // A still picture is drawn once more at full resolution, then left alone.
+  if (!moved && !dirty && rested) return;
+  if (moved && !rested && ready.size) detail.frame(elapsed);
+  rested = !moved;
+  dirty = false;
+  drawnClock = clock;
+  const scale = rested ? 1 : detail.scale;
+  camera.updateMatrixWorld();
+  actors.update(clock, camera, renderer.domElement.height * scale);
+  water.tick(clock);
+  renderer.shadowMap.needsUpdate = true;
+  actors.coarse(true);
+  scene.updateMatrixWorld();
+  water.reflect(renderer, camera);
+  actors.coarse(false);
+  view.draw(
+    orbit.getDistance(),
+    portrait ? 1 : T.MathUtils.smoothstep(blend, 0.15, 0.93),
+    scale,
+  );
 }
 
+// The stage opens as soon as it can be drawn, whether or not anybody is ready.
+water.ready
+  .then(() => prepareObject(scene))
+  .catch(console.error)
+  .then(() => renderer.setAnimationLoop(render));
+
+// Browsers drop the context of a background tab under memory pressure. The data
+// behind it was freed after upload, so start again.
+canvas.addEventListener("webglcontextrestored", () => location.reload());
+
 // Prioritize the selected look and both visible lanes. A paused show stops prefetching.
+// These six cover everybody on stage. Others leave once more than `keep` are loaded.
+const WINDOW = [0, 1, -1, 2, -2, 3],
+  keep = handheld ? WINDOW.length : 8;
+const place = (offset) => (selection + offset + cast.length) % cast.length;
+function makeRoom() {
+  const wanted = new Set(WINDOW.map(place));
+  const ahead = (i) => (i - selection + cast.length) % cast.length;
+  // Whoever returns last leaves first.
+  const spare = [...ready]
+    .filter((i) => !wanted.has(i))
+    .sort((a, b) => ahead(b) - ahead(a));
+  while (ready.size >= keep && spare.length) {
+    const i = spare.shift();
+    ready.delete(i);
+    actors.remove(i);
+  }
+}
+async function add(i) {
+  for (let attempt = 1; ; attempt++)
+    try {
+      return await actors.add(i);
+    } catch (e) {
+      if (attempt === 3) throw e;
+      await new Promise((done) => setTimeout(done, attempt * 1500));
+    }
+}
 let loading = false;
 async function prepare() {
   if (loading) return;
   loading = true;
   try {
     for (;;) {
-      const i = [0, 1, -1, 2, -2, 3]
-        .map((offset) => (selection + offset + cast.length) % cast.length)
-        .find((n) => !ready.has(n));
+      const i = WINDOW.map(place).find((n) => !ready.has(n));
       if (i === undefined) break;
-      await actors.add(i);
+      makeRoom();
+      await add(i);
       ready.add(i);
-      if (ready.size === 1) {
-        document.body.dataset.ready = "true";
-        renderer.setAnimationLoop(render);
-      }
+      dirty = true;
+      document.body.dataset.ready = "true";
     }
   } catch (e) {
     console.error(e);

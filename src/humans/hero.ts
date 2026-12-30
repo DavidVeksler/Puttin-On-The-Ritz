@@ -10,6 +10,7 @@ import type { AssetLibrary } from '../assets';
 import SPEC from '../../assets/human-characters.json';
 import TEXTURE_VERSIONS from '../../assets/human-texture-versions.json';
 import { nextTask } from '../kit-geometry';
+import { valuesOf } from './attributes';
 import { dropCoveredSkin } from './covered-skin';
 import { clothMaterial, croppedHairMaterial, eyeMaterial, fibreMaterial, FULL_SKIN, setLids, skinMaterial, tearMaterial, type ClothLook, type EyeLook, type Finish, type LidLines, type SharedMaps, type SkinMaps, type SkinMode } from './materials';
 import { hairCardMaterial, type HairLook } from './hair';
@@ -37,7 +38,7 @@ export const LEVEL_PIXELS = [200, 80, 30] as const;
 
 interface Look { /** How far the lids hang at rest, 0 wide open. */ lids: number; /** Colours of her strand hair (strands.ts). */ strands?: object; cloth: ClothLook; eyes: EyeLook; brow: string; lash?: string; hair: HairLook | { color: string } }
 
-export interface HumanAssets { scene: THREE.Object3D; maps: SkinMaps; shared: SharedMaps }
+export interface HumanAssets { scene: THREE.Object3D; maps: SkinMaps; shared: SharedMaps; /** The figure's own geometry by source mesh, made ahead in short tasks. */ posed?: Map<THREE.SkinnedMesh, THREE.BufferGeometry> }
 const VERSIONS: Record<string, string | undefined> = TEXTURE_VERSIONS;
 
 const load = (assets: AssetLibrary, name: string, repeat = false): Promise<THREE.Texture> => assets.texture(`textures/humans/${name}.ktx2`, VERSIONS[name]).then(map => {
@@ -66,7 +67,10 @@ export async function loadHuman(assets: AssetLibrary, id: HumanId): Promise<Huma
   skins.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
   gltf.scene.updateMatrixWorld(true);
   for (const skin of skins) { await nextTask(); dropCoveredSkin(skin, skins[0]); }
-  return { scene: gltf.scene, maps: { color, normal, mask, own: own && { face: face!, detail: detail!, tint: own.tint, roots: 'tip' in hair ? hair.root : hair.color } }, shared: { micro, eye, strands, weave, folds, print } };
+  const posedBy = new Map<THREE.SkinnedMesh, THREE.BufferGeometry>(), all: THREE.SkinnedMesh[] = [];
+  gltf.scene.traverse(node => { if (node instanceof THREE.SkinnedMesh) all.push(node); });
+  for (const mesh of all) { await nextTask(); posedBy.set(mesh, posed(mesh, all[0].skeleton)); }
+  return { posed: posedBy, scene: gltf.scene, maps: { color, normal, mask, own: own && { face: face!, detail: detail!, tint: own.tint, roots: 'tip' in hair ? hair.root : hair.color } }, shared: { micro, eye, strands, weave, folds, print } };
 }
 
 /** How far the `blink` shape goes when the eyes are shut: at 1 a sliver of the eye still shows. */
@@ -90,6 +94,8 @@ export class HeroHuman {
   readonly bones = new Map<string, THREE.Bone>();
   readonly meshes: { part: PartName; level: Level; mesh: THREE.SkinnedMesh }[] = [];
   readonly materials: Record<Exclude<PartName, 'shade'>, THREE.MeshStandardMaterial> & { shade: THREE.MeshBasicMaterial };
+  /** The same materials for the levels without shapes. One material drawn by both kinds of mesh would look its program up again at every change. */
+  private readonly plain = new Map<THREE.Material, THREE.Material>();
   /** What the body takes from the sky on the sand or the sling under it, baked (scripts/assets/blender/human_build.py `ground_shade`). */
   shade: THREE.Mesh | undefined;
   level: Level = 0;
@@ -190,12 +196,12 @@ export class HeroHuman {
       if (!match) continue;
       const part = match[1] as PartName, level = Number(match[2]) as Level;
       const twin = options.twin?.meshes.find(m => m.part === part && m.level === level);
-      const geometry = twin?.mesh.geometry ?? posed(mesh, skeleton);
-      const copy = new THREE.SkinnedMesh(geometry, this.materials[part]);
+      const geometry = twin?.mesh.geometry ?? assets.posed?.get(mesh) ?? posed(mesh, skeleton);
+      const copy = new THREE.SkinnedMesh(geometry, level && !geometry.morphAttributes.position ? this.plainOf(this.materials[part]) : this.materials[part]);
       copy.name = `${id} ${part} ${level}`;
       copy.bindMode = 'detached';
       copy.bind(this.skeleton, new THREE.Matrix4());
-      if (geometry.morphAttributes.position) { copy.morphTargetInfluences = geometry.morphAttributes.position.map(() => 0); copy.morphTargetDictionary = mesh.morphTargetDictionary; }
+      if (geometry.morphAttributes.position) { copy.morphTargetInfluences = geometry.morphAttributes.position.map(() => 0); copy.morphTargetDictionary = geometry.userData.shapes; }
       copy.frustumCulled = true;
       geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.75, 0), 1.45);
       copy.boundingSphere = geometry.boundingSphere;
@@ -227,7 +233,12 @@ export class HeroHuman {
 
   setLevel(level: Level): void {
     this.level = level;
-    for (const m of this.meshes) m.mesh.visible = m.level === level;
+    this.show(level);
+  }
+
+  /** Draws another level for one pass, without changing what the figure's level is. Hair may be coarser than the rest: its cards are most of the triangles. */
+  show(level: Level, hair: Level = level): void {
+    for (const m of this.meshes) m.mesh.visible = m.level === (m.part === 'hair' ? hair : level);
     if (this.shade) this.shade.visible = level < 3;
     if (this.whistle) this.whistle.group.visible = level < 3;
   }
@@ -237,6 +248,21 @@ export class HeroHuman {
     const pixels = 1.7 * lines / (2 * Math.tan(THREE.MathUtils.degToRad(fovDeg) / 2) * Math.max(distanceM, 0.2));
     for (let i = 0; i < LEVEL_PIXELS.length; i++) if (pixels > LEVEL_PIXELS[i] * (this.level <= i ? 0.88 : 1.0)) return i as Level;
     return 3;
+  }
+
+  private plainOf(material: THREE.Material): THREE.Material {
+    let plain = this.plain.get(material);
+    if (!plain) {
+      // `copy` would clone the uniforms in userData, and both have to read the same ones.
+      const { userData } = material;
+      material.userData = {};
+      plain = material.clone();
+      material.userData = plain.userData = userData;
+      plain.onBeforeCompile = material.onBeforeCompile;
+      plain.customProgramCacheKey = material.customProgramCacheKey;
+      this.plain.set(material, plain);
+    }
+    return plain;
   }
 
   get triangles(): number {
@@ -362,7 +388,7 @@ export class HeroHuman {
   dispose(): void {
     this.whistle?.dispose();
     if (!this.twin) { for (const { mesh } of this.meshes) mesh.geometry.dispose(); this.shade?.geometry.dispose(); }
-    for (const material of Object.values(this.materials)) material.dispose();
+    for (const material of [...Object.values(this.materials), ...this.plain.values()]) material.dispose();
     this.skeleton.dispose();
   }
 }
@@ -395,6 +421,12 @@ function flat(mesh: THREE.Mesh): THREE.BufferGeometry {
 }
 
 /**
+ * Shapes this show never moves: faces only a directed scene uses, and limbs overhead or sideways, whose share stays under 1 % on the runway. Three.js keeps every
+ * shape of a mesh in a float texture, 32 bytes a vertex, and reads all of them for each vertex it draws. Shapes without a name have a number for one.
+ */
+const UNUSED_SHAPES = /^(browDown|browUp|wide|squint|mouthOpen|lipsPress|soften|jolt|joltCheek|arm(Side|Up)[LR]|thighHigh[LR]|\d+)$/;
+
+/**
  * The mesh in the figure's own space with plain attributes. Quantized positions of a skinned mesh carry their scale in the inverse bind matrices, which differ from mesh to
  * mesh; undone here, all parts share one skeleton. The colour becomes `bake`, so that three does not multiply it into the albedo.
  */
@@ -403,11 +435,8 @@ function posed(mesh: THREE.SkinnedMesh, skeleton: THREE.Skeleton): THREE.BufferG
   // bone world * inverse bind is the same matrix for every bone in the shipped pose.
   const bones = mesh.skeleton.bones, at = bones.indexOf(skeleton.bones[0]);
   const bake = bones[at].matrixWorld.clone().multiply(mesh.skeleton.boneInverses[at]);
-  const float = (attribute: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, size = attribute.itemSize): THREE.BufferAttribute => {
-    const data = new Float32Array(attribute.count * size);
-    for (let i = 0; i < attribute.count; i++) for (let k = 0; k < size; k++) data[i * size + k] = attribute.getComponent(i, k);
-    return new THREE.BufferAttribute(data, size);
-  };
+  const float = (attribute: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, size = attribute.itemSize): THREE.BufferAttribute =>
+    new THREE.BufferAttribute(valuesOf(attribute, size, new Float32Array(attribute.count * size)), size);
   const position = float(source.getAttribute('position')).applyMatrix4(bake);
   out.setAttribute('position', position);
   out.setAttribute('normal', source.getAttribute('normal'));
@@ -417,10 +446,13 @@ function posed(mesh: THREE.SkinnedMesh, skeleton: THREE.Skeleton): THREE.BufferG
   out.setAttribute('bake', source.getAttribute('color'));
   out.setAttribute('skinIndex', source.getAttribute('skinIndex'));
   out.setAttribute('skinWeight', source.getAttribute('skinWeight'));
-  if (source.morphAttributes.position) {
+  const shapes = Object.entries(mesh.morphTargetDictionary ?? {}).filter(([name]) => !UNUSED_SHAPES.test(name));
+  const { position: moves, normal: turns } = source.morphAttributes;
+  if (moves && shapes.length) {
+    out.userData.shapes = Object.fromEntries(shapes.map(([name], i) => [name, i]));
     const scale = new THREE.Matrix4().extractRotation(bake).scale(new THREE.Vector3().setFromMatrixScale(bake));
-    out.morphAttributes.position = source.morphAttributes.position.map(move => float(move).applyMatrix4(scale));
-    if (source.morphAttributes.normal) out.morphAttributes.normal = source.morphAttributes.normal.map(move => { const turn = float(move); for (let i = 0; i < turn.array.length; i++) turn.array[i] *= 2; return turn; });   // stored by halves (pack.mjs)
+    out.morphAttributes.position = shapes.map(([, i]) => moves[i]).map(move => float(move).applyMatrix4(scale));
+    if (turns) out.morphAttributes.normal = shapes.map(([, i]) => turns[i]).map(move => { const turn = float(move); for (let i = 0; i < turn.array.length; i++) turn.array[i] *= 2; return turn; });   // stored by halves (pack.mjs)
     out.morphTargetsRelative = true;
   }
   out.setIndex(source.index);
