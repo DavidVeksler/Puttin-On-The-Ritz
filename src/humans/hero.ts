@@ -22,7 +22,7 @@ export type HumanId = keyof typeof SPEC.characters;
 export const HUMAN_IDS = Object.keys(SPEC.characters) as HumanId[];
 /** Shared parts a person is finished with (docs/specs/person-finish-spec.md): whose body skin, multiplied by `tint`; the strand sheet of the cut, and how unevenly its strands end. */
 interface PersonFinish { body: string; tint: number[]; sheet: string; ends: number }
-type Entry = { actor?: string; look: Partial<Look>; seat?: unknown; finish?: PersonFinish };
+type Entry = { actor?: string; /** The smile for somebody they look at, 0 to 1.5. */ greets?: number; look: Partial<Look>; seat?: unknown; finish?: PersonFinish };
 const finishOf = (id: HumanId): PersonFinish | undefined => (SPEC.characters[id] as Entry).finish;
 /** Whose body, face, skin maps and hair a person wears: an entry with `actor` is that person in other clothes and another pose. */
 export function bodyOf(id: HumanId): HumanId { return ((SPEC.characters[id] as Entry).actor ?? id) as HumanId; }
@@ -296,6 +296,7 @@ export class HeroHuman {
 
   /** Somebody to look at: where, in the figure's metres, and how much of its attention (0 to 1) that gets. */
   attend: { at: THREE.Vector3; weight: number } | undefined;
+  private get greets(): number { return (SPEC.characters[this.id] as Entry).greets ?? (SPEC.characters[bodyOf(this.id)] as Entry).greets ?? 0.75; }
   /** The middle between the eyes from the head's joint, in the figure's axes at rest, and half the way from one to the other. */
   private readonly eyes = { at: new THREE.Vector3(0, 0.07, 0.08), half: 0.032 };
 
@@ -342,7 +343,7 @@ export class HeroHuman {
       // The head goes most of the way, the eyes the rest.
       this.turn('Neck', -up * 0.35 * weight, yaw * 0.38 * weight, 0);
       this.turn('Head', -up * 0.45 * weight, yaw * 0.46 * weight, 0);
-      state.smile = Math.max(state.smile ?? 0, 0.75 * weight);
+      state.smile = Math.max(state.smile ?? 0, this.greets * weight);
       state.brow = (state.brow ?? 0) * (1 - weight) + 0.22 * weight;
     }
     // A smile narrows the eyes.
