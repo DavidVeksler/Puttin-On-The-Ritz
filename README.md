@@ -20,12 +20,32 @@ Sixteen people from Concordia walk the Sky Balcony over a night lake. Each arriv
 - [Textures](public/textures/humans/): KTX2 skin, face, hair and cloth maps. They are separate from the GLBs.
 - [Materials](src/humans/): the Three.js code that joins the two. [Character data](assets/human-characters.json) names the maps each model uses. The walk is code as well, so the GLBs hold no animation clips. Other engines need their own materials.
 
-## Build a character
+## Generate a character
 
-Two stages, both in this repository:
+The code that made the cast is here too. One line of description becomes a rigged, dressed character:
 
-1. The [generator](generator/README.md) turns one line of description into a rigged, dressed character. It draws reference pictures of an invented person, fits a head to them and builds the body, pose, clothes, hair and skin in Blender. Rebuilding a bundled person needs only a CPU. Generating a new one needs a large GPU, Krea 2 and [charbaby](https://github.com/directed-games/charbaby), a separate MIT project that fits the head.
-2. The [finishing pipeline](pipeline/README.md) measures the head, builds face and hair maps, fits eye details and exports four levels of detail. Its lookout example works offline after dependency installation.
+```sh
+cd generator
+python tools/new_person.py marta --who "a Portuguese woman, 41 years old, dark brown hair, green-brown eyes, olive skin" --sex female --age 41 --ancestry caucasian
+```
+
+1. **Pictures.** Krea 2 Turbo draws an invented person from four sides. Face landmarks check that every view shows the same person.
+2. **Head.** [charbaby](https://github.com/directed-games/charbaby), a separate MIT project, fits a 3D head to the pictures and recovers the skin color without the studio light.
+3. **Colors and choices.** Eyes, brows, hair and skin tone are read from the pictures. Haircut, outfit, height and build are chosen unless you set them.
+4. **Body.** Blender combines sculpted anatomy with the MakeHuman rig, poses the figure, fits the clothes, grows hair and lashes, bakes shade and writes four levels of detail.
+5. **Finish.** The [finishing pipeline](pipeline/README.md) refines the face maps and eyes and grows the final hair.
+
+![Top: the generated pictures of an invented person. Bottom: her 3D model after finishing.](generator/example.webp)
+
+Top: the generated pictures of an invented person. Bottom: her 3D model after finishing. The command above took 16.7 minutes on 2026-12-30 on a Ryzen 9 5950X with a Radeon AI PRO R9700: 5.0 for the pictures, 8.3 for the head and 3.3 for the body. Finishing took 1.2 more.
+
+| To do this | You need |
+| --- | --- |
+| Rebuild one of the bundled people | Blender 4.5, Node, Python, PowerShell 7 and KTX-Software. No GPU for the build |
+| Generate a new person | Also a large GPU (developed on 32 GB), Forge with Krea 2 Turbo, charbaby and about 48 GB of models |
+| Finish a character | Node, Python, KTX-Software and a WebGL 2 browser |
+
+New people wear one of 22 bundled outfits. The generator makes invented adults only. See the [setup guide](generator/README.md) for installation, settings and limits, and the [pipeline guide](pipeline/README.md) for haircuts and export.
 
 ## Study the results
 

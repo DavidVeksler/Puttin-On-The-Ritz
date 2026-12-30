@@ -79,7 +79,15 @@ Run the command at the top of this page. `--height`, `--hair`, `--wear` and `--a
 
 Each step has its own check and stops the run when it fails. The usual failure is a head that does not match its pictures: try another `--seed`. After a repair, go on with `--from head` (or `import`, `entry`, `body`). If Forge and charbaby share a GPU, run `--to pictures`, stop Forge, then run `--from head`. The log is `cache/new-person-<id>.log`.
 
-@@TIME@@
+Measured on 2026-12-30 on a Ryzen 9 5950X with a Radeon AI PRO R9700, for the command at the top of this page:
+
+| pictures | head | import and entry | body | finishing |
+| --- | --- | --- | --- | --- |
+| 5.0 min | 8.3 min | 5 s | 3.3 min | 1.2 min |
+
+![The pictures and the finished model](example.webp)
+
+The result is automatic and untouched. The hair still ends in steps at the temples and the baked shade shows a dark band on the neck. The [finishing tools](../pipeline/README.md#change-the-haircut) have passes for both.
 
 Then finish the character. `to_pipeline.mjs` copies the model, maps and entry into the finishing stage and gives the person a haircut from [hair.py](../pipeline/tools/hair.py). In `../pipeline`, after its setup:
 
