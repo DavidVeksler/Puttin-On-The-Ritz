@@ -1,0 +1,117 @@
+{
+ "label": "final",
+ "profile": "desktop",
+ "settings": {
+  "viewport": {
+   "width": 1920,
+   "height": 1080
+  },
+  "dpr": 1,
+  "cpu": 1
+ },
+ "launches": {},
+ "phases": {},
+ "memory": {
+  "firstModel": {
+   "textures": 25,
+   "geometries": 42,
+   "programs": 24,
+   "liveGlTextures": 24,
+   "workers": 4,
+   "people": 1,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 156.5,
+   "bufferMB": 8,
+   "renderbufferMB": 101.1,
+   "jsHeapMB": 9.8,
+   "arrayBuffersMB": 54.6,
+   "processPrivateMB": {
+    "renderer": 375.2,
+    "GPU": 992.6
+   },
+   "transferredMB": 22.8
+  },
+  "lap1": {
+   "textures": 57,
+   "geometries": 120,
+   "programs": 40,
+   "liveGlTextures": 56,
+   "workers": 4,
+   "people": 7,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 205.8,
+   "bufferMB": 51,
+   "renderbufferMB": 101.1,
+   "jsHeapMB": 14.3,
+   "arrayBuffersMB": 128.5,
+   "processPrivateMB": {
+    "renderer": 811.2,
+    "GPU": 991.7
+   },
+   "transferredMB": 134.5
+  },
+  "lap2": {
+   "textures": 66,
+   "geometries": 126,
+   "programs": 40,
+   "liveGlTextures": 65,
+   "workers": 4,
+   "people": 7,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 236.1,
+   "bufferMB": 57.7,
+   "renderbufferMB": 101.1,
+   "jsHeapMB": 17.7,
+   "arrayBuffersMB": 139,
+   "processPrivateMB": {
+    "renderer": 801.2,
+    "GPU": 1056.4
+   },
+   "transferredMB": 134.5
+  },
+  "lap3": {
+   "textures": 68,
+   "geometries": 136,
+   "programs": 40,
+   "liveGlTextures": 67,
+   "workers": 4,
+   "people": 8,
+   "unknownFormats": {
+    "33327": 1
+   },
+   "textureMB": 230.9,
+   "bufferMB": 58.7,
+   "renderbufferMB": 101.1,
+   "jsHeapMB": 14.8,
+   "arrayBuffersMB": 120.5,
+   "processPrivateMB": {
+    "renderer": 781.2,
+    "GPU": 987.3
+   },
+   "transferredMB": 140.5
+  }
+ },
+ "system": {
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "viewport": [
+   1920,
+   1080
+  ],
+  "drawingBuffer": [
+   1920,
+   1080
+  ],
+  "os": "win32 10.0.26300",
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "memoryGB": 128
+ },
+ "errors": []
+}

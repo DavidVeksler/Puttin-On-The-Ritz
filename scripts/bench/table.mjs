@@ -35,7 +35,9 @@ for (const [net, title] of [
     row(`${kind}, ${title}: stage visible, ms`, ...at, "firstFrameMs");
     row(`${kind}, ${title}: first person, ms`, ...at, "firstModelMs");
     row(`${kind}, ${title}: shader blocking, ms`, ...at, "shaderBlockingMs");
-    row(`${kind}, ${title}: MB received by then`, ...at, "MBToFirstModel");
+    // Over a local connection Chrome often reports no size.
+    if (net !== "local")
+      row(`${kind}, ${title}: MB received by then`, ...at, "MBToFirstModel");
   }
 for (const phase of ["loop", "rapid", "orbit", "portrait", "paused"]) {
   const at = ["phases", phase];
