@@ -1,0 +1,25 @@
+{
+  "name": "puttin-on-the-ritz",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5392 --strictPort",
+    "build": "vite build",
+    "check": "tsc --noEmit && node scripts/check.mjs && npm run build",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.1",
+    "@fontsource/josefin-sans": "^6.0.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "companion": {
+    "cut": "bob",
+    "body": "own"
+  },
+  "hiwot": {
+    "cut": "coils",
+    "body": "companion"
+  },
+  "daichi": {
+    "cut": "parted",
+    "body": "companion"
+  },
+  "facundo": {
+    "cut": "parted",
+    "body": "companion"
+  },
+  "jiho": {
+    "cut": "short",
+    "body": "companion"
+  },
+  "callum": {
+    "cut": "short",
+    "body": "own"
+  },
+  "xiu": {
+    "cut": "lob",
+    "body": "companion"
+  },
+  "xiu-column": {
+    "cut": "bob",
+    "body": "companion"
+  },
+  "vasilisa": {
+    "cut": "long",
+    "body": "companion"
+  },
+  "imogen": {
+    "cut": "curls",
+    "body": "companion"
+  },
+  "lifeguard": {
+    "cut": "ponytail",
+    "body": "own"
+  },
+  "beach-guest": {
+    "cut": "waves",
+    "body": "own"
+  },
+  "petros": {
+    "cut": "short",
+    "body": "own",
+    "from": "model"
+  },
+  "lookout": {
+    "cut": "tight",
+    "body": "own",
+    "from": "model"
+  },
+  "marchetti": {
+    "cut": "crop",
+    "from": "model",
+    "body": "companion"
+  },
+  "sunbather-knee": {
+    "cut": "bob",
+    "body": "own",
+    "from": "model"
+  },
+  "shuttle-observer": {
+    "cut": "bob",
+    "from": "model",
+    "body": "companion"
+  },
+  "shuttle-observer-2": {
+    "cut": "lob",
+    "from": "model",
+    "body": "companion"
+  },
+  "shuttle-reader": {
+    "cut": "tight",
+    "from": "model",
+    "body": "companion"
+  },
+  "shuttle-glider": {
+    "cut": "short",
+    "from": "model",
+    "body": "companion"
+  }
+}

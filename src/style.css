@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --gold: #f6d49e;
+  --edge: 1px solid #f7d39660;
+}
+body {
+  margin: 0;
+  background: #070d19;
+  color: ivory;
+  font:
+    16px "Josefin Sans",
+    sans-serif;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 52px);
+  pointer-events: none;
+  text-shadow: 0 2px 6px #000;
+}
+header {
+  top: 0;
+  background: linear-gradient(#030714dc, transparent);
+  padding-bottom: 60px;
+}
+footer {
+  bottom: 0;
+  background: linear-gradient(transparent, #020711ef);
+  padding-top: 70px;
+  align-items: flex-end;
+}
+nav,
+.brand,
+.views,
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+h1,
+h2 {
+  font:
+    400 clamp(23px, 2.2vw, 44px)/1.25 Cinzel,
+    serif;
+  margin: 0;
+}
+h1 {
+  letter-spacing: 0.025em;
+}
+small {
+  color: var(--gold);
+  font: 500 11px/1.6 "Josefin Sans";
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+}
+.brand small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 3px;
+}
+.brand small:after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  flex: 1;
+}
+button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: var(--edge);
+  border-radius: 50%;
+  background: #050e1c99;
+  color: var(--gold);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+button:hover,
+button:focus-visible,
+button[aria-pressed="true"],
+#play {
+  background: var(--gold);
+  color: #09101b;
+}
+button svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sound {
+  display: flex;
+  width: auto;
+  gap: 10px;
+  padding: 0 18px;
+  font: 500 11px "Josefin Sans";
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-radius: 30px;
+}
+#sound svg {
+  width: 18px;
+}
+.transport {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 12px;
+}
+#play {
+  width: 56px;
+  height: 56px;
+}
+#play:hover {
+  background: ivory;
+}
+#name {
+  font-size: clamp(31px, 3.2vw, 64px);
+  margin: 4px 0;
+}
+#outfit {
+  color: #e5ded2;
+  letter-spacing: 0.04em;
+}
+#line {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+}
+#status {
+  position: fixed;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  background: #050b19e6;
+  padding: 20px 26px;
+  border: var(--edge);
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+dialog {
+  width: min(92%, 470px);
+  padding: 36px;
+  border: var(--edge);
+  background: #080f1e;
+  color: #fff8e9;
+  line-height: 1.55;
+}
+dialog::backdrop {
+  background: #010617b0;
+}
+dialog h2 {
+  margin-top: 10px;
+}
+a {
+  color: var(--gold);
+}
+#close {
+  float: right;
+  font-size: 26px;
+}
+@media (max-width: 720px) {
+  .brand img,
+  #sound span,
+  #full {
+    display: none;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  .brand small,
+  small {
+    font-size: 9px;
+  }
+  #sound {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  button {
+    width: 40px;
+    height: 40px;
+  }
+  nav,
+  .views {
+    gap: 7px;
+  }
+  header,
+  footer {
+    padding: 16px;
+  }
+  header {
+    padding-bottom: 52px;
+  }
+  footer {
+    padding-top: 64px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .transport {
+    position: static;
+    transform: none;
+    gap: 6px;
+  }
+  #play {
+    width: 44px;
+    height: 44px;
+  }
+  #name {
+    font-size: 21px;
+  }
+  #outfit {
+    font-size: 13px;
+  }
+  .views {
+    position: absolute;
+    right: 16px;
+    bottom: 85px;
+    flex-direction: column;
+  }
+}
+@media (max-height: 500px) {
+  .brand img,
+  #outfit,
+  .brand small {
+    display: none;
+  }
+  header,
+  footer {
+    padding: 12px;
+  }
+  #name {
+    font-size: 21px;
+  }
+  .views {
+    position: static;
+    flex-direction: row;
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+.wrangler/
+work/
+public/live-room.mp3
+*.tmp

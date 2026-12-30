@@ -1,0 +1,71 @@
+{
+  "source": "docs/design-language.md sections 2 to 4 (Concord Deco). The one place these values are written. src/design-tokens.ts types and exports them for the sim; Blender kits, the site build and scripts read this file. npm run design:check fails when this file and the tables in the doc disagree.",
+  "tendonFinishes": {
+    "spoke": "#53606a",
+    "merged": "#46535e",
+    "tie": "#796f64",
+    "tieBrace": "#999fa4"
+  },
+  "colours": {
+    "ivory": "#ddd5c4",
+    "regolithGrey": "#9aa6ad",
+    "basalt": "#2e3338",
+    "aluminium": "#b9c0c4",
+    "glass": "#5f8196",
+    "bronzeShade": "#8a6a40",
+    "bronze": "#b08a4f",
+    "bronzePolish": "#d0a25a",
+    "verdigris": "#5f7f74",
+    "verdigrisLight": "#b5d8b4",
+    "vermilion": "#d1432b",
+    "amber": "#ffb04a",
+    "cyan": "#56dcff"
+  },
+  "rotorColours": ["#7a2e2a", "#2c4763", "#2f5a45", "#b98a2e"],
+  "industrialRotorColour": "#5d6c78",
+  "proportions": { "mass": 0.7, "dark": 0.2, "bronze": 0.08, "signal": 0.02 },
+  "twinLine": {
+    "interfacePx": 2,
+    "signM": 0.012,
+    "vehicleM": 0.06,
+    "facadeM": 0.15,
+    "megaframeM": 0.6,
+    "hullM": 6
+  },
+  "street": { "datumHeightM": 4.5 },
+  "profile": { "baseMin": 0.08, "baseMax": 0.12, "crownSteps": 3, "crownRatio": 0.6666666667 },
+  "risingLine": { "rise": 0.0833333333, "endFraction": 0.1666666667 },
+  "zeroG": { "roomEdgeRadiusM": 0.15, "edgeRadiusM": 0.02, "signPositions": 4, "pressureCornerRatio": 0.25 },
+  "motifs": {
+    "spokeFan": { "rays": 13, "bays": 12, "arcs": 5 },
+    "chevronPitch": 1.5,
+    "fluteGroup": 4,
+    "notchSteps": 3
+  },
+  "type": {
+    "signFamily": "Jost",
+    "signWeight": 600,
+    "signTracking": 0.12,
+    "signFallback": ["Manrope", "DM Sans", "sans-serif"],
+    "headingFamily": "Manrope",
+    "headingTracking": 0.2,
+    "bodyFamily": "DM Sans",
+    "monoFamily": "DM Mono"
+  },
+  "interface": {
+    "panelAlpha": 0.9,
+    "hairlinePx": 1,
+    "notchStepPx": 4,
+    "spacePx": 8,
+    "touchTargetPx": 46,
+    "typeScalePx": [10, 11, 12, 13, 15, 18, 24, 32]
+  },
+  "signs": {
+    "capHeightPerMetre": 0.008,
+    "minCapHeightM": 0.02,
+    "minGlyphPx": { "near": 24, "mid": 6 },
+    "barShare": 0.24,
+    "pictogramGrid": 64,
+    "pictogramStroke": 4
+  }
+}

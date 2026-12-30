@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theritz.davidveksler.com/sitemap.xml

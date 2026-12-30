@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Puttin’ On the Ritz | Concordia Runway</title>
+    <meta
+      name="description"
+      content="Watch seven Concordia characters walk a lakeside runway in Three.js. Pause, orbit and zoom to study their faces, clothing and motion, then explore the MIT character pipeline."
+    />
+    <link rel="canonical" href="https://theritz.davidveksler.com/" />
+    <link rel="icon" href="/fan.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Puttin’ On the Ritz",
+        "url": "https://theritz.davidveksler.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web"
+      }
+    </script>
+  </head>
+  <body>
+    <canvas
+      aria-label="Concordia fashion runway. Drag to orbit, scroll to zoom and right-drag to pan."
+    ></canvas>
+    <header>
+      <div class="brand">
+        <img width="54" src="/fan.svg" alt="" />
+        <div>
+          <h1>Puttin’ On the Ritz</h1>
+          <small>Concordia Runway</small>
+        </div>
+      </div>
+      <nav>
+        <button id="sound" aria-label="Play music" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6" /></svg
+          ><span>Sound off</span>
+        </button>
+        <button id="info" title="About this show" aria-label="About this show">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M10 11h2v6m-2 0h4m-2-10v1" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <div id="status" role="status">Preparing the runway…</div>
+    <footer>
+      <section>
+        <small id="look">Look 01 / 07</small>
+        <h2 id="name">Imogen</h2>
+        <div id="outfit">Teal wrap dress</div>
+      </section>
+      <div class="transport">
+        <button id="prev" title="Previous look (←)" aria-label="Previous look">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14m13-13-10 6 10 6z" /></svg>
+        </button>
+        <button id="play" title="Pause (Space)" aria-label="Pause">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M6 4h4v16H6zM14 4h4v16h-4z"
+            />
+          </svg>
+        </button>
+        <button id="next" title="Next look (→)" aria-label="Next look">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l10 6-10 6z" /></svg>
+        </button>
+      </div>
+      <div class="views">
+        <button id="portrait" title="Portrait view" aria-label="Portrait view">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M7 18q5-7 10 0" />
+            <circle cx="12" cy="9" r="3.5" />
+          </svg>
+        </button>
+        <button id="reset" aria-label="Reset camera" title="Reset camera (R)">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+          </svg>
+        </button>
+        <button id="full" title="Fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+    <div id="line"></div>
+    <dialog>
+      <button id="close" aria-label="Close">×</button
+      ><small>Behind the show</small>
+      <h2>Puttin’ On the Ritz</h2>
+      <p>
+        Seven characters from
+        <a href="https://concordia.davidveksler.com/scenes/">Concordia</a> walk
+        the sky balcony. The same skeleton drives the street walk and the
+        narrower runway stride. Look closely for blinking, shifting weight and
+        individual strands of hair.
+      </p>
+      <p>
+        Each arrival brings the face into close-up. Drag to take over and orbit,
+        scroll or pinch to zoom, and right-drag or use two fingers to pan. Press
+        Space to pause, ← or → to change looks and R to resume automatic
+        framing.
+      </p>
+      <p>
+        Music · Ritz – Live Room<br />Scene and character pipeline by David
+        Veksler<br />Orion Nebula · NASA, STScI, Caltech/IPAC
+      </p>
+      <a href="https://github.com/DavidVeksler/Puttin-On-The-Ritz"
+        >View MIT source on GitHub ↗</a
+      >
+    </dialog>
+    <audio loop preload="none" src="/live-room.mp3"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+URL=https://theritz.davidveksler.com
+for tool in git npm curl cmp; do command -v "$tool" >/dev/null; done
+if [[ -n "$(git status --porcelain)" ]]; then echo "Commit local edits first."; exit 1; fi
+if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  CLOUDFLARE_API_TOKEN="$(grep -m1 -oE '^CLOUDFLARE_API_TOKEN=[^[:space:]]+' "$HOME/Projects/.cloudflare.env" | cut -d= -f2)"
+fi
+export CLOUDFLARE_API_TOKEN
+audio="${RITZ_AUDIO:-$HOME/Projects/music-local/outputs/ritz-1929/Ritz - Live Room.mp3}"
+cp "$audio" public/live-room.mp3
+[[ -d node_modules ]] || npm ci
+npm run check
+npx --no-install wrangler deploy
+js="$(grep -oE 'assets/index-[^"]+\.js' dist/index.html | head -1)"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+for _ in {1..16}; do
+  if curl -fsS -m 12 "$URL/" -o "$tmp" && grep -qF "$js" "$tmp" &&
+    curl -fsS -m 25 "$URL/models/humans/imogen.glb" -o "$tmp" && cmp -s "$tmp" dist/models/humans/imogen.glb &&
+    curl -fsS -m 25 "$URL/live-room.mp3" -o "$tmp" && cmp -s "$tmp" dist/live-room.mp3; then
+    echo "Live $URL $js"; exit 0
+  fi
+  sleep 4
+done
+echo "Could not verify deployed assets" >&2
+exit 1

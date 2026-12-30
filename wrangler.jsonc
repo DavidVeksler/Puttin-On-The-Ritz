@@ -1,0 +1,10 @@
+{
+  "$schema":"node_modules/wrangler/config-schema.json",
+  "name":"theritz-davidveksler-com",
+  "compatibility_date":"2026-12-01",
+  "account_id":"556c237bf8cb62edb8f7b401499bb7a9",
+  "assets":{"directory":"./dist"},
+  "workers_dev":false,
+  "preview_urls":false,
+  "routes":[{"pattern":"theritz.davidveksler.com","custom_domain":true}]
+}
