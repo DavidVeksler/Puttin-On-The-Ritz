@@ -50,7 +50,14 @@ const cases = {
       { timeout: 30000 },
     );
     await page.evaluate(() => {
-      window.stage = { least: 9, most: 0, seen: new Set(), changes: 0 };
+      window.stage = {
+        least: 9,
+        most: 0,
+        seen: new Set(),
+        changes: 0,
+        cuts: [],
+      };
+      let there = new Map();
       __probe.warp = 4;
       let look;
       const watch = () => {
@@ -64,6 +71,16 @@ const cases = {
         stage.least = Math.min(stage.least, on.length);
         stage.most = Math.max(stage.most, all.length);
         for (const c of on) stage.seen.add(c.name);
+        // People come and go behind the wings, never in view.
+        const here = new Map(on.map((c) => [c.name, c.position.x]));
+        for (const [a, b, what] of [
+          [there, here, "left"],
+          [here, there, "came"],
+        ])
+          for (const [name, x] of a)
+            if (there.size && !b.has(name) && Math.abs(x) < 8)
+              stage.cuts.push([what, name, x]);
+        there = here;
         requestAnimationFrame(watch);
       };
       requestAnimationFrame(watch);
@@ -80,7 +97,8 @@ const cases = {
     assert(stage.least >= 3, JSON.stringify(stage));
     assert.equal(stage.seen, 16);
     assert.equal(stage.blank, 0);
-    assert(stage.most <= 8, JSON.stringify(stage));
+    assert.deepEqual(stage.cuts, []);
+    assert(stage.most <= 9, JSON.stringify(stage));
     assert.deepEqual(errors, []);
     return stage;
   },
@@ -101,7 +119,7 @@ const cases = {
     await loaded(page);
     await page.waitForTimeout(6000);
     const on = await people(page);
-    assert(on.length <= 6, String(on));
+    assert(on.length <= 7, String(on));
     assert(on.some(([, visible]) => visible));
     // Shared maps survive those who leave: nothing on stage uses a disposed one.
     const missing = await page.evaluate(() => {
@@ -180,6 +198,20 @@ const cases = {
       );
     }
     assert.deepEqual(errors, []);
+  },
+  // A phone may drop the graphics context of a background tab. The show starts over.
+  async context() {
+    const { page } = await show({ viewport: { width: 640, height: 400 } });
+    const again = page.waitForEvent("load", { timeout: 30000 });
+    await page.evaluate(() => {
+      const gl = document.querySelector("canvas").getContext("webgl2");
+      const lose = gl.getExtension("WEBGL_lose_context");
+      lose.loseContext();
+      setTimeout(() => lose.restoreContext(), 500);
+    });
+    await again;
+    await page.waitForSelector("body[data-ready]", { timeout: 30000 });
+    await page.waitForFunction(() => __probe.firstModel > 0);
   },
   // The stage opens before the first person, one failed file is asked for again.
   async slow() {

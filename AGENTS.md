@@ -4,6 +4,7 @@
 | Finish or export a character | pipeline/README.md |
 | Cast, camera and music | docs/content.md |
 | Lake, balcony, wall, stars | docs/environment.md |
+| Startup, frame pacing, memory, benchmark | docs/performance.md |
 | Publish a revision | docs/deploy.md |
 | Site copy, screenshots and metrics | docs/marketing.md, docs/seo-progress.md |
 

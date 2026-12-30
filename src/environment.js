@@ -10,17 +10,23 @@ const pictures = [];
 function picture(file, width) {
   const tex = new THREE.Texture();
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.flipY = false;
   const load = async () => {
-    const response = await fetch("/environment/" + file);
-    if (!response.ok) throw new Error(file + " " + response.status);
-    tex.image = await createImageBitmap(await response.blob(), {
-      imageOrientation: "flipY",
-      premultiplyAlpha: "none",
-      ...(width && { resizeWidth: width, resizeQuality: "high" }),
-    });
+    const url = "/environment/" + file;
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(file + " " + response.status);
+      tex.image = await createImageBitmap(await response.blob(), {
+        imageOrientation: "flipY",
+        premultiplyAlpha: "none",
+        ...(width && { resizeWidth: width, resizeQuality: "high" }),
+      });
+      tex.flipY = false;
+      tex.onUpdate = () => tex.image.close();
+    } catch {
+      // Older browsers lack some of these options.
+      tex.image = await new THREE.ImageLoader().loadAsync(url);
+    }
     tex.needsUpdate = true;
-    tex.onUpdate = () => tex.image.close();
   };
   pictures.push(load());
   return tex;

@@ -216,5 +216,6 @@ export function company(scene, renderer, { prepare, workers }) {
       );
     });
   }
-  return { add, remove, coarse, update };
+  const onStage = (i) => actors[i].hero.group.visible;
+  return { add, remove, onStage, coarse, update };
 }

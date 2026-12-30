@@ -99,10 +99,8 @@ const view = lens(renderer, scene, camera),
   water = buildEnvironment(scene, { skyWidth: handheld ? 2048 : undefined }),
   actors = company(scene, renderer, {
     prepare: prepareObject,
-    workers: Math.min(
-      4,
-      Math.max(2, (navigator.hardwareConcurrency || 4) >> 1),
-    ),
+    // Each decoder keeps its own memory.
+    workers: handheld || navigator.hardwareConcurrency < 8 ? 2 : 4,
   }),
   detail = quality({ limit: handheld ? 36 : 22 });
 let clock = -1.15,
@@ -183,7 +181,10 @@ async function startMusic() {
   }
 }
 $("sound").onclick = () => (audio.paused ? startMusic() : audio.pause());
-// Sound defaults to on. Browsers that block autoplay start it on the first gesture.
+// Sound defaults to on. It starts with the first person, so the recording does not
+// compete with the models for a slow connection. The first gesture starts it sooner,
+// which is also what browsers that block autoplay need.
+let begun = false;
 const gestures = ["pointerup", "keydown"];
 const firstGesture = (e) => {
   if (!e.target.closest?.("#sound")) startMusic();
@@ -192,6 +193,7 @@ for (const type of gestures) window.addEventListener(type, firstGesture, true);
 audio.addEventListener(
   "play",
   () => {
+    begun = true;
     for (const type of gestures)
       window.removeEventListener(type, firstGesture, true);
   },
@@ -207,7 +209,6 @@ audio.onplay = audio.onpause = () => {
     ? "Sound off"
     : "Sound on";
 };
-startMusic();
 window.addEventListener("keydown", (e) => {
   if (roster.open || dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const id = { ArrowRight: "next", ArrowLeft: "prev", " ": "play", r: "reset" }[
@@ -276,7 +277,16 @@ function render(now) {
 }
 
 // The stage opens as soon as it can be drawn, whether or not anybody is ready.
-water.ready
+// The compiler holds up everything else on the GPU, so the page is painted first.
+const painted = new Promise((done) => {
+  setTimeout(done, 1200);
+  try {
+    new PerformanceObserver(done).observe({ type: "paint", buffered: true });
+  } catch {
+    done();
+  }
+});
+Promise.all([water.ready, painted])
   .then(() => prepareObject(scene))
   .catch(console.error)
   .then(() => renderer.setAnimationLoop(render));
@@ -286,7 +296,7 @@ water.ready
 canvas.addEventListener("webglcontextrestored", () => location.reload());
 
 // Prioritize the selected look and both visible lanes. A paused show stops prefetching.
-// These six cover everybody on stage. Others leave once more than `keep` are loaded.
+// Others leave once `keep` are loaded and they have walked off.
 const WINDOW = [0, 1, -1, 2, -2, 3],
   keep = handheld ? WINDOW.length : 8;
 const place = (offset) => (selection + offset + cast.length) % cast.length;
@@ -295,7 +305,7 @@ function makeRoom() {
   const ahead = (i) => (i - selection + cast.length) % cast.length;
   // Whoever returns last leaves first.
   const spare = [...ready]
-    .filter((i) => !wanted.has(i))
+    .filter((i) => !wanted.has(i) && !actors.onStage(i))
     .sort((a, b) => ahead(b) - ahead(a));
   while (ready.size >= keep && spare.length) {
     const i = spare.shift();
@@ -324,6 +334,7 @@ async function prepare() {
       await add(i);
       ready.add(i);
       dirty = true;
+      if (!document.body.dataset.ready && !begun) startMusic();
       document.body.dataset.ready = "true";
     }
   } catch (e) {
