@@ -41,7 +41,7 @@ node tools/ship.mjs lookout
 node tools/shapes.mjs baseline/public/models/humans out/export/public/models/humans
 ```
 
-[tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs. `node tools/shoes.mjs <model.glb> <donor.glb>` replaces damaged shoes, and `node tools/creases.mjs <model.glb> <garment>` relaxes folds that read as splits. `node tools/nape.mjs <model.glb>` softens the shade that hair and collars leave on the neck and upper back.
+[tools/hair.py](tools/hair.py) defines ten shared cuts. [src/hair-cut.ts](src/hair-cut.ts) adapts the cards to the measured skull, drapes long cuts against the body and thins them at lower detail. The separate guided ponytail mode needs source scalp and strand guides. For a finished ponytail without its guides, `node tools/loose.mjs <model.glb>` thins the loose strands to single hairs. `node tools/shoes.mjs <model.glb> <donor.glb>` replaces damaged shoes, and `node tools/creases.mjs <model.glb> <garment>` relaxes folds that read as splits. `node tools/nape.mjs <model.glb>` softens the shade that hair and collars leave on the neck and upper back. `node tools/temples.mjs <model.glb>` regrows the sideburns of the `short` and `parted` cuts in fine strands. `node tools/hang.mjs <model.glb> --longer 0.08` lets a top that nips in at the waist and flares at the hem hang straight from chest to hips.
 
 ## Bring another character
 
