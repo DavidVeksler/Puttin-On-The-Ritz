@@ -36,7 +36,7 @@ try {
     if (r.status() >= 400) console.error(r.status(), r.url());
   });
   await page.goto(process.argv[2] || "http://127.0.0.1:5392/");
-  const hasAudio = process.argv[2] || existsSync("public/live-room.mp3");
+  const hasAudio = process.argv[2] || existsSync("public/puttin-on-the-ritz.mp3");
   const paused = () => page.$eval("audio", (a) => a.paused);
   assert.equal(await paused(), true);
   await page.locator("#play[aria-label=Pause]").click();

@@ -62,7 +62,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost port 5392](http://127.0.0.1:5392/). Supply your own soundtrack at `public/live-room.mp3` for local playback.
+Open [localhost port 5392](http://127.0.0.1:5392/). Supply your own soundtrack at `public/puttin-on-the-ritz.mp3` for local playback.
 
 Open **Cast** to see all 16 portraits, and press **Full body** there to see the outfits head to toe. Select a face to pause on that look, then press Play to resume the runway. Drag to orbit, scroll to zoom and right-drag to pan. On touch screens use one finger to orbit and two to pinch or pan. Space pauses the show. The arrow keys select looks. The portrait button holds a face for inspection. R restores automatic framing.
 

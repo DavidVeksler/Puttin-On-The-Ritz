@@ -94,7 +94,7 @@ for (const [i, [name, outfit]] of cast.entries()) {
 await shoot(
   "closing",
   "closing",
-  '<img src="/fan.svg" width="70"><small>Rendered live in your browser</small><h2>theritz.davidveksler.com</h2><p>Pause, orbit and zoom in on every look</p><p style="font-size:15px;margin-top:34px;color:#e5ded2">Scene and character pipeline by David Veksler · Music: Ritz – Live Room<br>Orion Nebula: NASA, STScI, Caltech/IPAC</p>',
+  '<img src="/fan.svg" width="70"><small>Rendered live in your browser</small><h2>theritz.davidveksler.com</h2><p>Pause, orbit and zoom in on every look</p><p style="font-size:15px;margin-top:34px;color:#e5ded2">Scene and character pipeline by David Veksler · Music: Irving Berlin, 1929, newly recorded<br>Orion Nebula: NASA, STScI, Caltech/IPAC</p>',
 );
 await browser.close();
 server.close();

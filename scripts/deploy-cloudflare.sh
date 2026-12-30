@@ -8,8 +8,9 @@ if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   CLOUDFLARE_API_TOKEN="$(grep -m1 -oE '^CLOUDFLARE_API_TOKEN=[^[:space:]]+' "$HOME/Projects/.cloudflare.env" | cut -d= -f2)"
 fi
 export CLOUDFLARE_API_TOKEN
-audio="${RITZ_AUDIO:-$HOME/Projects/music-local/outputs/ritz-1929/Ritz - Live Room.mp3}"
-cp "$audio" public/live-room.mp3
+audio="${RITZ_AUDIO:-$HOME/Projects/music-local/outputs/ritz-new/Ritz - 1929 Score.mp3}"
+cp "$audio" public/puttin-on-the-ritz.mp3
+rm -f public/live-room.mp3 # the former track, which held a 1930 recording
 [[ -d node_modules ]] || npm ci
 npm run check
 npx --no-install wrangler deploy
@@ -29,7 +30,7 @@ for _ in {1..16}; do
   if curl -fsS "${resolve[@]}" -m 12 "$URL/" -o "$tmp" && grep -qF "$js" "$tmp" &&
     built_assets_live &&
     curl -fsS "${resolve[@]}" -m 25 "$URL/models/humans/imogen.glb" -o "$tmp" && cmp -s "$tmp" dist/models/humans/imogen.glb &&
-    curl -fsS "${resolve[@]}" -m 25 "$URL/live-room.mp3" -o "$tmp" && cmp -s "$tmp" dist/live-room.mp3; then
+    curl -fsS "${resolve[@]}" -m 25 "$URL/puttin-on-the-ritz.mp3" -o "$tmp" && cmp -s "$tmp" dist/puttin-on-the-ritz.mp3; then
     # A missing file must not be cached, or a visitor during a rollout keeps the 404.
     if curl -sI "${resolve[@]}" -m 12 "$URL/assets/missing.js" | grep -qi 'cache-control: no-store'; then
       echo "Live $URL $js"; exit 0
